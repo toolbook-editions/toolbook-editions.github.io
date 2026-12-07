@@ -59,8 +59,8 @@
 
       <sc-if value="{{ s1 }}">
         <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">Step 01 · 先看時機對不對</div>
-        <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;">你要判斷的那個數字，<br />現在看到了嗎？</h2>
-        <p style="color:#938a78;font-size:13px;margin-bottom:12px;">這張卡只在一個時間點有用：數字還沒出來的時候。</p>
+        <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;">這一輪的結果，<br />現在看到了嗎？</h2>
+        <p style="color:#938a78;font-size:13px;margin-bottom:12px;">這張卡只在一個時間點有用：這一輪的結果還沒出來的時候。這一輪要判的新數字還沒出來，就選『還沒』；以前的數字可以拿來當劃線的基準。</p>
         <sc-for list="{{ whenOpts }}" as="t" hint-placeholder-count="3">
           <div onClick="{{ t.onClick }}" style="border:1px solid {{ t.bd }};background:{{ t.bg }};border-radius:4px;padding:12px 15px;margin-bottom:8px;cursor:pointer;">
             <div style="font-size:14.5px;color:{{ t.fg }};margin-bottom:1px;">{{ t.label }}</div>
@@ -71,13 +71,13 @@
 
       <sc-if value="{{ s2 }}">
         <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">Step 02 · 看哪個數字、看多久</div>
-        <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;">這一輪你要看哪一個數字？</h2>
+        <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;">這一次測試，你要看哪一個數字？</h2>
         <p style="color:#938a78;font-size:13px;margin-bottom:8px;">寫到別人也量得出來的程度。「用戶反應」不夠，「新用戶第 7 天還會回來的比例」才夠。</p>
         <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:14px 0 7px;">要看的數字</label>
         <input value="{{ metric }}" onInput="{{ onMetric }}" maxlength="80" placeholder="例如：新用戶第 7 天還會回來的比例" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
-        <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:16px 0 7px;">看到哪一天為止</label>
-        <input value="{{ until }}" onInput="{{ onUntil }}" maxlength="60" placeholder="例如：新流程上線後滿四週那天" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
-        <div style="border-left:2px solid #cec6b4;padding:12px 0 12px 16px;margin-top:16px;color:#554d40;font-family:'EB Garamond','Noto Serif TC',serif;font-size:14px;line-height:1.9;">這一格必填。沒有截止那天，人會在數字剛好碰到線的那一刻就喊停——有研究在線上實驗裡看到過這種停法，線變成了停下來的理由。</div>
+        <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:16px 0 7px;">看到哪一天，或看滿多少人為止</label>
+        <input value="{{ until }}" onInput="{{ onUntil }}" maxlength="60" placeholder="例如：新流程上線後滿四週那天，或滿 500 個新用戶" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
+        <div style="border-left:2px solid #cec6b4;padding:12px 0 12px 16px;margin-top:16px;color:#554d40;font-family:'EB Garamond','Noto Serif TC',serif;font-size:14px;line-height:1.9;">截止點必填。沒有截止那天，人容易在結果剛好看起來不錯的那一刻就喊停——有研究在線上 A/B 測試裡看到過這種停法，一時的運氣被當成了效果。</div>
       </sc-if>
 
       <sc-if value="{{ s3 }}">
@@ -93,13 +93,13 @@
         <input value="{{ ifPass }}" onInput="{{ onIfPass }}" maxlength="80" placeholder="例如：把新流程開給全部用戶" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
         <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:16px 0 7px;">沒過線，我會</label>
         <input value="{{ ifFail }}" onInput="{{ onIfFail }}" maxlength="80" placeholder="例如：退回舊流程，去問第 7 天沒回來的人" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
-        <div style="border-left:2px solid #cec6b4;padding:12px 0 12px 16px;margin-top:16px;color:#554d40;font-family:'EB Garamond','Noto Serif TC',serif;font-size:14px;line-height:1.9;">線要你自己定，這裡不提供參考值。最好的起點是你自己前幾個月的數字；書裡列的那些業界數字，查下來多半沒有研究撐。<b>沒過線那一格最要緊</b>——寫不出沒過線要做什麼，這條線就只是一個願望。</div>
+        <div style="border-left:2px solid #cec6b4;padding:12px 0 12px 16px;margin-top:16px;color:#554d40;font-family:'EB Garamond','Noto Serif TC',serif;font-size:14px;line-height:1.9;">線要你自己定，這裡不提供參考值。起點有兩個：從你的商業模式推（例如至少要留住多少客戶才不虧），以及你自己前幾個月的數字；書裡列的那些業界數字，查下來沒有一個出自有樣本、有方法的研究。<b>沒過線那一格最要緊</b>——寫不出沒過線要做什麼，這條線就只是一個願望。</div>
       </sc-if>
 
       <sc-if value="{{ s4 }}">
         <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">Step 04 · 誰來看著這條線</div>
         <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;">找一個團隊以外的人，<br />來當見證人</h2>
-        <p style="color:#938a78;font-size:13px;margin-bottom:8px;">他要做兩件事：數字出來時，看你有沒有照線做；你想改線時，聽完理由再決定同不同意。<b style="color:#9c5b3f;">這一格是整張卡的重點</b>——事先劃線有效的研究，幾乎都有一個外人或一條規則讓人事後不能自己挪線。</p>
+        <p style="color:#938a78;font-size:13px;margin-bottom:8px;">他要做兩件事：數字出來時，看你有沒有照線做；你想改線時，看你的理由有沒有說出是哪一群使用者、他們怎麼用，說得出來才同意。他不需要懂你的產品。<b style="color:#9c5b3f;">這一格是整張卡的重點</b>——線要守上好幾週的時候，只靠自己守、事後可以改的版本看不出效果；看得到明顯差距的只有一種：期刊在看到結果前就審查論文，宣稱結果符合預期的比例比一般論文低得多（原因還分不清）。</p>
         <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:14px 0 7px;">見證人（誰＋你們的關係）</label>
         <input value="{{ witness }}" onInput="{{ onWitness }}" maxlength="60" placeholder="例如：在別家公司做過成長的前同事" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
         <p style="color:#938a78;font-size:13px;margin:16px 0 10px;">這一輪的結果是好是壞，對他有沒有影響？</p>
@@ -139,7 +139,7 @@
           <div style="width:30px;height:1px;background:#9c5b3f;opacity:.6;margin:16px auto 20px;"></div>
           <div style="font-size:9px;letter-spacing:2.3px;text-transform:uppercase;color:#938a78;margin-bottom:5px;">要看的數字</div>
           <div style="font-family:'Noto Serif TC',serif;font-size:16px;line-height:1.6;margin-bottom:4px;white-space:pre-wrap;">{{ cardMetric }}</div>
-          <div style="font-size:13px;line-height:1.7;margin-bottom:14px;color:#554d40;white-space:pre-wrap;">看到：{{ cardWindow }}</div>
+          <div style="font-size:13px;line-height:1.7;margin-bottom:14px;color:#554d40;white-space:pre-wrap;">截止：{{ cardWindow }}</div>
           <div style="font-size:9px;letter-spacing:2.3px;text-transform:uppercase;color:#938a78;margin-bottom:5px;">線</div>
           <div style="font-family:'Noto Serif TC',serif;font-size:20px;color:#9c5b3f;line-height:1.5;margin-bottom:12px;white-space:pre-wrap;">{{ cardLine }}</div>
           <div style="display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dotted #e3ddd0;"><span style="font-size:13px;color:#554d40;white-space:nowrap;">過了</span><span style="font-size:13px;color:#241f18;text-align:right;">{{ cardPass }}</span></div>
@@ -150,8 +150,8 @@
             <div style="font-size:12.5px;line-height:1.7;color:#a6552f;margin-top:4px;">{{ cardStakeText }}</div>
           </sc-if>
           <div style="border:1px solid #cec6b4;border-radius:2px;padding:14px 14px;margin-top:16px;">
-            <div style="font-size:9px;letter-spacing:2.3px;text-transform:uppercase;color:#938a78;margin-bottom:6px;">想改線時，先回答三件事</div>
-            <div style="font-size:13.5px;color:#554d40;line-height:1.8;">是哪一群使用者？他們實際上怎麼用？見證人同不同意？</div>
+            <div style="font-size:9px;letter-spacing:2.3px;text-transform:uppercase;color:#938a78;margin-bottom:6px;">想改線時</div>
+            <div style="font-size:13.5px;color:#554d40;line-height:1.8;">先寫下是哪一群使用者、他們實際上怎麼用，再請見證人確認。新的線從下一輪起算。</div>
           </div>
           <div style="text-align:center;font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:13.5px;letter-spacing:1px;margin-top:16px;">{{ cardMantra }}</div>
           <div style="text-align:center;font-size:8px;letter-spacing:2px;color:#938a78;text-transform:uppercase;margin-top:10px;">Toolbook · MMXXVI</div>
@@ -165,7 +165,7 @@
         <div style="border-left:2px solid #9c6b52;background:#f6efe9;padding:14px 16px;margin-top:14px;border-radius:0 3px 3px 0;">
           <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#938a78;margin-bottom:6px;">這張卡承諾什麼、不承諾什麼</div>
           <p style="color:#554d40;font-size:12.5px;line-height:1.8;margin:0 0 8px;"><b>不承諾讓你不騙自己。</b>這套做法沒有在新創團隊身上直接測過，見證人也可能只是形式上點頭。</p>
-          <p style="color:#554d40;font-size:12.5px;line-height:1.8;margin:0;"><b>有證據的是兩件事。</b>一，事先設好最低門檻的人，比較不會對失敗的方案繼續加碼；叫人仔細列利弊反而沒有效果。二，事先寫下計畫、卻沒有任何外部約束的做法，效果不穩——所以這張卡多了見證人。</p>
+          <p style="color:#554d40;font-size:12.5px;line-height:1.8;margin:0;"><b>研究查到的是兩件事。</b>一，在一次作答就結束的實驗裡，事先設好最低門檻的人，比較不會對失敗的方案繼續加碼；叫人仔細列利弊沒有效果。二，要守上一段時間、事後自己可以改的時候，只靠自己寫下計畫、沒有人核對的做法，目前看不出效果；有外人在結果前把關的，差距明顯，但原因還分不清——所以這張卡多了見證人。</p>
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px;">
@@ -195,7 +195,7 @@
               <button type="submit" style="border:none;background:#9c5b3f;color:#fbf9f4;border-radius:2px;padding:0 20px;font-size:13px;letter-spacing:1px;cursor:pointer;white-space:nowrap;">{{ subLabel }}</button>
             </div>
           </form>
-          <p style="font-size:11px;color:#b9b09a;line-height:1.7;margin-top:10px;">這張卡啟發自《Lean Analytics 精實數據分析》第 2 章的「事先劃線」。書給了改線的判準：新的線要反映某一群使用者實際上怎麼用；見證人那一格、截止日必填、新舊兩條線並存，是本站依研究補的，書沒有寫成一般新創的固定步驟。方法是否適合你，請自行判斷。</p>
+          <p style="font-size:11px;color:#b9b09a;line-height:1.7;margin-top:10px;">這張卡啟發自《Lean Analytics 精實數據分析》第 2 章的『事先劃線』。書給了改線的判準：新的線要反映某一群使用者實際上怎麼用；見證人那一格、截止日必填、新舊兩條線並存，是本站依研究補的，書沒有寫成一般新創的固定步驟。方法是否適合你，請自行判斷。</p>
         </div>
       </sc-if>
 
@@ -236,7 +236,7 @@
           <div style="width:30px;height:1px;background:#9c5b3f;opacity:.6;margin:14px auto 18px;"></div>
           <div style="font-size:9px;letter-spacing:2.3px;text-transform:uppercase;color:#938a78;margin-bottom:5px;">要看的數字</div>
           <div style="font-family:'Noto Serif TC',serif;font-size:16px;line-height:1.6;margin-bottom:4px;">新用戶第 7 天還會回來的比例</div>
-          <div style="font-size:13px;line-height:1.7;margin-bottom:14px;color:#554d40;">看到：新流程上線後滿四週那天</div>
+          <div style="font-size:13px;line-height:1.7;margin-bottom:14px;color:#554d40;">截止：新流程上線後滿四週那天</div>
           <div style="font-size:9px;letter-spacing:2.3px;text-transform:uppercase;color:#938a78;margin-bottom:5px;">線</div>
           <div style="font-family:'Noto Serif TC',serif;font-size:20px;color:#9c5b3f;line-height:1.5;margin-bottom:12px;">至少 25%（舊流程過去三個月是 18%）</div>
           <div style="display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dotted #e3ddd0;"><span style="font-size:13px;color:#554d40;white-space:nowrap;">過了</span><span style="font-size:13px;color:#241f18;text-align:right;">把新流程開給全部用戶</span></div>
@@ -248,11 +248,11 @@
         <div style="margin-top:20px;">
           <div style="font-size:9px;letter-spacing:2.3px;text-transform:uppercase;color:#938a78;margin-bottom:10px;">四週後發生的事</div>
           <div style="border-left:2px solid #cec6b4;padding:2px 0 2px 14px;margin-bottom:12px;color:#554d40;font-size:13.5px;line-height:1.85;"><b>數字是 21%，沒過線。</b>團隊第一個反應是「這四週剛好碰到長假，不算數」，想把線改成 20%。</div>
-          <div style="border-left:2px solid #cec6b4;padding:2px 0 2px 14px;margin-bottom:12px;color:#554d40;font-size:13.5px;line-height:1.85;"><b>改線要先回答三件事。</b>是哪一群使用者？他們實際上怎麼用？團隊答不出來，因為「長假」說的是時間，不是任何一群人的用法。見證人沒有同意，線照舊。</div>
-          <div style="border-left:2px solid #cec6b4;padding:2px 0 2px 14px;color:#554d40;font-size:13.5px;line-height:1.85;"><b>如果答得出來，線是可以改的。</b>例如發現進來的新用戶有一半是企業試用帳號，他們本來就只在週一用一次——那就把這群人分開算，新的線寫上卡，舊的線也留著。</div>
+          <div style="border-left:2px solid #cec6b4;padding:2px 0 2px 14px;margin-bottom:12px;color:#554d40;font-size:13.5px;line-height:1.85;"><b>改線要先說出兩件事。</b>是哪一群使用者？他們實際上怎麼用？團隊說不出來，因為「長假」說的是時間，不是任何一群人的用法。見證人沒有同意，線照舊。</div>
+          <div style="border-left:2px solid #cec6b4;padding:2px 0 2px 14px;color:#554d40;font-size:13.5px;line-height:1.85;"><b>如果說得出來，線是可以改的。</b>例如去問了才發現，新用戶裡有一半是店老闆，他們只在月底對帳時登入，第 7 天本來就不會回來；每天開系統的是店員。那就把線改成只看店員，老闆另外看。新的線從下一輪起算，這一輪仍照 25% 判，舊的線也留著。</div>
         </div>
 
-        <button onClick="{{ onCloseExample }}" style="display:block;width:100%;border:none;background:#9c5b3f;color:#fbf9f4;border-radius:2px;padding:14px;font-size:14px;letter-spacing:1px;cursor:pointer;margin-top:24px;">懂了，寫我自己的</button>
+        <button onClick="{{ onCloseExample }}" style="display:block;width:100%;border:none;background:#9c5b3f;color:#fbf9f4;border-radius:2px;padding:14px;font-size:14px;letter-spacing:1px;cursor:pointer;margin-top:24px;">懂了，關閉</button>
       </div>
     </div>
   </sc-if>
@@ -270,8 +270,8 @@
             <div style="background:#fbf9f4;border:1px solid #e3ddd0;border-radius:4px;padding:18px;margin-bottom:12px;">
               <div style="display:flex;justify-content:space-between;align-items:center;color:#938a78;font-size:11px;margin-bottom:12px;"><span style="white-space:nowrap;">第 {{ c.idx }} 張 · {{ c.date }}</span><span onClick="{{ c.onDel }}" style="cursor:pointer;">刪除</span></div>
               <div style="font-size:9px;letter-spacing:2px;color:#938a78;">要看的數字</div><div style="font-family:'Noto Serif TC',serif;font-size:15px;margin-top:3px;white-space:pre-wrap;">{{ c.metric }}</div>
-              <div style="font-size:12.5px;color:#554d40;margin-top:2px;white-space:pre-wrap;">看到：{{ c.until }}</div>
-              <div style="font-size:9px;letter-spacing:2px;color:#938a78;margin-top:10px;">現在的線</div><div style="font-family:'Noto Serif TC',serif;font-size:16px;color:#9c5b3f;margin-top:3px;white-space:pre-wrap;">{{ c.line }}</div>
+              <div style="font-size:12.5px;color:#554d40;margin-top:2px;white-space:pre-wrap;">截止：{{ c.until }}</div>
+              <div style="font-size:9px;letter-spacing:2px;color:#938a78;margin-top:10px;">這一輪的線</div><div style="font-family:'Noto Serif TC',serif;font-size:16px;color:#9c5b3f;margin-top:3px;white-space:pre-wrap;">{{ c.line }}</div>
               <div style="font-size:13px;margin-top:3px;color:#554d40;white-space:pre-wrap;">{{ c.paths }}</div>
               <div style="font-size:9px;letter-spacing:2px;color:#938a78;margin-top:10px;">見證人</div><div style="font-size:13.5px;margin-top:3px;color:#554d40;white-space:pre-wrap;">{{ c.witness }}</div>
               <div style="font-size:9px;letter-spacing:2px;color:#938a78;margin-top:10px;">改線紀錄</div><div style="font-size:13px;margin-top:3px;color:#554d40;white-space:pre-wrap;">{{ c.history }}</div>
@@ -280,6 +280,10 @@
                 <button onClick="{{ c.onMove }}" style="flex:1;border:1px solid #cec6b4;background:#fff;color:#9c5b3f;border-radius:2px;padding:10px 0;font-size:13px;cursor:pointer;">想改線</button>
                 <button onClick="{{ c.onOutcome }}" style="flex:1;border:1px solid #cec6b4;background:#fff;color:#9c5b3f;border-radius:2px;padding:10px 0;font-size:13px;cursor:pointer;">結果出來了</button>
               </div>
+              <sc-if value="{{ c.hasNext }}">
+                <button onClick="{{ c.onNextRound }}" style="display:block;width:100%;border:none;background:#9c5b3f;color:#fbf9f4;border-radius:2px;padding:10px 0;font-size:13px;cursor:pointer;margin-top:8px;">用新的線開下一輪</button>
+              </sc-if>
+              <button onClick="{{ c.onCopyWitness }}" style="display:block;width:100%;border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:10px 0;font-size:13px;cursor:pointer;margin-top:8px;">複製這張卡，傳給見證人</button>
             </div>
           </sc-for>
         </sc-if>
@@ -301,13 +305,13 @@
           <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#938a78;margin-bottom:2px;">原本的線</div>
           <div style="font-family:'Noto Serif TC',serif;font-size:16px;color:#9c5b3f;white-space:pre-wrap;">{{ mvOldLine }}</div>
         </div>
-        <p style="color:#938a78;font-size:13px;line-height:1.8;">改線本身沒有錯，市場真的變了就該改。但改的理由要落在使用者身上，不能落在「這次情況特殊」。</p>
+        <p style="color:#938a78;font-size:13px;line-height:1.8;">改線本身沒有錯，但理由要說得出是哪一群使用者、他們實際上怎麼用，而且要跟這群人談過，不能只是『這次情況特殊』或『市場變了』。改了的線從下一輪起算，這一輪仍照原本的線判。</p>
         <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:14px 0 7px;">新的線</label>
-        <input value="{{ mvLine }}" onInput="{{ onMvLine }}" maxlength="60" placeholder="例如：企業試用帳號另算，其他新用戶至少 25%" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
+        <input value="{{ mvLine }}" onInput="{{ onMvLine }}" maxlength="60" placeholder="例如：只看店員帳號，至少 30%" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
         <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:16px 0 7px;">是哪一群使用者</label>
-        <input value="{{ mvSeg }}" onInput="{{ onMvSeg }}" maxlength="80" placeholder="例如：用公司信箱註冊的企業試用帳號" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
-        <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:16px 0 7px;">他們實際上怎麼用</label>
-        <input value="{{ mvUse }}" onInput="{{ onMvUse }}" maxlength="90" placeholder="例如：只在每週一開會前登入一次" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
+        <input value="{{ mvSeg }}" onInput="{{ onMvSeg }}" maxlength="80" placeholder="例如：門市店員（老闆帳號另外看）" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
+        <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:16px 0 7px;">他們實際上怎麼用（跟他們談過才寫）</label>
+        <input value="{{ mvUse }}" onInput="{{ onMvUse }}" maxlength="90" placeholder="例如：每天開店就登入；老闆只在月底對帳時登入" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
         <p style="color:#938a78;font-size:13px;margin:16px 0 10px;">見證人聽完之後</p>
         <sc-for list="{{ agreeOpts }}" as="t" hint-placeholder-count="3">
           <div onClick="{{ t.onClick }}" style="border:1px solid {{ t.bd }};background:{{ t.bg }};border-radius:4px;padding:12px 15px;margin-bottom:8px;cursor:pointer;">
@@ -328,7 +332,7 @@
           <div style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;white-space:nowrap;">結果出來了</div>
           <span onClick="{{ onCloseOc }}" style="color:#938a78;font-size:22px;cursor:pointer;">✕</span>
         </div>
-        <p style="color:#938a78;font-size:13px;line-height:1.8;margin-bottom:12px;">先讀線，再看數字。截止那天還沒到的話，先不要判。</p>
+        <p style="color:#938a78;font-size:13px;line-height:1.8;margin-bottom:12px;">先讀線，再看數字。截止那天還沒到的話，先不要判。記下結果之後，用紀錄簿裡的『複製這張卡，傳給見證人』把結果傳給他。</p>
         <div style="border-left:2px solid #9c5b3f;background:rgba(156,91,63,.05);padding:10px 15px;margin:0 0 14px;border-radius:0 3px 3px 0;">
           <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#938a78;margin-bottom:2px;">{{ ocMetric }}</div>
           <div style="font-family:'Noto Serif TC',serif;font-size:16px;color:#9c5b3f;white-space:pre-wrap;">線：{{ ocLine }}</div>
@@ -343,7 +347,7 @@
             <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#938a78;margin-bottom:4px;">你當初寫的是</div>
             <div style="font-size:14px;color:#241f18;line-height:1.7;white-space:pre-wrap;">{{ ocPlan }}</div>
           </div>
-          <p style="color:#938a78;font-size:13px;margin-bottom:10px;">你照這一句做了嗎？</p>
+          <p style="color:#938a78;font-size:13px;margin-bottom:10px;">你照這一句做了，或正要照做嗎？</p>
           <sc-for list="{{ followOpts }}" as="t" hint-placeholder-count="2">
             <div onClick="{{ t.onClick }}" style="border:1px solid {{ t.bd }};background:{{ t.bg }};border-radius:4px;padding:12px 15px;margin-bottom:8px;cursor:pointer;">
               <div style="font-size:14.5px;color:{{ t.fg }};">{{ t.label }}</div>
@@ -362,7 +366,7 @@ class Component extends DCLogic {
   state = {
     step: 0, when: "", metric: "", until: "", line: "", ifPass: "", ifFail: "", witness: "", stake: "",
     toastOn: false, toastMsg: "", feedbackText: "", email: "", subLabel: "傳給創作者", subStatus: "",
-    cards: [], recordsOpen: false, started: false, exampleOpen: false,
+    cards: [], savedId: "", recordsOpen: false, started: false, exampleOpen: false,
     moveId: "", mvLine: "", mvSeg: "", mvUse: "", mvAgree: "",
     ocId: "", ocResult: "", ocFollow: "",
   };
@@ -370,19 +374,19 @@ class Component extends DCLogic {
   TOOL = "門檻線見證卡";
 
   WHEN = {
-    before: ["還沒，數字還沒出來", "這是這張卡唯一有用的時間點。"],
-    after: ["已經看到了", "數字已經在你眼前。"],
-    none: ["還沒有任何數字可以看", "還沒有用戶、沒有流量，或者還不知道要量什麼。"],
+    before: ["還沒，這一輪的結果還沒出來", "這是這張卡唯一有用的時間點。"],
+    after: ["已經看到了", "這一輪的結果已經在你眼前。"],
+    none: ["連要看的數字都還沒有", "還沒有用戶、沒有流量，或者還不知道要量什麼。"],
   };
   STAKE = {
-    none: ["沒有影響", "他沒投錢、不是合夥人，結果好壞跟他無關。"],
-    some: ["有影響", "他投了錢、是合夥人或主管，或者很希望看到成功。"],
+    none: ["沒有影響", "他沒投錢、不是你的上司，結果好壞跟他無關。"],
+    some: ["有影響", "他是投資人或你的上司，或者很希望看到成功。"],
     unsure: ["說不準", "關係有點近，不確定算不算。"],
   };
   AGREE = {
-    yes: ["同意改", "新的線寫上卡，舊的線留著。"],
+    yes: ["同意改", "新的線寫上卡，從下一輪起算；舊的線留著。"],
     no: ["不同意", "線照舊。這次的嘗試也會記在卡上。"],
-    notyet: ["還沒問他", "先去問，再回來改。"],
+    notyet: ["還沒問他", "這次先不改，問過再回來。上面三格可以先不填。"],
   };
 
   componentDidMount() {
@@ -430,34 +434,48 @@ class Component extends DCLogic {
   stakeText(k) { return k === "some" ? "⚠ 見證人跟結果有利害關係" : k === "unsure" ? "⚠ 見證人跟結果可能有利害關係" : ""; }
 
   newCard() {
-    if (!window.confirm("寫下一張？目前內容會清掉。")) return;
-    this.setState({ step: 1, when: "", metric: "", until: "", line: "", ifPass: "", ifFail: "", witness: "", stake: "" });
+    const msg = this.state.step === 5 ? "開新的一張？剛才那張已存進紀錄簿。" : "從頭開始？目前填的內容會清掉。";
+    if (!window.confirm(msg)) return;
+    this.setState({ step: 1, when: "", metric: "", until: "", line: "", ifPass: "", ifFail: "", witness: "", stake: "", savedId: "" });
+  }
+  nextRound(id) {
+    const c = this.state.cards.find(x => x.id === id); if (!c || !c.nextLine) return;
+    this.setState({ recordsOpen: false, step: 2, when: "before", metric: c.metric || "", until: "", line: c.nextLine,
+      ifPass: c.ifPass || "", ifFail: c.ifFail || "", witness: c.witness || "", stake: c.stake || "", savedId: "" });
+    this.scrollTop();
+    this.toast("已帶入新的線，請重填這一輪看到哪裡為止");
   }
   save(cards) { this.setState({ cards }); try { localStorage.setItem(this.HKEY, JSON.stringify(cards.slice(0, 50))); return true; } catch (_) { return false; } }
   archive() {
     const s = this.state; if (!s.metric.trim()) return;
+    if (s.savedId && this.state.cards.some(c => c.id === s.savedId)) {
+      this.save(this.state.cards.map(c => c.id !== s.savedId ? c : Object.assign({}, c, { metric: s.metric.trim(), until: s.until.trim(),
+        line: s.line.trim(), firstLine: s.line.trim(), ifPass: s.ifPass.trim(), ifFail: s.ifFail.trim(), witness: s.witness.trim(), stake: s.stake })));
+      return;
+    }
     const card = { id: "lw_" + Date.now().toString(36), createdAt: new Date().toISOString(),
       metric: s.metric.trim(), until: s.until.trim(), line: s.line.trim(), firstLine: s.line.trim(),
       ifPass: s.ifPass.trim(), ifFail: s.ifFail.trim(), witness: s.witness.trim(), stake: s.stake,
       moves: [], outcome: null };
+    this.setState({ savedId: card.id });
     if (this.save([card, ...this.state.cards].slice(0, 50)) && typeof gtag === "function") gtag("event", "tool_complete", { tool_name: this.TOOL });
   }
   deleteCard(id) { if (!window.confirm("刪除這張卡？改線紀錄也會一起刪掉。")) return; this.save(this.state.cards.filter(c => c.id !== id)); }
 
   openMove(id) { this.setState({ moveId: id, mvLine: "", mvSeg: "", mvUse: "", mvAgree: "" }); }
-  moveReady() { const s = this.state; return !!s.mvLine.trim() && !!s.mvSeg.trim() && !!s.mvUse.trim() && !!s.mvAgree; }
+  moveReady() { const s = this.state; if (s.mvAgree === "notyet") return true; return !!s.mvLine.trim() && !!s.mvSeg.trim() && !!s.mvUse.trim() && !!s.mvAgree; }
   saveMove() {
     const s = this.state; if (!this.moveReady()) return;
-    if (s.mvAgree === "notyet") { this.toast("先去問見證人，原本的線照舊"); return; }
+    if (s.mvAgree === "notyet") { this.setState({ moveId: "" }); this.toast("先去問見證人，原本的線照舊"); return; }
     const at = new Date().toISOString();
     const cards = s.cards.map(c => {
       if (c.id !== s.moveId) return c;
-      const mv = { at, from: c.line, to: s.mvLine.trim(), seg: s.mvSeg.trim(), use: s.mvUse.trim(), agreed: s.mvAgree === "yes" };
-      return Object.assign({}, c, { line: mv.agreed ? mv.to : c.line, moves: [...(c.moves || []), mv] });
+      const mv = { at, from: c.nextLine || c.line, to: s.mvLine.trim(), seg: s.mvSeg.trim(), use: s.mvUse.trim(), agreed: s.mvAgree === "yes" };
+      return Object.assign({}, c, { nextLine: mv.agreed ? mv.to : c.nextLine, moves: [...(c.moves || []), mv] });
     });
     this.save(cards);
     this.setState({ moveId: "" });
-    this.toast(s.mvAgree === "yes" ? "新的線已寫上卡，舊的線留著" : "已記下這次嘗試，線照舊");
+    this.toast(s.mvAgree === "yes" ? "新的線已寫上卡，下一輪起算" : "已記下這次嘗試，線照舊");
   }
   openOc(id) { this.setState({ ocId: id, ocResult: "", ocFollow: "" }); }
   saveOc() {
@@ -472,19 +490,28 @@ class Component extends DCLogic {
   historyText(c) {
     const mv = c.moves || [];
     if (!mv.length) return "沒有改過";
-    return mv.map(m => this.fmtDate(m.at) + (m.agreed ? "　改線：" + m.from + " → " + m.to : "　想改成「" + m.to + "」，見證人不同意") + "\n　理由：" + m.seg + "，" + m.use).join("\n");
+    return mv.map(m => this.fmtDate(m.at) + (m.agreed ? "　改線（下一輪起算）：" + m.from + " → " + m.to : "　想改成「" + m.to + "」，見證人不同意") + "\n　理由：" + m.seg + "，" + m.use).join("\n");
   }
   outcomeText(c) {
     const o = c.outcome; if (!o) return "還沒記";
-    return this.fmtDate(o.at) + "　" + (o.result === "pass" ? "過線" : "沒過線") + "，" + (o.followed ? "照原本寫的做了" : "沒有照原本寫的做");
+    return this.fmtDate(o.at) + "　" + (o.result === "pass" ? "過線" : "沒過線") + "，" + (o.followed ? "照原本寫的做（或正要做）" : "沒有照原本寫的做");
   }
 
   cardText() {
     const s = this.state;
-    return "門檻線見證卡\n\n要看的數字：" + s.metric.trim() + "\n看到：" + s.until.trim() +
+    return "門檻線見證卡\n\n要看的數字：" + s.metric.trim() + "\n截止：" + s.until.trim() +
       "\n\n線：" + s.line.trim() + "\n過了，我會：" + s.ifPass.trim() + "\n沒過，我會：" + s.ifFail.trim() +
       "\n\n見證人：" + s.witness.trim() + (this.stakeText(s.stake) ? "（" + this.stakeText(s.stake).replace("⚠ ", "") + "）" : "") +
-      "\n\n想改線時，先回答三件事：是哪一群使用者？他們實際上怎麼用？見證人同不同意？\n\n" + this.mantra();
+      "\n\n想改線時：先寫下是哪一群使用者、他們實際上怎麼用，再請見證人確認。新的線從下一輪起算。\n\n" + this.mantra();
+  }
+  async copyCard(id) {
+    const c = this.state.cards.find(x => x.id === id); if (!c) return;
+    const txt = "門檻線見證卡\n\n要看的數字：" + (c.metric || "—") + "\n截止：" + (c.until || "—") +
+      "\n\n這一輪的線：" + (c.line || "—") + (c.nextLine ? "\n下一輪起：" + c.nextLine : "") +
+      "\n過了，我會：" + (c.ifPass || "—") + "\n沒過，我會：" + (c.ifFail || "—") +
+      "\n\n見證人：" + (c.witness || "—") +
+      "\n\n改線紀錄：\n" + this.historyText(c) + "\n\n結果：" + this.outcomeText(c);
+    try { await navigator.clipboard.writeText(txt); this.toast("已複製，可貼給見證人"); } catch (_) { this.toast("瀏覽器未允許複製"); }
   }
   toast(msg) { this.setState({ toastOn: true, toastMsg: msg }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toastOn: false }), 1900); }
   async copy() { try { await navigator.clipboard.writeText(this.cardText()); this.toast("已複製卡片文字"); } catch (_) { this.toast("瀏覽器未允許複製"); } }
@@ -498,7 +525,7 @@ class Component extends DCLogic {
     blocks.push({ k: "線", v: s.line.trim() || "—" });
     blocks.push({ k: "兩條路", v: "過了：" + (s.ifPass.trim() || "—") + "　沒過：" + (s.ifFail.trim() || "—") });
     blocks.push({ k: "見證人", v: (s.witness.trim() || "—") + (this.stakeText(s.stake) ? "（" + this.stakeText(s.stake).replace("⚠ ", "") + "）" : "") });
-    blocks.push({ k: "想改線時，先回答三件事", v: "是哪一群使用者？他們實際上怎麼用？見證人同不同意？" });
+    blocks.push({ k: "想改線時", v: "先寫下是哪一群使用者、他們實際上怎麼用，再請見證人確認。新的線從下一輪起算。" });
     try { const m = await import("./toolbook-card.js"); const ok = await m.downloadCardPNG({ title: "門檻線見證", sub: "LINE WITNESS · Nº 17", filename: "門檻線見證卡-Toolbook", mantra: this.mantra(), edition: "Toolbook · MMXXVI", blocks }); this.toast(ok ? "卡片圖片已儲存" : "圖片產生失敗"); } catch (_) { this.toast("圖片產生失敗"); }
   }
 
@@ -524,17 +551,19 @@ class Component extends DCLogic {
     const stakeOpts = mkCards("stake", s.stake, this.STAKE, ["none", "some", "unsure"]);
     const agreeOpts = mkCards("mvAgree", s.mvAgree, this.AGREE, ["yes", "no", "notyet"]);
     const resultOpts = mkPlain("ocResult", s.ocResult, [["pass", "過線了"], ["fail", "沒過線"]]);
-    const followOpts = mkPlain("ocFollow", s.ocFollow, [["yes", "照做了"], ["no", "沒有照做"]]);
+    const followOpts = mkPlain("ocFollow", s.ocFollow, [["yes", "照做了／正要照做"], ["no", "沒有照做"]]);
 
     const cards = s.cards.map((c, n) => ({
       idx: s.cards.length - n, date: this.fmtDate(c.createdAt),
-      metric: c.metric || "—", until: c.until || "—", line: c.line || "—",
+      metric: c.metric || "—", until: c.until || "—", line: (c.line || "—") + (c.nextLine ? "\n下一輪起：" + c.nextLine : ""),
       paths: "過了：" + (c.ifPass || "—") + "\n沒過：" + (c.ifFail || "—"),
       witness: (c.witness || "—") + (this.stakeText(c.stake) ? "\n" + this.stakeText(c.stake) : ""),
       history: this.historyText(c), outcome: this.outcomeText(c),
       onDel: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.deleteCard(c.id); },
       onMove: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.openMove(c.id); },
       onOutcome: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.openOc(c.id); },
+      onCopyWitness: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.copyCard(c.id); },
+      hasNext: !!c.nextLine, onNextRound: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.nextRound(c.id); },
     }));
     const mvCard = s.cards.find(c => c.id === s.moveId);
     const ocCard = s.cards.find(c => c.id === s.ocId);
@@ -563,9 +592,9 @@ class Component extends DCLogic {
       feedbackText: s.feedbackText, email: s.email, subLabel: s.subLabel, subStatus: s.subStatus,
       onFeedbackText: e => this.set("feedbackText", e.target.value), onEmail: e => this.set("email", e.target.value), onSubmitFeedback: e => this.onSubmitFeedback(e),
       onRateYes: () => this.rate("yes"), onRateMid: () => this.rate("half"), onRateNo: () => this.rate("no"),
-      showGate, gateMsg: gateBad ? (step === 1 ? "選一個" : step === 2 ? "兩格都要填，截止那天也要" : step === 3 ? "線和兩條路都要寫" : (s.witness.trim() ? "選一個：結果對他有沒有影響" : "寫下見證人")) : "",
+      showGate, gateMsg: gateBad ? (step === 1 ? "選一個" : step === 2 ? "兩格都要填，截止點也要" : step === 3 ? "線和兩條路都要寫" : (s.witness.trim() ? "選一個：結果對他有沒有影響" : "寫下見證人")) : "",
       onNext: (isResult || isExitScreen) ? () => this.newCard() : () => this.next(),
-      nextLabel: step === 0 ? "開始" : isResult ? "寫下一張" : isExitScreen ? "重寫一張" : step === 4 ? "產生卡片" : "下一步",
+      nextLabel: step === 0 ? "開始" : isResult ? "寫下一張" : isExitScreen ? "從頭開始" : step === 4 ? "產生卡片" : "下一步",
       nextDisabled: gateBad ? "disabled" : "", nextOp: gateBad ? ".5" : "1", nextBg: gateBad ? "#cbb9ac" : "#9c5b3f",
       toastOn: s.toastOn, toastMsg: s.toastMsg,
       cards, recordsCount: s.cards.length, hasCards: s.cards.length > 0, noCards: s.cards.length === 0,
@@ -580,7 +609,7 @@ class Component extends DCLogic {
       mvUse: s.mvUse, onMvUse: e => this.set("mvUse", e.target.value),
       agreeOpts, mvMsg: mvOk ? (s.mvAgree === "notyet" ? "還沒問見證人，這次不會改線" : "") : "三格都要填，也要選見證人的意見",
       mvDisabled: mvOk ? "" : "disabled", mvBg: mvOk ? "#9c5b3f" : "#cbb9ac",
-      mvLabel: s.mvAgree === "no" ? "記下這次嘗試" : s.mvAgree === "notyet" ? "先去問見證人" : "寫上新的線",
+      mvLabel: s.mvAgree === "no" ? "記下這次嘗試" : s.mvAgree === "notyet" ? "這次先不改，關閉" : "寫上新的線",
       onSaveMove: () => this.saveMove(),
       ocOpen: !!ocCard, onCloseOc: () => this.set("ocId", ""),
       ocMetric: ocCard ? ocCard.metric : "", ocLine: ocCard ? ocCard.line : "",
