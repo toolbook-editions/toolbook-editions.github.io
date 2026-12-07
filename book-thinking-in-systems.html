@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 測試流量開關：?qa=1 起、?qa=0 還原 */(function(){try{var s=location.search,k="toolbook_qa";if(/[?&]qa=1(&|$)/.test(s))localStorage.setItem(k,"1");if(/[?&]qa=0(&|$)/.test(s))localStorage.removeItem(k);if(localStorage.getItem(k)==="1")window["ga-disable-G-CKM6MRRVBM"]=true;}catch(e){}})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CKM6MRRVBM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CKM6MRRVBM');</script>
+<title>《Thinking in Systems 系統之美》工具地圖 · 哪些主張查完還能用 · Toolbook</title>
+<meta name="description" content="把《系統之美》三個部分的核心主張逐條查證後分類：存量流量、回饋迴路、從行為推斷目標直接可用；延遲造成景氣起伏、十二個介入點的排序證據不足。附一支從第一章做出來的工具。">
+<link rel="stylesheet" href="fonts.css?v=2">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:#f3efe7;color:#241f18;font-family:"Noto Serif TC",-apple-system,"PingFang TC",serif;line-height:1.9;-webkit-font-smoothing:antialiased;}
+  a{color:#35456a;text-decoration:none;transition:.18s;}
+  a:hover{color:#26324f;}
+  ::selection{background:rgba(53,69,106,.15);}
+  @media(max-width:600px){
+    nav{flex-direction:column !important;align-items:flex-start !important;gap:11px !important;padding:16px 0 14px !important;}
+    nav > a{letter-spacing:clamp(2px,1.4vw,4px) !important;font-size:clamp(17px,5vw,19px) !important;}
+    nav > a .ed{font-size:10px !important;letter-spacing:2px !important;margin-left:8px !important;display:inline !important;}
+    nav > div{gap:20px !important;}
+    nav > div a{font-size:12px !important;letter-spacing:1px !important;}
+  }
+</style>
+<!-- toolbook-icons -->
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-f.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f3efe7">
+</head>
+<body>
+<div style="position:relative;min-height:100vh;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E&quot;);">
+  <div style="max-width:760px;margin:0 auto;padding:0 26px;">
+
+    <nav style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;position:sticky;top:0;z-index:5;background:#f3efe7;border-bottom:1px solid #e3ddd0;">
+      <a href="index.html" style="font-family:'Noto Serif TC',serif;font-size:clamp(15px,4.2vw,17px);letter-spacing:clamp(1px,1.2vw,4px);font-weight:600;color:#241f18;white-space:nowrap;">TOOLBOOK<span style="color:#35456a;">.</span><span class="ed" style="font-size:10px;letter-spacing:clamp(1px,0.8vw,3px);color:#35456a;text-transform:uppercase;font-weight:400;margin-left:clamp(4px,1.5vw,7px);">Editions</span></a>
+      <div style="display:flex;gap:clamp(14px,4.5vw,22px);flex-shrink:0;">
+        <a href="index.html#appendix" style="color:#938a78;font-size:13px;letter-spacing:1px;">附錄</a>
+        <a href="index.html#tools" style="color:#938a78;font-size:13px;letter-spacing:1px;">工具</a>
+      </div>
+    </nav>
+
+    <header style="padding:44px 0 30px;border-bottom:1px solid #e3ddd0;margin-bottom:36px;">
+      <div style="color:#35456a;font-size:12px;letter-spacing:4px;text-transform:uppercase;margin-bottom:18px;">工具地圖 · 個人卷</div>
+      <h1 style="font-family:'Noto Serif TC',serif;font-size:clamp(27px,4.6vw,34px);line-height:1.35;font-weight:600;margin-bottom:16px;text-wrap:balance;">《Thinking in Systems 系統之美》<br>讀完之後，接下來做什麼</h1>
+      <div style="font-family:'EB Garamond','Noto Serif TC',serif;font-size:19px;color:#554d40;line-height:1.7;margin-bottom:20px;">書裡最基本的詞和定義，查證後可以放心用；越到書的後面，主張說得越肯定、範圍越廣，證據反而越薄。</div>
+      <p style="font-size:17px;color:#332f28;margin-bottom:0;line-height:1.95;">這本書分成三部分：先教一套描述系統的詞，再解釋系統為什麼會這樣運作，最後講怎麼動手改變一個系統。我把書裡的核心主張拿去對照外部研究，下面照三部分的順序列出結果，最後是從第一部分做出來的一支工具。</p>
+    </header>
+
+    <div style="background:#fbf9f4;border:1px solid #e3ddd0;border-radius:4px;padding:16px 24px;margin:0 0 40px;">
+      <h3 style="font-family:'Noto Serif TC',serif;font-size:17px;margin:6px 0 4px;color:#241f18;">三部分各自查完的結果</h3>
+      <div style="padding:12px 0;border-bottom:1px solid #efe9dd;"><div style="font-family:'Noto Serif TC',serif;font-size:13px;letter-spacing:1px;color:#35456a;margin-bottom:2px;">第一部分 · 描述系統的詞</div><div style="font-family:'Noto Serif TC',serif;font-size:16px;font-weight:600;color:#4f6b3a;line-height:1.6;margin-bottom:4px;">基本的詞：可以直接用</div><div style="font-size:15px;color:#4d463b;line-height:1.85;">存量與流量：一樣東西現在有多少，以及每段時間進來、出去多少。兩種回饋迴路：一種讓變化越滾越大，一種把結果拉回原本的目標。從行為推斷目標：看一個系統長期實際做了什麼，倒推它真正在追求什麼。這些是描述和推理用的工具，本身不宣稱任何事實，可以放心拿來分析自己的處境。</div></div>
+      <div style="padding:12px 0;border-bottom:1px solid #efe9dd;"><div style="font-family:'Noto Serif TC',serif;font-size:13px;letter-spacing:1px;color:#35456a;margin-bottom:2px;">第二部分 · 系統為什麼會這樣</div><div style="font-family:'Noto Serif TC',serif;font-size:16px;font-weight:600;color:#9c5a3c;line-height:1.6;margin-bottom:4px;">延遲會讓結果來回擺盪，這點成立；說延遲是景氣起伏的主因，站不住</div><div style="font-size:15px;color:#4d463b;line-height:1.85;">一個調整要過一段時間才看得到效果，人卻在看到效果之前一再加碼，結果就會過頭、再拉回，來回擺盪。這在實驗裡一再重現。作者進一步說這是景氣起伏的主要原因，查不到足夠證據，全書查證後判定站不住的就是這一條；下面第三部分的兩條，一條是沒有研究測過，一條是效果比書裡說的小。書裡也說人常為了效率犧牲應變的彈性，這種情況確實會發生，但多常發生沒有人量過。</div></div>
+      <div style="padding:12px 0;"><div style="font-family:'Noto Serif TC',serif;font-size:13px;letter-spacing:1px;color:#35456a;margin-bottom:2px;">第三部分 · 怎麼介入</div><div style="font-family:'Noto Serif TC',serif;font-size:16px;font-weight:600;color:#9c5a3c;line-height:1.6;margin-bottom:4px;">十二層的介入排序：沒有研究測過</div><div style="font-size:15px;color:#4d463b;line-height:1.85;">書裡把改變一個系統的做法排成十二層，從調整一個數字，到改變整個系統背後的想法，由淺到深。這個排序找不到任何研究判斷對錯，只能當成由淺到深問自己的順序，不能當成越後面越有效；作者自己也寫了順序不固定。</div><div style="font-size:15px;color:#4d463b;line-height:1.85;margin-top:8px;"><b style="color:#9c5a3c;">另一條：讓人看見自己的用量就會改變。</b>確實有效，但效果小：研究裡讓人看見自己的用電或用水，用量平均只減少個位數百分比，比書裡描述的小得多。</div></div>
+    </div>
+
+    <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.4;margin:0 0 8px;display:flex;align-items:baseline;gap:12px;"><i style="font-style:normal;font-size:18px;margin-right:2px;color:#35456a;">●</i>從第一部分做出來的工具 <span style="font-size:13px;letter-spacing:2px;color:#938a78;font-weight:400;">一個</span></h2>
+    <div style="font-size:15px;color:#6b6353;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid #e3ddd0;line-height:1.85;">選它是因為它只用到書裡最基本的定義，不依賴後面那些查證後要打折扣的主張。</div>
+
+    <div style="border:1px solid #e3ddd0;background:#fbf9f4;border-radius:4px;padding:24px 26px;margin-bottom:40px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap;"><h3 style="font-family:'Noto Serif TC',serif;font-size:20px;font-weight:600;line-height:1.35;">目標對帳卡（Nº 35）</h3><span style="font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:3px 9px;background:#35456a;color:#fbf9f4;border:1px solid #35456a;white-space:nowrap;">已上線</span></div>
+      <div style="font-size:13px;color:#938a78;letter-spacing:.5px;margin-bottom:12px;">來自第 1 章：系統的目標要從它實際的行為去推</div>
+      <p style="font-size:15px;margin-bottom:12px;color:#4d463b;line-height:1.85;">寫下你說最重要的三件事，填上個月每件實際分到的時數與花費，再寫清單外分走最多時間或錢的兩件事。並排之後，逐項判斷差距從哪裡來，各寫一句下一步。</p>
+      <div style="background:rgba(53,69,106,.05);border-left:2px solid #35456a;padding:12px 16px;margin-top:14px;font-size:15px;line-height:1.8;color:#4d463b;"><b style="font-family:'Noto Serif TC',serif;color:#35456a;display:block;margin-bottom:4px;font-size:13px;letter-spacing:1px;">什麼時候會不準（我補的）</b>看得到的選擇，是在乎程度和外部限制合起來的結果，單看時數和花費分不出兩者。所以對出差距之後，工具一定先問你：比較像沒那麼在乎，還是被擋住了？選被擋住，下一步只問擋路的事。上個月不典型可以勾起來，卡片會提醒你先多記一兩個月再判斷。工具也只讓你對照自己，別人的限制你看不到。</div>
+      <p style="margin-top:14px;margin-bottom:0;"><a href="tool-goal-ledger.html" style="color:#35456a;font-size:15px;">開始使用 →</a></p>
+    </div>
+
+    <div style="border:1px solid #cec6b4;background:#fbf9f4;border-radius:4px;padding:22px 24px;margin-bottom:40px;">
+      <h3 style="font-family:'Noto Serif TC',serif;font-size:15px;margin-bottom:10px;color:#241f18;">這次沒做的構想</h3>
+      <p style="font-size:15px;color:#4d463b;line-height:1.85;margin-bottom:0;">讀完這本書我還列了七個工具構想，這次都沒有做。原因有三種：有的依賴書裡查證後要打折扣的數字；有的做出來很容易被讀成預測景氣，或被讀成介入方法的效力排名；有的要先學會畫系統圖，門檻太高。</p>
+    </div>
+
+    <div style="border:1px solid #cec6b4;border-radius:4px;padding:32px;text-align:center;margin:44px 0 14px;background:#fbf9f4;box-shadow:inset 0 0 0 4px #f3efe7,inset 0 0 0 5px #cec6b4;">
+      <div style="font-family:'Noto Serif TC',serif;font-size:20px;color:#35456a;margin-bottom:8px;">❦</div>
+      <div style="font-family:'Noto Serif TC',serif;font-size:19px;font-weight:600;margin-bottom:8px;">這支工具背後的查證過程</div>
+      <p style="font-size:15px;color:#554d40;margin-bottom:20px;line-height:1.85;font-family:'EB Garamond','Noto Serif TC',serif;">為什麼看行為比看說法準，以及它在哪裡會失準。</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <a href="article-said-vs-done.html" style="display:inline-block;background:#35456a;color:#fbf9f4;padding:14px 26px;border-radius:2px;font-size:14px;letter-spacing:2px;">你說最重要的事，上個月分到多少時間？ →</a>
+      </div>
+    </div>
+
+    <div style="font-size:13px;color:#938a78;line-height:1.8;border-top:1px solid #e3ddd0;padding-top:20px;margin-top:38px;">這一頁是我讀《系統之美》後自行整理的判斷與取捨，不代表原書立場，也未引用書中原文。這支工具用到的文獻列在對應文章的末尾，其他幾條主張的查證文獻沒有放在這一頁；部分判斷依據的是中譯本，英文原著全書我沒有取得，對照的是公開節錄。書中方法是否適合你，請自行判斷。</div>
+
+    <div style="border-top:1px solid #e3ddd0;margin-top:34px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <a href="index.html#appendix" style="font-size:13px;letter-spacing:1px;color:#938a78;">← 回書目</a>
+      <a href="index.html" style="font-size:13px;letter-spacing:1px;color:#35456a;">回目錄首頁 →</a>
+    </div>
+
+    <footer style="color:#938a78;font-size:12px;text-align:center;padding:44px 0 48px;letter-spacing:.5px;">
+      <span style="font-family:'Noto Serif TC',serif;">TOOLBOOK<span style="color:#35456a;">.</span> EDITIONS</span> · 把好書變成工具
+          <div style="margin-top:8px;font-size:11px;color:#a89f8c;letter-spacing:.5px;">© 2026 Toolbook · 內容著作權所有，轉載請註明出處</div>
+    </footer>
+
+  </div>
+</div>
+</body>
+</html>
