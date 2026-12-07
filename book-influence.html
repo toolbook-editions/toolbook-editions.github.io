@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 測試流量開關：?qa=1 起、?qa=0 還原 */(function(){try{var s=location.search,k="toolbook_qa";if(/[?&]qa=1(&|$)/.test(s))localStorage.setItem(k,"1");if(/[?&]qa=0(&|$)/.test(s))localStorage.removeItem(k);if(localStorage.getItem(k)==="1")window["ga-disable-G-CKM6MRRVBM"]=true;}catch(e){}})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CKM6MRRVBM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CKM6MRRVBM');</script>
+<title>《Influence 影響力》工具地圖 · 七條線索，查證之後 · Toolbook</title>
+<meta name="description" content="這本書把讓人答應的捷徑歸成七條線索，每一條都寫了兩面：說服者怎麼用、被說服的人怎麼防。逐條查證後的地圖：方向大多對，書中的數字多半來自最有利的那一次實驗；能做成工具的，是用一招之前先核對條件。">
+<link rel="stylesheet" href="fonts.css?v=2">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:#f3efe7;color:#241f18;font-family:"Noto Serif TC",-apple-system,"PingFang TC",serif;line-height:1.9;-webkit-font-smoothing:antialiased;}
+  a{color:#9c5b3f;text-decoration:none;transition:.18s;}
+  a:hover{color:#7a4530;}
+  ::selection{background:rgba(156,91,63,.15);}
+  .cue{border-top:1px solid #e3ddd0;padding:22px 0 6px;}
+  .cue h3{font-family:'Noto Serif TC',serif;font-size:19px;font-weight:600;line-height:1.5;margin-bottom:4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+  .cue h3 span{font-size:11px;letter-spacing:2px;color:#938a78;font-weight:400;}
+  .cue .says{font-size:16px;color:#332f28;line-height:1.85;margin-bottom:12px;}
+  .cue .rows{display:grid;grid-template-columns:88px 1fr;gap:6px 14px;font-size:15px;line-height:1.8;color:#4d463b;margin-bottom:12px;}
+  .cue .rows b{font-family:'Noto Serif TC',serif;font-weight:600;font-size:13px;letter-spacing:1px;color:#9c5b3f;padding-top:2px;}
+  .cue .rows b.grey{color:#938a78;}
+  @media(max-width:600px){
+    nav{flex-direction:column !important;align-items:flex-start !important;gap:11px !important;padding:16px 0 14px !important;}
+    nav > a{letter-spacing:clamp(2px,1.4vw,4px) !important;font-size:clamp(17px,5vw,19px) !important;}
+    nav > a .ed{font-size:10px !important;letter-spacing:2px !important;margin-left:8px !important;display:inline !important;}
+    nav > div{gap:20px !important;}
+    nav > div a{font-size:12px !important;letter-spacing:1px !important;}
+    .two-col{grid-template-columns:1fr !important;}
+    .cue .rows{grid-template-columns:1fr !important;gap:0 !important;}
+    .cue .rows b{padding-top:8px;}
+  }
+</style>
+<!-- toolbook-icons -->
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-f.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f3efe7">
+</head>
+<body>
+<div style="position:relative;min-height:100vh;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E&quot;);">
+  <div style="max-width:760px;margin:0 auto;padding:0 26px;">
+
+    <nav style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;position:sticky;top:0;z-index:5;background:#f3efe7;border-bottom:1px solid #e3ddd0;">
+      <a href="founders.html" style="font-family:'Noto Serif TC',serif;font-size:clamp(15px,4.2vw,17px);letter-spacing:clamp(1px,1.2vw,4px);font-weight:600;color:#241f18;white-space:nowrap;">TOOLBOOK<span style="color:#9c5b3f;">.</span><span class="ed" style="font-size:10px;letter-spacing:clamp(1px,0.8vw,3px);color:#9c5b3f;text-transform:uppercase;font-weight:400;margin-left:clamp(4px,1.5vw,7px);">創業卷</span></a>
+      <div style="display:flex;gap:clamp(14px,4.5vw,22px);flex-shrink:0;">
+        <a href="founders.html#tools" style="color:#938a78;font-size:13px;letter-spacing:1px;">工具</a>
+        <a href="founders.html#maps" style="color:#938a78;font-size:13px;letter-spacing:1px;">地圖</a>
+        <a href="index.html" style="color:#938a78;font-size:13px;letter-spacing:1px;">個人卷</a>
+      </div>
+    </nav>
+
+    <header style="padding:44px 0 30px;border-bottom:1px solid #e3ddd0;margin-bottom:36px;">
+      <div style="color:#9c5b3f;font-size:12px;letter-spacing:4px;text-transform:uppercase;margin-bottom:18px;">工具地圖 · 創業卷</div>
+      <h1 style="font-family:'Noto Serif TC',serif;font-size:clamp(27px,4.6vw,34px);line-height:1.35;font-weight:600;margin-bottom:16px;text-wrap:balance;">《Influence 影響力》<br>七條線索，查證之後</h1>
+      <div style="font-family:'EB Garamond','Noto Serif TC',serif;font-size:19px;color:#554d40;line-height:1.7;margin-bottom:20px;">人在沒時間細想的時候，會只憑一條通常可靠的線索就答應別人。這本書把最常用的線索歸成七條。</div>
+      <p style="font-size:17px;color:#332f28;margin-bottom:18px;line-height:1.95;">作者的論點分三層：人大多時候靠捷徑做決定，這通常是對的；最常讓人答應的捷徑可以歸成七類，每一類背後都是一條平常對人有益的社會規範；有人會刻意偽造這些線索，所以防範的方法不是放棄捷徑，是認出哪些線索是假的。全書每一章都寫兩面：說服的人怎麼用，被說服的人怎麼防。</p>
+      <p style="font-size:17px;color:#332f28;margin-bottom:0;line-height:1.95;">我從第 1 章、其中六條線索，再加上一個關於全書論證方式的整體說法，挑出最常被引用的八個主張，逐條找原研究，以及後來別人照同樣程序重做的實驗來核對。結果沒有一條能不加條件直接用，但也沒有一條被整個推翻：方向大多還在，被縮小的是效果大小和適用範圍：<b style="color:#9c5b3f;">書中的數字多半來自最有利的那一次實驗。</b></p>
+    </header>
+
+    <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.4;margin:0 0 8px;">七條線索，每條三件事</h2>
+    <div style="font-size:15px;color:#6b6353;margin-bottom:10px;line-height:1.85;">照書的章序排。每一條寫：書怎麼說、查證後還剩多少、書自己教的防法。我沒有逐條查證的地方，直接寫沒查。</div>
+
+    <div class="cue">
+      <h3>開場：一句「因為」<span>第 1 章</span></h3>
+      <div class="says">七條線索之前，書先講人有多容易自動反應。最常被引的例子是：請人讓你先用影印機時，只要加一句「因為」，哪怕理由很空，答應的人就多很多。這就是後面工具裡的「給理由」。</div>
+      <div class="rows">
+        <b>查證後</b><div>這個結果只出現在小請求。同一篇論文裡，要印很多頁時，空洞的理由和不給理由一樣；後來別人重做兩次沒有成功，而且只顧自己方便的理由反而讓答應的人變少，表示人有在聽理由的內容。</div>
+      </div>
+    </div>
+
+    <div class="cue">
+      <h3>互惠<span>第 2 章</span></h3>
+      <div class="says">別人先給了好處，我們覺得該回報。讓步也算一種給：先提一個會被拒的大要求，再退到真正想要的，對方會覺得自己也該讓一步。</div>
+      <div class="rows">
+        <b>查證後</b><div>先大後小的效果，2021 年有研究者照原程序重做，而且事先公開了要怎麼分析（避免事後挑對自己有利的算法），結果重現了，數字和原研究接近。但要五個條件同時成立：同一個人提、兩個要求替同一個對象爭取、帶公益性質、面對面、緊接著提。缺一條，就看不出確定的效果。至於對方後來有沒有真的照做，依我讀到的其他文獻對兩份總整理的轉述（原文我沒有取得），效果很小。先送東西再提要求的那一半，我沒有逐條查。</div>
+        <b class="grey">書教的防法</b><div>別人的好意照收；確定是手法之後，就不必覺得欠了人情。</div>
+      </div>
+    </div>
+
+    <div class="cue">
+      <h3>喜好<span>第 3 章</span></h3>
+      <div class="says">人比較容易答應自己喜歡的人。外表、相似、稱讚、一起合作、和好事連在一起，都會讓人產生好感，當事人多半不自覺。</div>
+      <div class="rows">
+        <b>查證後</b><div>這一章我沒有逐條找原研究核對。</div>
+        <b class="grey">書教的防法</b><div>不必逐一識破好感從哪裡來，只要問：這份好感是不是來得太快、太強？是的話，就把這個人和這筆交易分開判斷。這一條作者沒有引研究。</div>
+      </div>
+    </div>
+
+    <div class="cue">
+      <h3>社會認同<span>第 4 章</span></h3>
+      <div class="says">不確定怎麼做才對時，人會看別人怎麼做。所以宣傳『很多人都在做壞事』，可能讓壞事變多。</div>
+      <div class="rows">
+        <b>查證後</b><div>告示寫『很多人都這樣做』，減少壞事的效果比其他寫法差，有兩個獨立研究支持。不過，書中最常被引的例子要打折：國家公園為了減少遊客撿走石化木，試了幾種告示，書說強調『很多人都在拿』的那塊告示讓偷竊幾乎變成三倍。但那份論文四組都有告示，沒有不放告示的比較組；書拿來算三倍的那個平時偷竊率，論文裡找不到。另一個有比較組的類似研究顯示，這種寫法在幾種告示裡效果最差，但仍然比完全不放告示好。所以準確的說法是『不如別的寫法』，不是『讓壞事變多』。</div>
+        <b class="grey">書教的防法</b><div>平時照樣參考別人怎麼做，但要能認出假的人數證據（例如假評論、僱人排隊），並不時用別的來源對照。書裡靠肉眼認出假評論這一步，現在很難做到：文字評論可以由機器大量生成，破綻不再明顯。改用別的來源核對，比盯著評論找破綻可靠。</div>
+      </div>
+    </div>
+
+    <div class="cue">
+      <h3>權威<span>第 5 章</span></h3>
+      <div class="says">人從小被教要服從權威，大多數時候這樣做有好處，所以會不假思索地服從，甚至只對頭銜、制服這些標記反應。</div>
+      <div class="rows">
+        <b>查證後</b><div>情境會大幅影響人服不服從，這一點後來的重做做得出來。書引的是最有名的那個服從實驗：研究者要參加的人在另一人答錯時按鈕電擊對方，電壓一級一級往上加（電擊其實是假的）。書說約三分之二的人按到了最高一級；但把這個實驗的各種版本合起來，按到最高一級的不到一半。也有研究者認為，參加的人照做是因為認同研究的目的，不單是服從。</div>
+        <b class="grey">書教的防法</b><div>問兩個問題：他是這件事的真正專家嗎？他說的是真話嗎？這兩個問題有作者自己的實驗支持：受過訓練、專注看代言人真正資格的人，比較會評估廣告；而且人要先承認自己也會上當，訓練才有用。</div>
+      </div>
+    </div>
+
+    <div class="cue">
+      <h3>稀缺<span>第 6 章</span></h3>
+      <div class="says">東西越難得到，人越覺得它有價值；原本有、後來變少的，比一直很少的更吸引人。</div>
+      <div class="rows">
+        <b>查證後</b><div>『由多變少評價更高』有原研究支持。後來把一百多個研究合起來算，稀缺對購買意願的效果偏小到中等。書把這一點延伸到逆反（選擇被拿走就更想要），那一段要另找證據，原研究沒有測。</div>
+        <b class="grey">書教的防法</b><div>情緒一高漲，就當作停下來的訊號，再問自己：要它是為了擁有，還是為了用？</div>
+      </div>
+    </div>
+
+    <div class="cue">
+      <h3>承諾與一致<span>第 7 章</span></h3>
+      <div class="says">人想讓言行一致，也想讓別人看到自己一致。所以先求一個小承諾，再提一個和它一致的大要求，對方比較容易答應。</div>
+      <div class="rows">
+        <b>查證後</b><div>書引的經典實驗，是請住戶答應在自家院子立一塊很大的安全駕駛告示牌：之前先答應過一件小事的住戶，答應的比例高很多。但那個大數字量的是住戶嘴上答應，告示牌從來沒有真的立起來。2013 年有人照原程序在兩個國家重做，都看不出效果；把很多研究合起來看，效果仍在，只是小。2024 年的總整理發現，答應一件小事之後、為了前後一致再答應下一件，這種效果只在公益類請求裡穩定出現。書說主動、公開、費力、自己選的承諾合起來最持久，四項一起測過的研究我沒找到。</div>
+        <b class="grey">書教的防法</b><div>發現自己被一個承諾套住、胃一陣收緊時，直接說出來；拿不準時問自己：如果回到當初，還會這樣選嗎？以心裡冒出的第一個感覺為準。這一條作者說是自己的猜想，沒有研究測過。</div>
+      </div>
+    </div>
+
+    <div class="cue" style="border-bottom:1px solid #e3ddd0;padding-bottom:14px;">
+      <h3>聯盟<span>第 8 章</span></h3>
+      <div class="says">人傾向順從自己人。作者強調不是『像我們』，是『是我們』：血緣、同鄉，或一起同步做過事、一起吃過苦。</div>
+      <div class="rows">
+        <b>查證後</b><div>一起同步做事會讓人覺得彼此更親近，有總整理支持。但看實際有沒有出手幫忙，結果就弱很多：在研究者不知道誰屬於哪一組、比較不會無意間影響結果的那幾個研究裡，效果小到不能排除是零。</div>
+        <b class="grey">書提醒的界線</b><div>『我們』也會讓人包庇圈內的錯。</div>
+      </div>
+    </div>
+
+    <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.4;margin:50px 0 8px;">回頭核對原書之後</h2>
+    <div style="border:1px solid #cec6b4;background:#fbf9f4;border-radius:4px;padding:22px 24px;margin:14px 0 16px;">
+      <p style="font-size:15px;color:#4d463b;line-height:1.85;margin-bottom:12px;">查證時我先寫了一份對這本書的批評，共二十五條，再回原書逐條核對：兩條被書本身推翻，另有八條的理由要改；其餘十五條仍然成立，其中六條本來就是作者自己交代過的限制。最常見的錯是<b style="color:#9c5b3f;">我把書轉述得比書本身粗</b>：書在幾個地方明明把對方嘴上答應和後來真的去做分開報了，也明明在防範一節用了作者自己的實驗。</p>
+      <p style="font-size:15px;color:#4d463b;line-height:1.85;margin-bottom:0;">仍然成立的批評裡，我認為最重要的是兩條。第一，防範方法的證據標準前後不一：權威那一章的防法經過實驗，承諾與喜好那兩章的防法沒有。第二，書通常只報最有名的那一次實驗，很少交代後來重做的結果；另外有不少百分比，在我用的版本裡找不到出處。</p>
+    </div>
+
+    <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.4;margin:50px 0 8px;">工具做到哪裡</h2>
+    <div style="font-size:15px;color:#6b6353;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid #e3ddd0;line-height:1.85;"><b style="color:#9c5b3f;">這本書上線一支工具：說服技巧條件卡（創業卷第 18 號工具）</b>。另有一個方向暫時不做，一類明確不做。狀態改了，這一頁會跟著改。</div>
+
+    <div class="two-col" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
+      <div style="border:1px solid #cec6b4;background:#f6efe6;padding:18px 20px;border-radius:4px;"><b style="font-family:'Noto Serif TC',serif;font-size:15px;display:block;margin-bottom:5px;"><a href="tool-tactic-conditions.html">說服技巧條件卡</a> <span style="font-size:11px;letter-spacing:1px;color:#9c5b3f;font-weight:400;">已上線 · Nº 18</span></b><span style="font-size:15px;color:#6b6353;line-height:1.75;">只收條件查證過的三招：先大後小、先求小承諾、給理由。選一招，寫下你要的是嘴上答應還是實際付款，逐條核對它要的條件，卡片告訴你目前的研究支持到哪一步、缺了哪一條。</span></div>
+      <div style="border:1px solid #e3ddd0;background:#fbf9f4;padding:18px 20px;border-radius:4px;"><b style="font-family:'Noto Serif TC',serif;font-size:15px;display:block;margin-bottom:5px;">防範卡 <span style="font-size:11px;letter-spacing:1px;color:#9a927e;font-weight:400;">暫時不做</span></b><span style="font-size:15px;color:#6b6353;line-height:1.75;">有研究支持的防範，是先承認自己也會上當、再學辨認手法，而且要隔一段時間重複提醒。書第 7 章教人以心裡冒出的第一個感覺為準，那一套沒有研究測過。一張只用一次的卡，做不到重複提醒。</span></div>
+    </div>
+    <div style="background:rgba(156,91,63,.05);border-left:2px solid #9c5b3f;padding:12px 16px;font-size:15px;line-height:1.8;color:#4d463b;margin-bottom:16px;"><b style="font-family:'Noto Serif TC',serif;color:#9c5b3f;display:block;margin-bottom:4px;font-size:13px;letter-spacing:1px;">明確不做的</b>限量倒數產生器、權威包裝產生器這一類。書最後一章自己畫了界線：反對的是偽造和歪曲線索，不是使用線索。做成產生器，等於替使用者製造假的稀缺和假的權威。</div>
+
+    <div style="border:1px solid #cec6b4;border-radius:4px;padding:32px;text-align:center;margin:44px 0 14px;background:#fbf9f4;box-shadow:inset 0 0 0 4px #f3efe7,inset 0 0 0 5px #cec6b4;">
+      <div style="font-family:'Noto Serif TC',serif;font-size:20px;color:#9c5b3f;margin-bottom:8px;">❦</div>
+      <div style="font-family:'Noto Serif TC',serif;font-size:19px;font-weight:600;margin-bottom:8px;">三招的方向都還在，但效果比傳說中小</div>
+      <p style="font-size:15px;color:#554d40;margin-bottom:20px;line-height:1.85;font-family:'EB Garamond','Noto Serif TC',serif;">這一篇逐招寫原研究和後來的重做各量到什麼、要哪些條件，以及創業者用之前該核對的三件事。</p>
+      <a href="article-conditions-first.html" style="display:inline-block;background:#9c5b3f;color:#fbf9f4;padding:14px 30px;border-radius:2px;font-size:15px;letter-spacing:2px;">說服技巧有效，但比傳說中小 →</a>
+    </div>
+
+    <div style="font-size:13px;color:#938a78;line-height:1.8;border-top:1px solid #e3ddd0;padding-top:20px;margin-top:38px;">這一頁整理的是我讀《Influence 影響力》新擴充版之後的取捨與判斷，原書立場不由我代表；頁內沒有引用書裡的原文，也沒有沿用書裡的案例與人物。我讀的是簡體中文譯本，繁體中文版書名為《影響力：讓人乖乖聽話的說服術》。查證用到的文獻列在上面那篇文章末尾；喜好一章、以及互惠一章先送東西的部分，我沒有逐條查證。方法是否適合你，請自行判斷。</div>
+
+    <div style="border-top:1px solid #e3ddd0;margin-top:34px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <a href="founders.html#maps" style="font-size:13px;letter-spacing:1px;color:#938a78;">← 回創業卷地圖</a>
+      <a href="founders.html" style="font-size:13px;letter-spacing:1px;color:#9c5b3f;">回創業卷首頁 →</a>
+    </div>
+
+    <footer style="color:#938a78;font-size:12px;text-align:center;padding:44px 0 48px;letter-spacing:.5px;">
+      <span style="font-family:'Noto Serif TC',serif;">TOOLBOOK<span style="color:#9c5b3f;">.</span> 創業卷</span> · 把好書變成工具
+          <div style="margin-top:8px;font-size:11px;color:#a89f8c;letter-spacing:.5px;">© 2026 Toolbook · 內容著作權所有，轉載請註明出處</div>
+    </footer>
+
+  </div>
+</div>
+</body>
+</html>
