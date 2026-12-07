@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 測試流量開關：?qa=1 起、?qa=0 還原 */(function(){try{var s=location.search,k="toolbook_qa";if(/[?&]qa=1(&|$)/.test(s))localStorage.setItem(k,"1");if(/[?&]qa=0(&|$)/.test(s))localStorage.removeItem(k);if(localStorage.getItem(k)==="1")window["ga-disable-G-CKM6MRRVBM"]=true;}catch(e){}})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CKM6MRRVBM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CKM6MRRVBM');</script>
+<title>《Lean Analytics 精實數據分析》工具地圖 · 先劃線，再看數字 · Toolbook</title>
+<meta name="description" content="這本書用『哪一種生意』和『走到哪一段』兩個問題，替你挑出現在最該盯的一個數字。逐條查證後的地圖：交叉表的骨架好用，表上的數字不能照抄；最站得住的一步是看數據之前先劃線，而書少了一個看著那條線的人。">
+<link rel="stylesheet" href="fonts.css?v=2">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:#f3efe7;color:#241f18;font-family:"Noto Serif TC",-apple-system,"PingFang TC",serif;line-height:1.9;-webkit-font-smoothing:antialiased;}
+  a{color:#9c5b3f;text-decoration:none;transition:.18s;}
+  a:hover{color:#7a4530;}
+  ::selection{background:rgba(156,91,63,.15);}
+  .num-wrap{overflow-x:auto;margin:0 0 14px;}
+  .num{width:100%;border-collapse:collapse;font-size:14px;line-height:1.7;min-width:560px;}
+  .num th{font-family:'Noto Serif TC',serif;font-weight:600;text-align:left;color:#6b6353;font-size:13px;letter-spacing:1px;padding:8px 10px;border-bottom:1px solid #cec6b4;}
+  .num td{padding:10px;border-bottom:1px solid #e3ddd0;vertical-align:top;color:#4d463b;}
+  .num td:first-child{font-family:'Noto Serif TC',serif;color:#241f18;white-space:nowrap;}
+  /* 手機版：兩行式頁首（品牌獨佔上排維持大器、連結退下排），全站一致 */
+  @media(max-width:600px){
+    nav{flex-direction:column !important;align-items:flex-start !important;gap:11px !important;padding:16px 0 14px !important;}
+    nav > a{letter-spacing:clamp(2px,1.4vw,4px) !important;font-size:clamp(17px,5vw,19px) !important;}
+    nav > a .ed{font-size:10px !important;letter-spacing:2px !important;margin-left:8px !important;display:inline !important;}
+    nav > div{gap:20px !important;}
+    nav > div a{font-size:12px !important;letter-spacing:1px !important;}
+    .two-col{grid-template-columns:1fr !important;}
+    .axis-row{grid-template-columns:1fr !important;gap:2px !important;}
+  }
+</style>
+<!-- toolbook-icons -->
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-f.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f3efe7">
+</head>
+<body>
+<div style="position:relative;min-height:100vh;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E&quot;);">
+  <div style="max-width:760px;margin:0 auto;padding:0 26px;">
+
+    <nav style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;position:sticky;top:0;z-index:5;background:#f3efe7;border-bottom:1px solid #e3ddd0;">
+      <a href="founders.html" style="font-family:'Noto Serif TC',serif;font-size:clamp(15px,4.2vw,17px);letter-spacing:clamp(1px,1.2vw,4px);font-weight:600;color:#241f18;white-space:nowrap;">TOOLBOOK<span style="color:#9c5b3f;">.</span><span class="ed" style="font-size:10px;letter-spacing:clamp(1px,0.8vw,3px);color:#9c5b3f;text-transform:uppercase;font-weight:400;margin-left:clamp(4px,1.5vw,7px);">創業卷</span></a>
+      <div style="display:flex;gap:clamp(14px,4.5vw,22px);flex-shrink:0;">
+        <a href="founders.html#tools" style="color:#938a78;font-size:13px;letter-spacing:1px;">工具</a>
+        <a href="founders.html#maps" style="color:#938a78;font-size:13px;letter-spacing:1px;">地圖</a>
+        <a href="index.html" style="color:#938a78;font-size:13px;letter-spacing:1px;">個人卷</a>
+      </div>
+    </nav>
+
+    <header style="padding:44px 0 30px;border-bottom:1px solid #e3ddd0;margin-bottom:36px;">
+      <div style="color:#9c5b3f;font-size:12px;letter-spacing:4px;text-transform:uppercase;margin-bottom:18px;">工具地圖 · 創業卷</div>
+      <h1 style="font-family:'Noto Serif TC',serif;font-size:clamp(27px,4.6vw,34px);line-height:1.35;font-weight:600;margin-bottom:16px;text-wrap:balance;">《Lean Analytics 精實數據分析》<br>先劃線，再看數字</h1>
+      <div style="font-family:'EB Garamond','Noto Serif TC',serif;font-size:19px;color:#554d40;line-height:1.7;margin-bottom:20px;">你在做哪一種生意、走到了哪一段——兩個答案一交叉，就知道這段時間最該盯哪一個數字。</div>
+      <p style="font-size:17px;color:#332f28;margin-bottom:18px;line-height:1.95;">這本書要解決的問題很實際：新創能看的數字太多，看完全部等於什麼都沒看。它把挑數字這件事拆成兩條軸，六種生意乘上五個階段，每一格對應一個最優先的指標，再替每種生意附上一組參考門檻。</p>
+      <p style="font-size:17px;color:#332f28;margin-bottom:18px;line-height:1.95;">我把全書的主張抽成七條命題，正反兩方各自去找研究，另外查了一輪『這些做法今天還做不做得到』。然後把自己寫下的二十二條批評逐條拿回原文核對：四條被書本身推翻，十四條的理由要改。下面每一條判斷，都是兩輪查完之後還留得住的。</p>
+      <p style="font-size:17px;color:#332f28;margin-bottom:0;line-height:1.95;"><b style="color:#9c5b3f;">結論先講：交叉表的骨架好用，表上的數字不能照抄。</b>全書證據最好的一步，是看數據之前先把線劃好。研究裡這一步有效的做法，都有一個外人或一條規則看著那條線；書把這件事交給了團隊自己的誠實。</p>
+    </header>
+
+    <div style="background:#fbf9f4;border:1px solid #e3ddd0;border-radius:4px;padding:22px 24px;margin:0 0 40px;">
+      <h3 style="font-family:'Noto Serif TC',serif;font-size:15px;margin-bottom:14px;color:#241f18;">這本書的形狀：兩條軸，一個交叉點</h3>
+      <div class="axis-row" style="display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;font-size:15px;line-height:1.85;color:#5a5344;padding:5px 0;"><b style="font-family:'Noto Serif TC',serif;color:#6f7f5c;white-space:nowrap;">生意軸</b><span>第 7–13 章。電子商務、訂閱制軟體、免費行動應用、媒體網站、使用者產生內容的網站、雙邊市場——錢從哪裡來，決定哪個數字跟錢有關。</span></div>
+      <div class="axis-row" style="display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;font-size:15px;line-height:1.85;color:#5a5344;padding:5px 0;"><b style="font-family:'Noto Serif TC',serif;color:#6f7f5c;white-space:nowrap;">階段軸</b><span>第 14–19 章。共感、黏著、口碑擴散、營收、規模——每一段要先解決的風險不一樣。</span></div>
+      <div class="axis-row" style="display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;font-size:15px;line-height:1.85;color:#5a5344;padding:5px 0;"><b style="font-family:'Noto Serif TC',serif;color:#6f7f5c;white-space:nowrap;">交叉點</b><span>第 20–28 章。兩條軸交出一個最優先的指標，再為它劃一條線，並給每種生意一組參考數字。</span></div>
+      <div style="background:rgba(156,91,63,.05);border-left:2px solid #9c5b3f;padding:12px 16px;margin-top:14px;font-size:15px;line-height:1.8;color:#4d463b;"><b style="font-family:'Noto Serif TC',serif;color:#9c5b3f;display:block;margin-bottom:4px;font-size:13px;letter-spacing:1px;">最常被轉述的，剛好是最弱的那一塊</b>第 21–27 章那一組參考數字最好記、最常被引用，查證下來卻沒有一個出自有樣本、有方法的研究。作者在第 28 章自己說這些數字很粗略。下面第二節逐條寫今天該換成什麼。</div>
+    </div>
+
+    <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.4;margin:0 0 8px;display:flex;align-items:baseline;gap:12px;"><i style="font-style:normal;font-size:18px;margin-right:2px;color:#6f7f5c;">◧</i>照書走的四步，逐步拆</h2>
+    <div style="font-size:15px;color:#6b6353;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid #e3ddd0;line-height:1.85;">照書用，你會依序做四件事。每一步我寫：書要你做什麼、查完之後站不站得住、要改的話改哪裡。</div>
+
+    <div style="border:1px solid #e3ddd0;background:#fbf9f4;border-radius:4px;padding:24px 26px;margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap;"><h3 style="font-family:'Noto Serif TC',serif;font-size:20px;font-weight:600;line-height:1.35;">第一步 · 認出你在做哪一種生意</h3><span style="font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:3px 9px;background:transparent;color:#6f7f5c;border:1px solid #6f7f5c;white-space:nowrap;">照用</span></div>
+      <div style="font-size:13px;color:#938a78;letter-spacing:.5px;margin-bottom:12px;">書上的做法：先判斷自己屬於六種生意的哪一種，再去看那一種該看的數字</div>
+      <p style="font-size:15px;margin-bottom:12px;color:#4d463b;line-height:1.85;">這一步沒有爭議。賣東西的看每一筆訂單，收月費的看有多少人續訂，靠廣告的看讀者回不回來，各自不同的道理書寫得很清楚。</p>
+      <div style="background:rgba(156,107,82,.07);border-left:2px solid #9c6b52;padding:12px 16px;margin-top:14px;font-size:15px;line-height:1.8;color:#4d463b;"><b style="font-family:'Noto Serif TC',serif;color:#9c6b52;display:block;margin-bottom:4px;font-size:13px;letter-spacing:1px;">媒體網站那一章，要把今天的點擊算進去</b>靠廣告賺錢的算式仍然成立，但前提是搜尋會把讀者送到你的頁面。Pew 研究中心 2025 年的調查發現，搜尋結果出現 AI 摘要時，使用者點進一般連結的比例約 8%，沒有摘要時約 15%。同一篇內容能換到的造訪，已經比書寫成的時候少很多。</div>
+    </div>
+
+    <div style="border:1px solid #e3ddd0;background:#fbf9f4;border-radius:4px;padding:24px 26px;margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap;"><h3 style="font-family:'Noto Serif TC',serif;font-size:20px;font-weight:600;line-height:1.35;">第二步 · 判斷你走到哪一段</h3><span style="font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:3px 9px;background:transparent;color:#9c5b3f;border:1px solid #9c5b3f;white-space:nowrap;">改過才用</span></div>
+      <div style="font-size:13px;color:#938a78;letter-spacing:.5px;margin-bottom:12px;">書上的做法：五個階段照順序走，前一段過了才進下一段</div>
+      <p style="font-size:15px;margin-bottom:12px;color:#4d463b;line-height:1.85;">順序有它的道理：有些風險要等前一段做完才量得到，還沒有人留下來用，就談不上靠口碑擴散。作者也點名了幾種可以不照順序的情況，例如從第一個客戶就收費的生意，以及階段之間互相重疊的時候。</p>
+      <div style="background:rgba(156,107,82,.07);border-left:2px solid #9c6b52;padding:12px 16px;margin-top:14px;font-size:15px;line-height:1.8;color:#4d463b;"><b style="font-family:'Noto Serif TC',serif;color:#9c6b52;display:block;margin-bottom:4px;font-size:13px;letter-spacing:1px;">過關條件只有一半配得到數字</b>第 20 章列了六個『可以進下一段了』的條件。我逐條拿去對後面各章的門檻，嚴格算只有三條找得到對應的數字。其他幾段，書只留了一個『該往下走了嗎』的是非題給你自己答。<b>所以五個階段可以拿來排先後，不能拿來當過關判定。</b></div>
+      <div style="background:rgba(156,107,82,.07);border-left:2px solid #9c6b52;padding:12px 16px;margin-top:14px;font-size:15px;line-height:1.8;color:#4d463b;"><b style="font-family:'Noto Serif TC',serif;color:#9c6b52;display:block;margin-bottom:4px;font-size:13px;letter-spacing:1px;">一個容易讀反的例外</b>常見的轉述是『要靠一大群人才有用的產品，可以先衝人數，再談留存』。回去看原文，作者的意思是先自己想辦法把供給補起來，讓來的人有東西可用，然後照樣先測留存。這個差別很要緊：目前規模最大的一份研究（Lee 與 Kim，2024，三萬八千多家新創）發現，太早擴張的公司比較容易倒，平台型公司尤其明顯。照轉述的版本做，方向剛好相反。</div>
+    </div>
+
+    <div style="border:1px solid #e3ddd0;background:#fbf9f4;border-radius:4px;padding:24px 26px;margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap;"><h3 style="font-family:'Noto Serif TC',serif;font-size:20px;font-weight:600;line-height:1.35;">第三步 · 只挑一個數字全力推</h3><span style="font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:3px 9px;background:transparent;color:#9c5b3f;border:1px solid #9c5b3f;white-space:nowrap;">改過才用</span></div>
+      <div style="font-size:13px;color:#938a78;letter-spacing:.5px;margin-bottom:12px;">書上的做法：這段時間只有一個最優先的指標，其他數字照看就好</div>
+      <p style="font-size:15px;margin-bottom:12px;color:#4d463b;line-height:1.85;">排出第一順位有研究撐：有給目標的面向會進步，沒給目標的不會（Locke 與 Latham，2002）。作者也想過副作用，他在書裡要讀者自問：全公司只推這一個數字，會有什麼東西壞掉。</p>
+      <div style="background:rgba(156,91,63,.05);border-left:2px solid #9c5b3f;padding:12px 16px;margin-top:14px;font-size:15px;line-height:1.8;color:#4d463b;"><b style="font-family:'Noto Serif TC',serif;color:#9c5b3f;display:block;margin-bottom:4px;font-size:13px;letter-spacing:1px;">還早的時候，挑一個量『學到什麼』的數字</b>反面的研究都打在『結果型』的數字上，例如轉換率、營收。任務又新又複雜時，盯著結果的人表現反而比較差；被選中的數字也容易慢慢取代它原本代表的目標，大家開始為數字本身努力。還沒證明有人會留下來用之前，第一順位放『這一輪驗證了幾個假設』這類數字比較穩。另外要知道：只盯一個比盯兩三個好，目前查不到證據。</div>
+    </div>
+
+    <div style="border:1px solid #e3ddd0;background:#fbf9f4;border-radius:4px;padding:24px 26px;margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap;"><h3 style="font-family:'Noto Serif TC',serif;font-size:20px;font-weight:600;line-height:1.35;">第四步 · 看數據之前先劃線</h3><span style="font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:3px 9px;background:transparent;color:#6f7f5c;border:1px solid #6f7f5c;white-space:nowrap;">最站得住 · 補一格</span></div>
+      <div style="font-size:13px;color:#938a78;letter-spacing:.5px;margin-bottom:12px;">書上的做法：在看到結果之前，先決定這個數字要到多少才算數</div>
+      <p style="font-size:15px;margin-bottom:12px;color:#4d463b;line-height:1.85;">這是全書證據最好的一步。一個經典實驗裡，事先設好最低門檻的人，比較不會對一個已經失敗的方案繼續加碼；叫人仔細列出利弊，反而沒有效果（Simonson 與 Staw，1992）。書也給了改線的判準：新的線要反映某一群使用者實際上怎麼用你的產品。這個判準寫得具體，第三者照著就能檢查。</p>
+      <div style="background:rgba(156,91,63,.05);border-left:2px solid #9c5b3f;padding:12px 16px;margin-top:14px;font-size:15px;line-height:1.8;color:#4d463b;"><b style="font-family:'Noto Serif TC',serif;color:#9c5b3f;display:block;margin-bottom:4px;font-size:13px;letter-spacing:1px;">少的那一格：誰看著那條線</b>研究裡效果清楚的做法，都有外人或規則讓人事後不能自己把線挪開。書裡其實也有外人，例如每週跟導師對一次進度、改基本假設要董事會點頭、大公司內部創業要事先講好怎麼改線，但它們都散在個別場合，一般新創團隊得到的通則仍是『對自己誠實』。只靠自己守線，目前沒有穩健的證據。<a href="article-line-witness.html" style="color:#9c5b3f;display:block;margin-top:10px;">→ 這一條的完整查證：事先劃好的線，要找一個外人看著</a></div>
+    </div>
+
+    <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.4;margin:50px 0 8px;display:flex;align-items:baseline;gap:12px;"><i style="font-style:normal;font-size:18px;margin-right:2px;color:#9c6b52;">≠</i>書裡的數字，今天該怎麼看</h2>
+    <div style="font-size:15px;color:#6b6353;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #e3ddd0;line-height:1.85;">右欄是我在 2026 年 12 月查到的今日數值，都附了來源和資料月份。要參考線就用右欄，而且先拿自己前幾個月的數字當基準。</div>
+
+    <div class="num-wrap">
+      <table class="num">
+        <thead><tr><th>書裡的數字</th><th>問題在哪</th><th>今天</th></tr></thead>
+        <tbody>
+          <tr><td>月流失低於 5%，最好 2%</td><td>同一本書在三章給了三個值：5% 到 2%、1.5% 到 3%、2.5%</td><td>ChartMogul（2026 年 11 月，2,620 家）：一半的公司月流失高於 5.6%，表現最好的四分之一低於 2.5%。5% 今天大約是一般水準</td></tr>
+          <tr><td>電商轉換率 10% 算非常好</td><td>出處是業界人士的說法與零售商排行，沒有研究</td><td>Littledata（2026 年 11 月，458 家 Shopify 店）：表現最好的一成是 4.1%</td></tr>
+          <tr><td>每週成長 5%</td><td>原本是加速器三個月營隊期間的基準，書沒說要維持多久</td><td>查不到能長期維持的可靠基準</td></tr>
+          <tr><td>問卷『拿走會很失望』達 40%</td><td>提出的人自己說這條線定得有點隨意（轉述，原文未讀到）</td><td>查不到研究證明 40% 能預測後來的成長</td></tr>
+          <tr><td>郵件開信率 20% 到 30%</td><td>作者在同一節就引了別人的話，說開信率本身有缺陷</td><td>Apple 2021 年起會替使用者預先載入郵件圖片，開信數被灌水。改看點閱率</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="background:rgba(156,107,82,.07);border-left:2px solid #9c6b52;padding:12px 16px;margin-bottom:16px;font-size:15px;line-height:1.8;color:#4d463b;"><b style="font-family:'Noto Serif TC',serif;color:#9c6b52;display:block;margin-bottom:4px;font-size:13px;letter-spacing:1px;">作者自己提醒過，可是讀者記住的是數字</b>第 28 章作者明說這些數字很粗略，所以不能說他把它們當成鐵律。問題出在表格：數字印在表上，那句提醒印在另一章，讀者帶走的是數字。</div>
+
+    <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.4;margin:50px 0 8px;display:flex;align-items:baseline;gap:12px;"><i style="font-style:normal;font-size:18px;margin-right:2px;color:#9c6b52;">◌</i>相關和因果，書懂，卻允許跳過</h2>
+    <div style="font-size:15px;color:#6b6353;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #e3ddd0;line-height:1.85;">書裡有一整套『找出早期行為、拿它預測留存』的做法，例如新用戶加了幾個朋友、上傳了第一個檔案。</div>
+    <div style="border:1px solid #cec6b4;background:#fbf9f4;border-radius:4px;padding:24px 26px;margin-bottom:16px;">
+      <p style="font-size:15px;color:#4d463b;line-height:1.85;margin-bottom:12px;">作者清楚寫了怎麼證明因果：先找到相關，再做一個控制其他條件的實驗。可是他接著說，有時候只能接受相關；後面教的成長流程，也直接假設今天的數字會帶動明天的目標。驗證因果在書裡是可以跳過的一步。</p>
+      <p style="font-size:15px;color:#4d463b;line-height:1.85;margin-bottom:12px;">跳過的代價有實驗可以看。研究者在 Twitter 對新用戶做過隨機實驗：觀察資料裡跟留存有關的那個特徵，被隨機改變之後，留存並沒有跟著變（Su 等人，2020）。</p>
+      <p style="font-size:15px;color:#4d463b;line-height:1.85;margin-bottom:0;"><b style="color:#9c5b3f;">所以『某個早期行為跟留存有關』只能先當假設。</b>拿一半新用戶引導他們去做、另一半不引導，比一比，再決定要不要全力推。站上的<a href="tool-data-check.html">數據自檢卡</a>有一格專門攔『在總量圖上畫因果』，宣布之前可以先過一遍。</p>
+    </div>
+
+    <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.4;margin:50px 0 8px;display:flex;align-items:baseline;gap:12px;"><i style="font-style:normal;font-size:18px;margin-right:2px;color:#9c6b52;">×</i>這五件我不做 <span style="font-size:13px;letter-spacing:2px;color:#938a78;font-weight:400;">五項</span></h2>
+    <div style="font-size:15px;color:#6b6353;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #e3ddd0;line-height:1.85;">做成工具的東西會變成必填欄位，必填欄位會被當成標準。下面幾項書裡寫得很清楚，我仍然不放進工具。</div>
+
+    <div style="border-top:1px solid #e3ddd0;padding:18px 0;"><b style="font-family:'Noto Serif TC',serif;font-size:17px;display:block;margin-bottom:5px;color:#6b6353;">把書裡的門檻數字寫進判定條件</b><span style="font-size:15px;color:#332f28;line-height:1.8;display:block;">上一節那五個數字都不進工具。工具一顯示『你的流失率未達標』，一個沒有研究撐的經驗值就變成了紀律。線一律由你自己填。</span></div>
+    <div style="border-top:1px solid #e3ddd0;padding:18px 0;"><b style="font-family:'Noto Serif TC',serif;font-size:17px;display:block;margin-bottom:5px;color:#6b6353;">把訪談評分表的及格分數當通過線</b><span style="font-size:15px;color:#332f28;line-height:1.8;display:block;">書給了一張訪談評分表和一個及格分數。查不到任何研究用這類評分表預測過產品成敗，作者自己也說分數定得有些武斷。</span></div>
+    <div style="border-top:1px solid #e3ddd0;padding:18px 0;"><b style="font-family:'Noto Serif TC',serif;font-size:17px;display:block;margin-bottom:5px;color:#6b6353;">『平台產品可以先衝人數』的例外判定</b><span style="font-size:15px;color:#332f28;line-height:1.8;display:block;">這是轉述讀反的版本，原文要你先補供給、照樣先測留存。最好的外部研究又顯示平台太早擴張風險更高。</span></div>
+    <div style="border-top:1px solid #e3ddd0;padding:18px 0;"><b style="font-family:'Noto Serif TC',serif;font-size:17px;display:block;margin-bottom:5px;color:#6b6353;">五階段過關判定器</b><span style="font-size:15px;color:#332f28;line-height:1.8;display:block;">六個過關條件只有一半配得到數字。配不到的那幾段，工具只能自己編一個數字給你，那比沒有工具更糟。</span></div>
+    <div style="border-top:1px solid #e3ddd0;border-bottom:1px solid #e3ddd0;padding:18px 0;"><b style="font-family:'Noto Serif TC',serif;font-size:17px;display:block;margin-bottom:5px;color:#6b6353;">用開信率當指標</b><span style="font-size:15px;color:#332f28;line-height:1.8;display:block;">今天載入圖片不再代表有人打開信。這一項是時代造成的，跟作者無關。</span></div>
+
+    <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.4;margin:50px 0 8px;">工具做到哪裡</h2>
+    <div style="font-size:15px;color:#6b6353;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid #e3ddd0;line-height:1.85;"><b style="color:#9c5b3f;">這本書上線一支工具：門檻線見證卡（Nº 17）</b>。另一支查完決定暫時不做。狀態改了，這一頁會跟著改。</div>
+
+    <div class="two-col" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
+      <div style="border:1px solid #cec6b4;background:#f6efe6;padding:18px 20px;border-radius:4px;"><b style="font-family:'Noto Serif TC',serif;font-size:15px;display:block;margin-bottom:5px;"><a href="tool-line-witness.html">門檻線見證卡</a> <span style="font-size:11px;letter-spacing:1px;color:#9c5b3f;font-weight:400;">已上線 · Nº 17</span></b><span style="font-size:15px;color:#6b6353;line-height:1.75;">看數據之前寫下：看哪個數字、看多久、線在哪、過線和沒過線各做什麼、誰來見證。想改線的時候，要寫出是哪一群使用者的實際用法讓線該改，經見證人同意，新舊兩條線都留在卡上。</span></div>
+      <div style="border:1px solid #e3ddd0;background:#fbf9f4;padding:18px 20px;border-radius:4px;"><b style="font-family:'Noto Serif TC',serif;font-size:15px;display:block;margin-bottom:5px;">第一順位指標卡 <span style="font-size:11px;letter-spacing:1px;color:#9a927e;font-weight:400;">暫時不做</span></b><span style="font-size:15px;color:#6b6353;line-height:1.75;">要判斷該挑『學到什麼』還是『結果』的數字，得先判斷你在哪一段，而那正是上面不做的過關判定。目前想不出一個不靠階段判斷、又站得住的簡單版本。</span></div>
+    </div>
+    <div style="background:rgba(156,91,63,.05);border-left:2px solid #9c5b3f;padding:12px 16px;font-size:15px;line-height:1.8;color:#4d463b;margin-bottom:16px;"><b style="font-family:'Noto Serif TC',serif;color:#9c5b3f;display:block;margin-bottom:4px;font-size:13px;letter-spacing:1px;">現在能用的，是別本拆出來的這幾支</b><a href="tool-middle-ring.html">中圈測試設定器</a>也要你先寫及格線，針對的是一條管道值不值得深做。<a href="tool-vanity-check.html">兩張臉卡</a>查一個數字會不會騙你。<a href="tool-data-check.html">數據自檢卡</a>在你宣布『數據證明了』之前攔一次。還沒有任何數據可看的時候，先用<a href="tool-right-people.html">名單自檢卡</a>確認你問對了人。</div>
+
+    <div style="border:1px solid #cec6b4;background:#fbf9f4;border-radius:4px;padding:24px 26px;margin:34px 0 16px;">
+      <h3 style="font-family:'Noto Serif TC',serif;font-size:17px;margin-bottom:8px;">它跟同卷兩本精實書的關係</h3>
+      <p style="font-size:15px;color:#4d463b;line-height:1.85;margin-bottom:12px;">這本書的推薦序是<a href="book-lean-startup.html">《The Lean Startup 精實創業》</a>的作者寫的，兩本屬於同一個書系。<b style="color:#9c5b3f;">所以兩本說同一件事，不算兩份證據。</b>另有一處要小心：本書轉述那本書說成功的公司最後會同時用上三種成長方式，我在那本書的原文裡找不到這個說法；那本書的版本是一次專心做好一種。</p>
+      <p style="font-size:15px;color:#4d463b;line-height:1.85;margin-bottom:0;">跟<a href="book-running-lean.html">《Running Lean 精實執行》</a>則是同一種毛病、同一種用法：那本給了四道門，這本給了一張交叉表，結構都可以照用，上面的數字都要換成你自己量出來的。</p>
+    </div>
+
+    <div style="border:1px solid #cec6b4;border-radius:4px;padding:32px;text-align:center;margin:44px 0 14px;background:#fbf9f4;box-shadow:inset 0 0 0 4px #f3efe7,inset 0 0 0 5px #cec6b4;">
+      <div style="font-family:'Noto Serif TC',serif;font-size:20px;color:#9c5b3f;margin-bottom:8px;">❦</div>
+      <div style="font-family:'Noto Serif TC',serif;font-size:19px;font-weight:600;margin-bottom:8px;">劃了線，還要有人看著</div>
+      <p style="font-size:15px;color:#554d40;margin-bottom:20px;line-height:1.85;font-family:'EB Garamond','Noto Serif TC',serif;">這一篇寫事先劃線為什麼有用、研究裡有效的做法共同多了哪一格，以及還不知道的事。</p>
+      <a href="article-line-witness.html" style="display:inline-block;background:#9c5b3f;color:#fbf9f4;padding:14px 30px;border-radius:2px;font-size:15px;letter-spacing:2px;">事先劃好的線，要找一個外人看著 →</a>
+    </div>
+
+    <div style="font-size:13px;color:#938a78;line-height:1.8;border-top:1px solid #e3ddd0;padding-top:20px;margin-top:38px;">這一頁整理的是我讀《Lean Analytics 精實數據分析》之後的取捨與判斷，原書立場不由我代表；頁內沒有引用書裡的原文，也沒有沿用書裡的案例。這本書目前沒有繁體中文版，中文書名用的是台灣書店的通稱。查證用到的文獻列在上面那篇文章末尾。<br><br>還有兩點。第一，這份批評本身也出過錯：二十二條批評逐條回原文之後，有四條被書本身推翻、十四條的理由要改，最常見的錯法是寫成『書裡沒有處理』，實際上作者在別章處理了。這一頁只寫回查後仍然成立的部分。第二，這本書出版於 2013 年。它的老化集中在量測的管道：追蹤使用者要經過同意、開信數不準、搜尋點擊被 AI 摘要攔下，書中找受訪者用的 Mechanical Turk 也在 2026 年 9 月 30 日關閉了。原理部分，查下來沒有一條被推翻。方法是否適合你，請自行判斷。</div>
+
+    <div style="border-top:1px solid #e3ddd0;margin-top:34px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <a href="founders.html#maps" style="font-size:13px;letter-spacing:1px;color:#938a78;">← 回創業卷地圖</a>
+      <a href="founders.html" style="font-size:13px;letter-spacing:1px;color:#9c5b3f;">回創業卷首頁 →</a>
+    </div>
+
+    <footer style="color:#938a78;font-size:12px;text-align:center;padding:44px 0 48px;letter-spacing:.5px;">
+      <span style="font-family:'Noto Serif TC',serif;">TOOLBOOK<span style="color:#9c5b3f;">.</span> 創業卷</span> · 把好書變成工具
+          <div style="margin-top:8px;font-size:11px;color:#a89f8c;letter-spacing:.5px;">© 2026 Toolbook · 內容著作權所有，轉載請註明出處</div>
+    </footer>
+
+  </div>
+</div>
+</body>
+</html>
