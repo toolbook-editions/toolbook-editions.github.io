@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 測試流量開關：?qa=1 起、?qa=0 還原 */(function(){try{var s=location.search,k="toolbook_qa";if(/[?&]qa=1(&|$)/.test(s))localStorage.setItem(k,"1");if(/[?&]qa=0(&|$)/.test(s))localStorage.removeItem(k);if(localStorage.getItem(k)==="1")window["ga-disable-G-CKM6MRRVBM"]=true;}catch(e){}})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CKM6MRRVBM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CKM6MRRVBM');</script>
+<script src="./support.js"></script>
+<!-- toolbook-icons -->
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-f.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f3efe7">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="fonts.css?v=2">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#e9e3d6;color:#241f18;font-family:-apple-system,"PingFang TC","PingFang SC",sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;}
+  a{color:#9c5b3f;text-decoration:none;transition:.18s;}
+  a:hover{color:#7a4530;}
+  input,textarea,button{font-family:inherit;}
+  input::placeholder,textarea::placeholder{color:#b9b09a;}
+  textarea:focus,input:focus{outline:none;border-color:#9c5b3f!important;box-shadow:0 0 0 2px rgba(156,91,63,.08);}
+  .stage::-webkit-scrollbar{width:0;}
+  ::selection{background:rgba(156,91,63,.15);}
+</style>
+</helmet>
+<div style="position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:26px 18px;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E&quot;);background-color:#e9e3d6;">
+
+  <div style="width:min(440px,100%);height:min(860px,94vh);display:flex;flex-direction:column;background:#fbf9f4;border:1px solid #cec6b4;border-radius:8px;box-shadow:0 20px 60px rgba(36,31,24,.16);overflow:hidden;position:relative;">
+
+    <div style="flex:none;height:52px;display:flex;align-items:center;padding:0 20px;position:relative;border-bottom:1px solid #efe9dd;">
+      <span onClick="{{ onBack }}" style="font-size:24px;line-height:1;width:24px;cursor:pointer;color:{{ backColor }};">‹</span>
+      <div style="position:absolute;left:0;right:0;display:flex;gap:6px;justify-content:center;pointer-events:none;">
+        <sc-for list="{{ dots }}" as="d" hint-placeholder-count="4">
+          <span style="height:5px;border-radius:3px;transition:.3s;width:{{ d.w }};background:{{ d.bg }};"></span>
+        </sc-for>
+      </div>
+      <a href="founders.html" style="margin-left:auto;color:#938a78;font-size:16px;line-height:1;" title="回創業卷">✕</a>
+    </div>
+
+    <div class="stage" style="flex:1;overflow-y:auto;padding:22px 26px 8px;">
+
+      <sc-if value="{{ s0 }}">
+        <div style="display:flex;flex-direction:column;justify-content:center;min-height:100%;text-align:center;padding:20px 0;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:30px;color:#9c5b3f;margin-bottom:20px;">❦</div>
+          <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">工具 Nº 20 · 換用四力盤點表</div>
+          <h1 style="font-family:'Noto Serif TC',serif;font-size:27px;font-weight:600;line-height:1.7;letter-spacing:.5px;">客戶說好卻沒換，<br />先看是什麼留住他</h1>
+          <p style="color:#938a78;font-size:13.5px;line-height:1.9;margin-top:18px;">拿一位客戶換過、或差點換卻沒換的經過，拆成四股力量：<b style="color:#9c5b3f;">不滿、吸引力、舊習慣、擔心</b>。<br />每一股寫一件具體的事，標明是聽來的還是猜的，<br />最後挑一股，寫下「如果我們做某件事，就會看到某個變化」。<br />這張卡不打分數。答案只存在這部裝置。</p>
+          <div onClick="{{ onOpenExample }}" style="margin-top:22px;color:#9c5b3f;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;">看一個填好的例子 →</div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ s1 }}">
+        <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">Step 01 · 找一個真的人</div>
+        <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;">你要拆的是<br />哪一個人的經過？</h2>
+        <p style="color:#938a78;font-size:13px;margin-bottom:8px;">四股力量要從一次真實發生過的事裡拆出來。對著「市場」或「一般用戶」想，寫出來的只會是你的猜測。</p>
+        <sc-for list="{{ whoOpts }}" as="t" hint-placeholder-count="3">
+          <div onClick="{{ t.onClick }}" style="border:1px solid {{ t.bd }};background:{{ t.bg }};border-radius:4px;padding:12px 15px;margin-bottom:8px;cursor:pointer;">
+            <div style="font-family:'Noto Serif TC',serif;font-size:15px;margin-bottom:1px;color:{{ t.fg }};">{{ t.label }}</div>
+            <div style="font-size:12px;color:#938a78;line-height:1.55;">{{ t.desc }}</div>
+          </div>
+        </sc-for>
+        <sc-if value="{{ noPerson }}">
+          <div style="border-left:2px solid #a6552f;background:rgba(166,85,47,.06);padding:12px 15px;margin-top:10px;border-radius:0 3px 3px 0;color:#554d40;font-size:13.5px;line-height:1.85;">
+            <b style="color:#a6552f;">先停在這裡。</b>沒有一個真的人，這張表會變成四句猜測，看起來像是懂了客戶，其實沒有。先找一位最近換過、或差點換的人聊二十分鐘，照時間順序問：什麼時候開始覺得不對、試過哪些將就的辦法、為什麼拖了那麼久、最後是什麼讓他動了（或沒動）。問完再回來。最快的找法：傳訊息給最近一個問過價卻沒買的人，或剛從別家換過來的客人。
+            <div style="margin-top:8px;"><a href="tool-question-rewrite.html">先用「問題改寫器」把訪談問題改成問過去的事 →</a></div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ hasPerson }}">
+          <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:16px 0 7px;">這個人是誰</label>
+          <input value="{{ who }}" onInput="{{ onWho }}" maxlength="70" placeholder="例如：一家 15 人電商的營運主管" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
+          <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:16px 0 7px;">從什麼換到什麼（沒換就寫他差點換成什麼）</label>
+          <input value="{{ swap }}" onInput="{{ onSwap }}" maxlength="80" placeholder="例如：從手動整理試算表換成我們的報表；從自己煮晚餐換成訂我們的餐盒" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
+          <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:16px 0 7px;">換不換，是他自己決定的嗎？</label>
+          <div style="display:flex;gap:8px;">
+            <sc-for list="{{ deciderOpts }}" as="o" hint-placeholder-count="2">
+              <div onClick="{{ o.onClick }}" style="flex:1;text-align:center;border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};border-radius:3px;padding:10px 6px;font-size:13px;cursor:pointer;">{{ o.label }}</div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </sc-if>
+
+      <sc-if value="{{ s2 }}">
+        <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">Step 02 · 讓他想換的兩股</div>
+        <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;">是什麼讓他<br />開始想換？</h2>
+        <p style="color:#938a78;font-size:13px;margin-bottom:8px;">各寫一件具體發生過的事，不寫形容詞。寫不出來就先空著，空著比硬填誠實。</p>
+        <div style="border-left:2px solid #9c5b3f;background:rgba(156,91,63,.05);padding:12px 15px;margin:6px 0 12px;border-radius:0 3px 3px 0;">
+          <div style="font-size:9px;letter-spacing:2.2px;text-transform:uppercase;color:#938a78;margin-bottom:4px;">這次的經過</div>
+          <div style="font-family:'Noto Serif TC',serif;font-size:15px;line-height:1.6;white-space:pre-wrap;">{{ mirrorSwap }}</div>
+        </div>
+        <sc-for list="{{ pushForces }}" as="f" hint-placeholder-count="2">
+          <div style="margin-bottom:18px;">
+            <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:8px 0 2px;">{{ f.label }}</label>
+            <div style="font-size:12px;color:#938a78;line-height:1.6;margin-bottom:7px;">{{ f.hint }}</div>
+            <textarea value="{{ f.val }}" onInput="{{ f.onInput }}" maxlength="160" placeholder="{{ f.ph }}" style="width:100%;min-height:58px;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:12px 15px;font-size:14px;color:#241f18;line-height:1.7;resize:vertical;"></textarea>
+            <div style="display:flex;gap:8px;margin-top:6px;">
+              <div onClick="{{ f.onHeard }}" style="flex:1;text-align:center;border:1px solid {{ f.hBd }};background:{{ f.hBg }};color:{{ f.hFg }};border-radius:3px;padding:7px 4px;font-size:12.5px;cursor:pointer;">他說過或我看到的</div>
+              <div onClick="{{ f.onGuess }}" style="flex:1;text-align:center;border:1px solid {{ f.gBd }};background:{{ f.gBg }};color:{{ f.gFg }};border-radius:3px;padding:7px 4px;font-size:12.5px;cursor:pointer;">我猜的</div>
+            </div>
+          </div>
+        </sc-for>
+      </sc-if>
+
+      <sc-if value="{{ s3 }}">
+        <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">Step 03 · 讓他不換的兩股</div>
+        <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;">是什麼讓他<br />拖著、或最後沒換？</h2>
+        <p style="color:#938a78;font-size:13px;margin-bottom:8px;">這兩股最常被漏掉，因為它們不在你的產品上。多數人只想著怎麼讓產品更吸引人，舊習慣和擔心很少有人去處理。</p>
+        <sc-for list="{{ stayForces }}" as="f" hint-placeholder-count="2">
+          <div style="margin-bottom:18px;">
+            <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:8px 0 2px;">{{ f.label }}</label>
+            <div style="font-size:12px;color:#938a78;line-height:1.6;margin-bottom:7px;">{{ f.hint }}</div>
+            <textarea value="{{ f.val }}" onInput="{{ f.onInput }}" maxlength="160" placeholder="{{ f.ph }}" style="width:100%;min-height:58px;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:12px 15px;font-size:14px;color:#241f18;line-height:1.7;resize:vertical;"></textarea>
+            <div style="display:flex;gap:8px;margin-top:6px;">
+              <div onClick="{{ f.onHeard }}" style="flex:1;text-align:center;border:1px solid {{ f.hBd }};background:{{ f.hBg }};color:{{ f.hFg }};border-radius:3px;padding:7px 4px;font-size:12.5px;cursor:pointer;">他說過或我看到的</div>
+              <div onClick="{{ f.onGuess }}" style="flex:1;text-align:center;border:1px solid {{ f.gBd }};background:{{ f.gBg }};color:{{ f.gFg }};border-radius:3px;padding:7px 4px;font-size:12.5px;cursor:pointer;">我猜的</div>
+            </div>
+          </div>
+        </sc-for>
+      </sc-if>
+
+      <sc-if value="{{ s4 }}">
+        <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">Step 04 · 挑一股來動</div>
+        <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;">你打算先動<br />哪一股力量？</h2>
+        <p style="color:#938a78;font-size:13px;margin-bottom:8px;">「動」是指你打算做一件事，改變其中一股。不滿和吸引力是讓它變大，例如讓他算清楚現在每週浪費幾小時；舊習慣和擔心是讓它變小，例如替他把資料搬好。</p>
+        <p style="color:#938a78;font-size:13px;margin-bottom:8px;">假設用在誰身上：他還沒換，就用在他身上；他已經換過來，就用在下一位像他的客人。他換去了別家，方向就反過來：要讓不滿和吸引力變小、舊習慣和擔心變大，也就是處理讓客人想走的原因、加強留下來的理由，用在下一位可能像他一樣離開的客人。</p>
+        <p style="color:#938a78;font-size:13px;margin-bottom:8px;">寫下來的要是做了之後看得到結果的事，看不到結果就學不到東西。挑的時候，先挑有根據、而且你下個月就做得到的那一股。</p>
+        <sc-for list="{{ pickOpts }}" as="t" hint-placeholder-count="4">
+          <div onClick="{{ t.onClick }}" style="border:1px solid {{ t.bd }};background:{{ t.bg }};border-radius:4px;padding:11px 15px;margin-bottom:8px;cursor:pointer;">
+            <div style="font-family:'Noto Serif TC',serif;font-size:15px;color:{{ t.fg }};">{{ t.label }}</div>
+            <div style="font-size:12px;color:#938a78;line-height:1.55;white-space:pre-wrap;">{{ t.desc }}</div>
+          </div>
+        </sc-for>
+        <sc-if value="{{ pickedPull }}">
+          <div style="border-left:2px solid #cec6b4;padding:10px 0 10px 16px;margin-top:6px;color:#554d40;font-family:'EB Garamond','Noto Serif TC',serif;font-size:14px;line-height:1.85;">在吸引力上下手，是多數團隊本來就會做的事。選它之前，先確認你不是因為它最熟悉才選。</div>
+        </sc-if>
+        <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:16px 0 7px;">如果我們做……</label>
+        <input value="{{ act }}" onInput="{{ onAct }}" maxlength="90" placeholder="例如：替新客戶把舊試算表的資料搬好" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
+        <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:16px 0 7px;">就會看到……（寫一個看得到的變化）</label>
+        <input value="{{ expect }}" onInput="{{ onExpect }}" maxlength="90" placeholder="例如：這位客人兩週內回來下單；或接下來三個問價的人裡有一個買" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
+      </sc-if>
+
+      <sc-if value="{{ s5 }}">
+        <div style="text-align:center;font-family:'Noto Serif TC',serif;font-size:10px;letter-spacing:5px;text-transform:uppercase;color:#938a78;margin:4px 0 14px;">你的換用四力盤點卡</div>
+
+        <div style="position:relative;border:1px solid {{ cardBd }};border-radius:3px;padding:28px 24px 22px;background:{{ cardBg }};box-shadow:inset 0 0 0 5px #fbf9f4,inset 0 0 0 6px {{ cardBd }};">
+          <div style="text-align:center;font-family:'Noto Serif TC',serif;font-size:22px;color:{{ cardAccent }};">❦</div>
+          <div style="text-align:center;font-family:'Noto Serif TC',serif;font-size:15px;letter-spacing:5px;padding-left:5px;margin-top:4px;">換 用 四 力 盤 點 卡</div>
+          <div style="text-align:center;font-size:8.5px;letter-spacing:3px;color:#938a78;text-transform:uppercase;margin-top:5px;">Four Forces Inventory · 創業卷</div>
+          <div style="width:30px;height:1px;background:{{ cardAccent }};opacity:.6;margin:16px auto 20px;"></div>
+          <div style="font-size:9px;letter-spacing:2.3px;text-transform:uppercase;color:#938a78;margin-bottom:5px;">誰 · {{ cardWhoKind }}</div>
+          <div style="font-size:14px;line-height:1.7;margin-bottom:4px;white-space:pre-wrap;">{{ cardWho }}</div>
+          <div style="font-size:13px;line-height:1.7;margin-bottom:14px;color:#554d40;white-space:pre-wrap;">{{ cardSwap }}</div>
+          <sc-for list="{{ cardForces }}" as="f" hint-placeholder-count="4">
+            <div style="border-top:1px solid #e3ddd0;padding:10px 0 8px;">
+              <div style="display:flex;justify-content:space-between;font-size:9px;letter-spacing:2px;color:#938a78;margin-bottom:4px;"><span>{{ f.label }}</span><span style="color:{{ f.tagColor }};">{{ f.tag }}</span></div>
+              <div style="font-size:13.5px;line-height:1.7;white-space:pre-wrap;color:{{ f.color }};">{{ f.text }}</div>
+            </div>
+          </sc-for>
+          <div style="border:1px solid {{ cardBd }};border-radius:2px;padding:14px 14px;margin-top:10px;">
+            <div style="font-size:9px;letter-spacing:2.3px;text-transform:uppercase;color:#938a78;margin-bottom:6px;">要測的假設 · 動「{{ cardPick }}」</div>
+            <div style="font-family:'Noto Serif TC',serif;font-size:15.5px;color:{{ cardAccent }};line-height:1.65;white-space:pre-wrap;">如果我們{{ cardAct }}，就會看到{{ cardExpect }}。</div>
+          </div>
+          <div style="text-align:center;font-family:'Noto Serif TC',serif;color:{{ cardAccent }};font-size:14px;letter-spacing:2px;margin-top:16px;">寫具體的事，標清楚來源，假設要能被推翻。</div>
+          <div style="text-align:center;font-size:8px;letter-spacing:2px;color:#938a78;text-transform:uppercase;margin-top:10px;">Toolbook · MMXXVI</div>
+        </div>
+
+        <div style="border:1px solid {{ cardBd }};border-radius:4px;background:#fbf9f4;padding:16px 18px;margin-top:16px;">
+          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#938a78;margin-bottom:8px;">這張卡現在能拿來做什麼</div>
+          <div style="font-family:'Noto Serif TC',serif;font-size:16px;color:{{ cardAccent }};font-weight:600;margin-bottom:6px;">{{ verdictTitle }}</div>
+          <p style="color:#554d40;font-size:13px;line-height:1.8;margin:0;">{{ verdictBody }}</p>
+          <sc-if value="{{ notDecider }}">
+            <p style="color:#554d40;font-size:13px;line-height:1.8;margin:10px 0 0;padding-top:10px;border-top:1px solid #e3ddd0;">這次換不換不是他一個人決定的。四股力量描述的是一個人的心理，真正拍板的人可能被完全不同的四股力量拉著。找到那個人，再做一張。</p>
+          </sc-if>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px;">
+          <button onClick="{{ onSaveImage }}" style="border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:12px;font-size:13px;cursor:pointer;">儲存為圖片</button>
+          <button onClick="{{ onCopy }}" style="border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:12px;font-size:13px;cursor:pointer;">複製文字</button>
+          <button onClick="{{ onShare }}" style="border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:12px;font-size:13px;cursor:pointer;">分享這張</button>
+        </div>
+
+        <div style="border:1px solid #cec6b4;border-radius:4px;background:#fff;padding:20px;margin-top:24px;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#938a78;margin-bottom:8px;">想多讀一點</div>
+          <p style="color:#554d40;font-size:13.5px;line-height:1.8;font-family:'EB Garamond','Noto Serif TC',serif;">想知道為什麼這張卡不打分數，以及書裡常被引用的「損失的感受是獲得的兩倍」為什麼不能拿來算，讀 <a href="article-four-forces.html">〈客戶沒換過來，先看是什麼把他留在原地〉</a>。</p>
+        </div>
+
+        <div style="border-top:1px solid #e3ddd0;margin-top:24px;padding-top:22px;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:16px;font-weight:600;margin-bottom:10px;">這個工具對你有用嗎？</div>
+          <div style="display:flex;gap:8px;">
+            <button onClick="{{ onRateYes }}" style="flex:1;border:1px solid #cec6b4;background:#fff;color:#9c5b3f;border-radius:2px;padding:11px 0;font-size:14px;cursor:pointer;">有用</button>
+            <button onClick="{{ onRateMid }}" style="flex:1;border:1px solid #cec6b4;background:#fff;color:#9c5b3f;border-radius:2px;padding:11px 0;font-size:14px;cursor:pointer;">還好</button>
+            <button onClick="{{ onRateNo }}" style="flex:1;border:1px solid #cec6b4;background:#fff;color:#9c5b3f;border-radius:2px;padding:11px 0;font-size:14px;cursor:pointer;">沒用</button>
+          </div>
+          <div style="min-height:16px;text-align:center;color:#9c5b3f;font-size:11px;margin:8px 0 16px;">{{ subStatus }}</div>
+          <p style="font-size:12px;color:#b9b09a;margin-bottom:8px;line-height:1.7;">想多說一句，或留 Email 收新工具上線通知？以下都可留空。</p>
+          <form onSubmit="{{ onSubmitFeedback }}">
+            <textarea value="{{ feedbackText }}" onInput="{{ onFeedbackText }}" maxlength="500" placeholder="你希望下一個工具處理什麼？" style="width:100%;min-height:64px;border:1px solid #cec6b4;background:#fff;border-radius:2px;padding:12px 14px;font-size:14px;color:#241f18;line-height:1.7;resize:vertical;outline:none;margin-bottom:8px;"></textarea>
+            <div style="display:flex;gap:8px;">
+              <input value="{{ email }}" onInput="{{ onEmail }}" type="email" placeholder="你的 Email（可留空）" style="flex:1;border:1px solid #cec6b4;background:#fff;border-radius:2px;padding:12px 14px;font-size:14px;color:#241f18;outline:none;" />
+              <button type="submit" style="border:none;background:#9c5b3f;color:#fbf9f4;border-radius:2px;padding:0 20px;font-size:13px;letter-spacing:1px;cursor:pointer;white-space:nowrap;">{{ subLabel }}</button>
+            </div>
+          </form>
+          <p style="font-size:11px;color:#b9b09a;line-height:1.7;margin-top:10px;">這張卡啟發自《Competing Against Luck 創新者的任務》。四股力量的分法書中有寫；要求標明「聽來的還是猜的」、不打分數、猜測太多就先回去訪談，是本站依查證結果補的。方法是否適合你，請自行判斷。</p>
+        </div>
+      </sc-if>
+
+    </div>
+
+    <div style="flex:none;padding:12px 26px 22px;background:linear-gradient(transparent,#fbf9f4 30%);">
+      <sc-if value="{{ showGate }}">
+        <div style="text-align:center;font-size:11px;color:#938a78;margin-bottom:8px;height:15px;letter-spacing:.5px;">{{ gateMsg }}</div>
+      </sc-if>
+      <button onClick="{{ onNext }}" disabled="{{ nextDisabled }}" style="display:block;width:100%;border:none;background:{{ nextBg }};color:#fbf9f4;border-radius:2px;padding:15px;font-size:15px;font-weight:600;letter-spacing:1px;cursor:pointer;opacity:{{ nextOp }};">{{ nextLabel }}</button>
+      <sc-if value="{{ s5 }}">
+        <button onClick="{{ onHome }}" style="display:block;width:100%;border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:12px;font-size:13px;letter-spacing:1px;cursor:pointer;margin-top:8px;">返回主頁</button>
+      </sc-if>
+      <sc-if value="{{ showRecordsBtn }}">
+        <button onClick="{{ onOpenRecords }}" style="display:block;width:100%;border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:12px;font-size:13px;letter-spacing:1px;cursor:pointer;margin-top:8px;">查看四力盤點卡紀錄簿（{{ recordsCount }}）</button>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{ toastOn }}">
+      <div style="position:absolute;bottom:96px;left:50%;transform:translateX(-50%);background:#241f18;color:#fbf9f4;padding:10px 18px;border-radius:3px;font-size:12px;letter-spacing:.5px;white-space:nowrap;">{{ toastMsg }}</div>
+    </sc-if>
+
+  </div>
+
+  <sc-if value="{{ exampleOpen }}">
+    <div onClick="{{ onCloseExample }}" style="position:fixed;inset:0;z-index:30;background:rgba(36,31,24,.4);display:flex;justify-content:center;">
+      <div onClick="{{ stop }}" style="width:min(440px,100%);height:100%;background:#f3efe7;padding:22px 24px 34px;overflow-y:auto;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;white-space:nowrap;">一個填好的例子</div>
+          <span onClick="{{ onCloseExample }}" style="color:#938a78;font-size:22px;cursor:pointer;">✕</span>
+        </div>
+        <p style="font-size:12.5px;color:#938a78;margin-bottom:18px;line-height:1.75;">假設你做的是給小團隊用的自動報表。一位電商營運主管試用了兩週，說很好用，最後沒有付費。你約他聊了二十分鐘，照時間順序問經過。填出來的卡長這樣：</p>
+
+        <div style="position:relative;border:1px solid #cec6b4;border-radius:3px;padding:28px 24px 22px;background:#fbf9f4;box-shadow:inset 0 0 0 5px #f3efe7,inset 0 0 0 6px #cec6b4;">
+          <div style="text-align:center;font-family:'Noto Serif TC',serif;font-size:22px;color:#9c5b3f;">❦</div>
+          <div style="text-align:center;font-family:'Noto Serif TC',serif;font-size:15px;letter-spacing:5px;padding-left:5px;margin-top:4px;">換 用 四 力 盤 點 卡</div>
+          <div style="text-align:center;font-size:8.5px;letter-spacing:3px;color:#938a78;text-transform:uppercase;margin-top:5px;">Four Forces Inventory · 創業卷</div>
+          <div style="width:30px;height:1px;background:#9c5b3f;opacity:.6;margin:16px auto 20px;"></div>
+          <div style="font-size:9px;letter-spacing:2.3px;text-transform:uppercase;color:#938a78;margin-bottom:5px;">誰 · 差點換卻沒換的人</div>
+          <div style="font-size:14px;line-height:1.7;margin-bottom:4px;">一家 15 人電商的營運主管</div>
+          <div style="font-size:13px;line-height:1.7;margin-bottom:14px;color:#554d40;">差點從每週手動整理試算表，換成自動報表</div>
+          <div style="border-top:1px solid #e3ddd0;padding:10px 0 8px;"><div style="display:flex;justify-content:space-between;font-size:9px;letter-spacing:2px;color:#938a78;margin-bottom:4px;"><span>不滿</span><span style="color:#5f7a52;">聽來的</span></div><div style="font-size:13.5px;line-height:1.7;">每週一早上要花三小時整理上週數字，老闆十點就要看。</div></div>
+          <div style="border-top:1px solid #e3ddd0;padding:10px 0 8px;"><div style="display:flex;justify-content:space-between;font-size:9px;letter-spacing:2px;color:#938a78;margin-bottom:4px;"><span>吸引力</span><span style="color:#5f7a52;">聽來的</span></div><div style="font-size:13.5px;line-height:1.7;">試用時第一次在九點前就把報表交出去。</div></div>
+          <div style="border-top:1px solid #e3ddd0;padding:10px 0 8px;"><div style="display:flex;justify-content:space-between;font-size:9px;letter-spacing:2px;color:#938a78;margin-bottom:4px;"><span>舊習慣</span><span style="color:#5f7a52;">聽來的</span></div><div style="font-size:13.5px;line-height:1.7;">兩年的歷史資料都在試算表裡，公式是前任留下的，沒人敢動。</div></div>
+          <div style="border-top:1px solid #e3ddd0;padding:10px 0 8px;"><div style="display:flex;justify-content:space-between;font-size:9px;letter-spacing:2px;color:#938a78;margin-bottom:4px;"><span>擔心</span><span style="color:#a6552f;">猜的</span></div><div style="font-size:13.5px;line-height:1.7;">怕數字搬過去對不上，被老闆問起答不出來。</div></div>
+          <div style="border:1px solid #cec6b4;border-radius:2px;padding:14px 14px;margin-top:10px;">
+            <div style="font-size:9px;letter-spacing:2.3px;text-transform:uppercase;color:#938a78;margin-bottom:6px;">要測的假設 · 動「舊習慣」</div>
+            <div style="font-family:'Noto Serif TC',serif;font-size:15.5px;color:#9c5b3f;line-height:1.65;">如果我們替新客戶把舊試算表的歷史資料搬好、並對一次帳，就會看到試用後付費的比例從十個裡兩個變成四個。</div>
+          </div>
+        </div>
+
+        <div style="margin-top:20px;">
+          <div style="font-size:9px;letter-spacing:2.3px;text-transform:uppercase;color:#938a78;margin-bottom:10px;">這個例子想讓你看到三件事</div>
+          <div style="border-left:2px solid #cec6b4;padding:2px 0 2px 14px;margin-bottom:12px;color:#554d40;font-size:13.5px;line-height:1.85;"><b>卡住他的不在產品上。</b>吸引力已經夠了，他是被兩年的舊資料留住的。再加功能也動不了這一股。</div>
+          <div style="border-left:2px solid #cec6b4;padding:2px 0 2px 14px;margin-bottom:12px;color:#554d40;font-size:13.5px;line-height:1.85;"><b>來源要分清楚。</b>「怕數字對不上」是你猜的，他沒說過。下一次訪談要先問這一句，不要直接拿去做功能。</div>
+          <div style="border-left:2px solid #cec6b4;padding:2px 0 2px 14px;color:#554d40;font-size:13.5px;line-height:1.85;"><b>假設要有數字。</b>「付費比例從兩個變四個」做完就知道對不對；「客戶會更滿意」永遠推翻不了。</div>
+        </div>
+
+        <button onClick="{{ onCloseExample }}" style="display:block;width:100%;border:none;background:#9c5b3f;color:#fbf9f4;border-radius:2px;padding:14px;font-size:14px;letter-spacing:1px;cursor:pointer;margin-top:24px;">懂了，開始做我自己的</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ recordsOpen }}">
+    <div onClick="{{ onCloseRecords }}" style="position:fixed;inset:0;z-index:30;background:rgba(36,31,24,.4);display:flex;justify-content:center;">
+      <div onClick="{{ stop }}" style="width:min(440px,100%);height:100%;background:#f3efe7;padding:22px 24px 34px;overflow-y:auto;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;white-space:nowrap;">四力盤點卡紀錄簿</div>
+          <span onClick="{{ onCloseRecords }}" style="color:#938a78;font-size:22px;cursor:pointer;">✕</span>
+        </div>
+        <p style="font-size:12px;color:#938a78;margin-bottom:18px;">紀錄只保存在這部裝置的目前瀏覽器。</p>
+        <sc-if value="{{ hasCards }}">
+          <sc-for list="{{ cards }}" as="c" hint-placeholder-count="0">
+            <div style="background:#fbf9f4;border:1px solid #e3ddd0;border-radius:4px;padding:18px;margin-bottom:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;color:#938a78;font-size:11px;margin-bottom:12px;"><span style="white-space:nowrap;">第 {{ c.idx }} 張 · {{ c.date }}</span><span onClick="{{ c.onDel }}" style="cursor:pointer;">刪除</span></div>
+              <div style="font-size:9px;letter-spacing:2px;color:#938a78;">誰</div><div style="font-family:'Noto Serif TC',serif;font-size:15px;margin-top:3px;white-space:pre-wrap;">{{ c.who }}</div>
+              <div style="font-size:9px;letter-spacing:2px;color:#938a78;margin-top:10px;">要測的假設 · 動「{{ c.pick }}」</div><div style="font-family:'Noto Serif TC',serif;font-size:15px;color:#9c5b3f;font-weight:600;margin-top:3px;white-space:pre-wrap;">如果我們{{ c.act }}，就會看到{{ c.expect }}。</div>
+            </div>
+          </sc-for>
+        </sc-if>
+        <sc-if value="{{ noCards }}">
+          <div style="text-align:center;color:#938a78;font-size:13px;padding:60px 10px;">還沒有卡片。<br />完成第一張後，會保存在這裡。</div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:480,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = {
+    step: 0, whoKind: "", who: "", swap: "", decider: "",
+    push: "", pull: "", habit: "", anx: "",
+    srcPush: "", srcPull: "", srcHabit: "", srcAnx: "",
+    pick: "", act: "", expect: "",
+    toastOn: false, toastMsg: "", feedbackText: "", email: "", subLabel: "傳給創作者", subStatus: "",
+    cards: [], recordsOpen: false, started: false, exampleOpen: false,
+  };
+  HKEY = "toolbook_four_forces_history_v1";
+  TOOL = "換用四力盤點表";
+  WHO = {
+    switched: ["換過的人", "最近真的從舊做法換到新方案的人，可以是換到你這裡的客戶，也可以是原本跟你買、後來換去別家的人。"],
+    almost: ["差點換卻沒換的人", "試用過、問過價、說過好，最後沒動的人。他身上的阻力最清楚。"],
+    none: ["還沒有具體的人", "目前想到的是一群人或一種用戶，說不出一個名字。"],
+  };
+  FORCES = {
+    push: ["不滿", "現在的做法讓他痛在哪裡？寫一次具體的狀況。", "例如：每週一早上要花三小時整理上週數字"],
+    pull: ["吸引力", "新方案讓他想像到什麼好處？寫他親口提過或你看到他反應的那一刻；沒聽到就寫你的推測，標成猜的。", "例如：試用時第一次在九點前交出報表"],
+    habit: ["舊習慣", "他已經熟悉、換掉就要重來的是什麼？流程、資料、手感、工具組合都算。", "例如：兩年的歷史資料都在試算表裡"],
+    anx: ["擔心", "他對新方案有哪些「萬一」？不好用、白花錢、出錯被問、換了被人笑。", "例如：怕數字搬過去對不上"],
+  };
+  SRCKEY = { push: "srcPush", pull: "srcPull", habit: "srcHabit", anx: "srcAnx" };
+
+  componentDidMount() {
+    try { const raw = localStorage.getItem(this.HKEY); if (raw) { const a = JSON.parse(raw); if (Array.isArray(a)) this.setState({ cards: a.slice(0, 50) }); } } catch (_) {}
+  }
+  set(k, v) { this.setState({ [k]: v }); }
+  flow() { return [0, 1, 2, 3, 4, 5]; }
+  forceOk(k) { const s = this.state; return !s[k].trim() || !!s[this.SRCKEY[k]]; }
+  gateOk(step) {
+    const s = this.state;
+    if (step === 1) return (s.whoKind === "switched" || s.whoKind === "almost") && !!s.who.trim() && !!s.swap.trim() && !!s.decider;
+    if (step === 2) return this.forceOk("push") && this.forceOk("pull");
+    if (step === 3) return this.forceOk("habit") && this.forceOk("anx");
+    if (step === 4) return !!s.pick && !!s.act.trim() && !!s.expect.trim();
+    return true;
+  }
+  gateText(step) {
+    const s = this.state;
+    if (step === 1) { if (s.whoKind === "none") return "先去找一個真的人，再回來"; if (!s.whoKind) return "先選這個人是哪一種"; return "寫下是誰、從什麼換到什麼，並回答換不換是不是他自己決定的"; }
+    if (step === 2 || step === 3) return "有寫內容的那一股，要選「他說過或我看到的」或「我猜的」";
+    if (step === 4) return "選一股力量，並寫完「做什麼」和「會看到什麼」";
+    return "";
+  }
+  next() {
+    if (!this.gateOk(this.state.step)) return;
+    if (this.state.step === 0 && !this.state.started) { this.setState({ started: true }); if (typeof gtag === "function") gtag("event", "tool_start", { tool_name: this.TOOL }); }
+    const fl = this.flow(); const i = fl.indexOf(this.state.step); const n = fl[Math.min(fl.length - 1, i + 1)];
+    if (n === 5) this.archive();
+    this.setState({ step: n });
+    const st = document.querySelector(".stage"); if (st) st.scrollTop = 0;
+  }
+  prev() { const fl = this.flow(); const i = fl.indexOf(this.state.step); const p = fl[Math.max(0, i - 1)]; this.setState({ step: p }); const st = document.querySelector(".stage"); if (st) st.scrollTop = 0; }
+  unknownCount() { const s = this.state; return ["push", "pull", "habit", "anx"].filter(k => !s[k].trim() || s[this.SRCKEY[k]] === "guess").length; }
+  srcTag(k) { const s = this.state; if (!s[k].trim()) return "空著"; return s[this.SRCKEY[k]] === "heard" ? "聽來的" : "猜的"; }
+  verdict() {
+    const u = this.unknownCount();
+    if (u >= 2) return ["待訪談：這張大多還是猜的", "四股力量裡有 " + u + " 股是空著或猜的。現在動手，等於拿猜測去改產品。先把標著「猜的」和「空著」的那幾股，拿去問下一位客戶，問到了再回來改這張卡。", true];
+    return ["可以拿去核對：再問兩三位客戶", "這張卡大部分來自真實的經過。一個人的經過只能提出假設，動手之前，先找兩三位情況相近的客戶，一樣請他們講經過，看是不是同一股力量卡住他們；對得上，再照你寫的去做，最後看那個變化有沒有出現。", false];
+  }
+  newCard() {
+    if (!window.confirm("開始一張新的卡片？這一張已存進紀錄簿，畫面上的內容會清掉。")) return;
+    this.setState({ step: 1, whoKind: "", who: "", swap: "", decider: "", push: "", pull: "", habit: "", anx: "", srcPush: "", srcPull: "", srcHabit: "", srcAnx: "", pick: "", act: "", expect: "" });
+  }
+  archive() {
+    const s = this.state;
+    const card = { id: "ff_" + Date.now().toString(36), createdAt: new Date().toISOString(),
+      whoKind: s.whoKind, who: s.who.trim(), swap: s.swap.trim(), decider: s.decider,
+      push: s.push.trim(), pull: s.pull.trim(), habit: s.habit.trim(), anx: s.anx.trim(),
+      srcPush: s.srcPush, srcPull: s.srcPull, srcHabit: s.srcHabit, srcAnx: s.srcAnx,
+      pick: s.pick, pickLabel: this.FORCES[s.pick] ? this.FORCES[s.pick][0] : "", act: s.act.trim(), expect: s.expect.trim() };
+    const cards = [card, ...this.state.cards].slice(0, 50);
+    this.setState({ cards });
+    try { localStorage.setItem(this.HKEY, JSON.stringify(cards.slice(0, 50))); } catch (_) {}
+    if (typeof gtag === "function") gtag("event", "tool_complete", { tool_name: this.TOOL });
+  }
+  deleteCard(id) { const cards = this.state.cards.filter(c => c.id !== id); this.setState({ cards }); try { localStorage.setItem(this.HKEY, JSON.stringify(cards)); } catch (_) {} }
+  trimEnd(t) { return (t || "").trim().replace(/[。．.]+$/, ""); }
+
+  cardText() {
+    const s = this.state; const v = this.verdict();
+    const lines = ["push", "pull", "habit", "anx"].map(k => this.FORCES[k][0] + "（" + this.srcTag(k) + "）：" + (s[k].trim() || "—"));
+    return "換用四力盤點卡\n\n誰：" + s.who.trim() + "（" + (this.WHO[s.whoKind] ? this.WHO[s.whoKind][0] : "—") + "）\n經過：" + s.swap.trim() + "\n\n" + lines.join("\n") +
+      "\n\n要測的假設（動「" + (this.FORCES[s.pick] ? this.FORCES[s.pick][0] : "—") + "」）：如果我們" + this.trimEnd(s.act) + "，就會看到" + this.trimEnd(s.expect) + "。\n\n" + v[0] + "\n" + v[1] +
+      (s.decider === "other" ? "\n\n這次換不換不是他一個人決定的，找到真正拍板的人，再做一張。" : "");
+  }
+  toast(msg) { this.setState({ toastOn: true, toastMsg: msg }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toastOn: false }), 1700); }
+  async copy() { try { await navigator.clipboard.writeText(this.cardText()); this.toast("已複製卡片文字"); } catch (_) { this.toast("瀏覽器未允許複製"); } }
+  async share() { try { if (navigator.share) await navigator.share({ title: "我的換用四力盤點卡", text: this.cardText() }); else { await navigator.clipboard.writeText(this.cardText()); this.toast("已複製，可貼到其他地方"); } } catch (_) {} }
+  rate(v) { if (typeof gtag === "function") gtag("event", "tool_feedback", { tool_name: this.TOOL, helped: v }); this.setState({ subStatus: "已收到你的回饋，謝謝 ✓" }); }
+  onSubmitFeedback(e) { e.preventDefault(); var self = this; var fd = new FormData(); fd.append("email", this.state.email || ""); fd.append("message", this.state.feedbackText || ""); fd.append("tool", this.TOOL); fd.append("_subject", "Toolbook 工具回饋 · " + this.TOOL); fd.append("submission_type", "工具完成後回饋"); this.setState({ subLabel: "傳送中…", subStatus: "" }); fetch("https://formspree.io/f/mlgkgveq", { method: "POST", body: fd, headers: { Accept: "application/json" } }).then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function () { self.setState({ subLabel: "已送出", subStatus: "已傳給創作者 ✓" }); }).catch(function () { self.setState({ subLabel: "傳給創作者", subStatus: "送出失敗，請稍後再試" }); }); }
+  async saveImage() {
+    const s = this.state; const v = this.verdict();
+    const blocks = [{ k: "誰", v: s.who.trim() || "—", serif: true }, { k: "經過", v: s.swap.trim() || "—" }];
+    ["push", "pull", "habit", "anx"].forEach(k => blocks.push({ k: this.FORCES[k][0] + "（" + this.srcTag(k) + "）", v: s[k].trim() || "—" }));
+    blocks.push({ k: "要測的假設", v: "如果我們" + this.trimEnd(s.act) + "，就會看到" + this.trimEnd(s.expect) + "。", big: true });
+    blocks.push({ k: "現在能拿來做什麼", v: v[0] });
+    try { const m = await import("./toolbook-card.js"); const ok = await m.downloadCardPNG({ title: "換用四力盤點卡", sub: "FOUR FORCES INVENTORY · Nº 20", filename: "換用四力盤點卡-Toolbook", mantra: "寫具體的事，標清楚來源，假設要能被推翻。", edition: "Toolbook · MMXXVI", blocks }); this.toast(ok ? "卡片圖片已儲存" : "圖片產生失敗"); } catch (_) { this.toast("圖片產生失敗"); }
+  }
+
+  optStyle(on) { return { bd: on ? "#9c5b3f" : "#e3ddd0", bg: on ? "rgba(156,91,63,.06)" : "#fbf9f4", fg: on ? "#9c5b3f" : "#241f18" }; }
+  forceRow(k) {
+    const s = this.state; const src = s[this.SRCKEY[k]];
+    const h = this.optStyle(src === "heard"), g = this.optStyle(src === "guess");
+    return { label: this.FORCES[k][0], hint: this.FORCES[k][1], ph: this.FORCES[k][2], val: s[k],
+      onInput: e => this.set(k, e.target.value),
+      onHeard: () => this.set(this.SRCKEY[k], "heard"), onGuess: () => this.set(this.SRCKEY[k], "guess"),
+      hBd: h.bd, hBg: h.bg, hFg: h.fg, gBd: g.bd, gBg: g.bg, gFg: g.fg };
+  }
+  renderVals() {
+    const s = this.state, step = s.step;
+    const inner = this.flow().filter(n => n > 0 && n < 5);
+    const dots = inner.map(n => ({ w: n === step ? "16px" : "5px", bg: n === step ? "#9c5b3f" : "#e3ddd0" }));
+    const showGate = step >= 1 && step <= 4;
+    const gateBad = showGate && !this.gateOk(step);
+    const whoOpts = ["switched", "almost", "none"].map(k => Object.assign({ label: this.WHO[k][0], desc: this.WHO[k][1], onClick: () => this.set("whoKind", k) }, this.optStyle(s.whoKind === k)));
+    const deciderOpts = [["self", "是，他自己決定"], ["other", "不是，有別人或規定"]].map(([k, l]) => Object.assign({ label: l, onClick: () => this.set("decider", k) }, this.optStyle(s.decider === k)));
+    const pickOpts = ["push", "pull", "habit", "anx"].map(k => Object.assign({ label: this.FORCES[k][0], desc: s[k].trim() ? s[k].trim() + "（" + this.srcTag(k) + "）" : "（空著）", onClick: () => this.set("pick", k) }, this.optStyle(s.pick === k)));
+    const cardForces = ["push", "pull", "habit", "anx"].map(k => {
+      const t = this.srcTag(k);
+      return { label: this.FORCES[k][0], tag: t, tagColor: t === "聽來的" ? "#5f7a52" : "#a6552f", text: s[k].trim() || "寫不出具體的事，先空著", color: s[k].trim() ? "#241f18" : "#938a78" };
+    });
+    const cards = s.cards.map((c, n) => ({
+      idx: s.cards.length - n, date: new Date(c.createdAt).toLocaleDateString("zh-HK", { year: "numeric", month: "2-digit", day: "2-digit" }),
+      who: c.who || "—", pick: this.FORCES[c.pick] ? this.FORCES[c.pick][0] : "—", act: this.trimEnd(c.act) || "—", expect: this.trimEnd(c.expect) || "—",
+      onDel: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.deleteCard(c.id); },
+    }));
+    const v = this.verdict(); const warn = v[2];
+    return {
+      dots, backColor: step === 0 ? "transparent" : "#938a78", onBack: () => this.prev(),
+      s0: step === 0, s1: step === 1, s2: step === 2, s3: step === 3, s4: step === 4, s5: step === 5,
+      whoOpts, noPerson: s.whoKind === "none", hasPerson: s.whoKind === "switched" || s.whoKind === "almost",
+      who: s.who, onWho: e => this.set("who", e.target.value), swap: s.swap, onSwap: e => this.set("swap", e.target.value),
+      deciderOpts, mirrorSwap: (s.who.trim() || "—") + "\n" + (s.swap.trim() || "—"),
+      pushForces: [this.forceRow("push"), this.forceRow("pull")], stayForces: [this.forceRow("habit"), this.forceRow("anx")],
+      pickOpts, pickedPull: s.pick === "pull",
+      act: s.act, onAct: e => this.set("act", e.target.value), expect: s.expect, onExpect: e => this.set("expect", e.target.value),
+      cardWhoKind: this.WHO[s.whoKind] ? this.WHO[s.whoKind][0] : "—", cardWho: s.who.trim() || "—", cardSwap: s.swap.trim() || "—",
+      cardForces, cardPick: this.FORCES[s.pick] ? this.FORCES[s.pick][0] : "—", cardAct: this.trimEnd(s.act) || "—", cardExpect: this.trimEnd(s.expect) || "—",
+      verdictTitle: v[0], verdictBody: v[1], notDecider: s.decider === "other",
+      cardBd: warn ? "#cd9a86" : "#cec6b4", cardBg: warn ? "#f6efe9" : "#f3efe7", cardAccent: warn ? "#a6552f" : "#9c5b3f",
+      onCopy: () => this.copy(), onShare: () => this.share(), onSaveImage: () => this.saveImage(), onHome: () => { window.location.href = "founders.html"; },
+      feedbackText: s.feedbackText, email: s.email, subLabel: s.subLabel, subStatus: s.subStatus,
+      onFeedbackText: e => this.set("feedbackText", e.target.value), onEmail: e => this.set("email", e.target.value), onSubmitFeedback: e => this.onSubmitFeedback(e), onRateYes: () => this.rate("yes"), onRateMid: () => this.rate("half"), onRateNo: () => this.rate("no"),
+      showGate, gateMsg: gateBad ? this.gateText(step) : "",
+      onNext: step === 5 ? () => this.newCard() : () => this.next(),
+      nextLabel: step === 0 ? "開始" : step === 4 ? "生成盤點卡" : step === 5 ? "再做一張新的卡片" : "下一步",
+      nextDisabled: gateBad ? "disabled" : "", nextOp: gateBad ? ".5" : "1", nextBg: gateBad ? "#cbb9ac" : "#9c5b3f",
+      toastOn: s.toastOn, toastMsg: s.toastMsg,
+      cards, recordsCount: s.cards.length, hasCards: s.cards.length > 0, noCards: s.cards.length === 0,
+      showRecordsBtn: (step === 0 || step === 5) && s.cards.length > 0,
+      onOpenRecords: () => this.set("recordsOpen", true),
+      recordsOpen: s.recordsOpen, onCloseRecords: () => this.set("recordsOpen", false), stop: e => e.stopPropagation(),
+      exampleOpen: s.exampleOpen, onOpenExample: () => this.set("exampleOpen", true), onCloseExample: () => this.set("exampleOpen", false),
+    };
+  }
+}
+</script>
+</body>
+</html>
