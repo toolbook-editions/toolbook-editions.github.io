@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 測試流量開關：?qa=1 起、?qa=0 還原 */(function(){try{var s=location.search,k="toolbook_qa";if(/[?&]qa=1(&|$)/.test(s))localStorage.setItem(k,"1");if(/[?&]qa=0(&|$)/.test(s))localStorage.removeItem(k);if(localStorage.getItem(k)==="1")window["ga-disable-G-CKM6MRRVBM"]=true;}catch(e){}})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CKM6MRRVBM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CKM6MRRVBM');</script>
+<title>全力推一個數字，團隊會忘了它原本要量什麼 · Toolbook</title>
+<meta name="description" content="《Lean Analytics 精實數據分析》要你每段時間只全力推一個數字。推的時候有兩件事要防：沒有人負責的事被擠掉；數字推高了，它原本要量的那件事卻沒有變好。書提醒過第一件，但沒有寫成推的期間要照做的步驟；第二件書沒有談到。這篇寫推之前要寫下的兩樣東西。">
+<link rel="stylesheet" href="fonts.css?v=2">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:#f3efe7;color:#241f18;font-family:"Noto Serif TC",-apple-system,"PingFang TC",serif;line-height:1.95;-webkit-font-smoothing:antialiased;}
+  a{color:#9c5b3f;text-decoration:none;transition:.18s;}
+  a:hover{color:#7a4530;}
+  ::selection{background:rgba(156,91,63,.15);}
+  @media(max-width:600px){
+    nav{flex-direction:column !important;align-items:flex-start !important;gap:11px !important;padding:16px 0 14px !important;}
+    nav > a{letter-spacing:clamp(2px,1.4vw,4px) !important;font-size:clamp(17px,5vw,19px) !important;}
+    nav > a .ed{font-size:10px !important;letter-spacing:2px !important;margin-left:8px !important;display:inline !important;}
+    nav > div{gap:20px !important;}
+    nav > div a{font-size:12px !important;letter-spacing:1px !important;}
+    .two-col{grid-template-columns:1fr !important;}
+  }
+</style>
+<!-- toolbook-icons -->
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-f.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f3efe7">
+</head>
+<body>
+<div style="position:relative;min-height:100vh;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E&quot;);">
+  <div style="max-width:660px;margin:0 auto;padding:0 26px;">
+
+    <nav style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;position:sticky;top:0;z-index:5;background:#f3efe7;border-bottom:1px solid #e3ddd0;">
+      <a href="index.html" style="font-family:'Noto Serif TC',serif;font-size:clamp(15px,4.2vw,17px);letter-spacing:clamp(1px,1.2vw,4px);font-weight:600;color:#241f18;white-space:nowrap;">TOOLBOOK<span style="color:#9c5b3f;">.</span><span class="ed" style="font-size:10px;letter-spacing:clamp(1px,0.8vw,3px);color:#9c5b3f;text-transform:uppercase;font-weight:400;margin-left:clamp(4px,1.5vw,7px);">Editions</span></a>
+      <div style="display:flex;gap:clamp(14px,4.5vw,22px);flex-shrink:0;">
+        <a href="founders.html" style="color:#938a78;font-size:13px;letter-spacing:1px;">創業卷</a>
+        <a href="founders.html#tools" style="color:#938a78;font-size:13px;letter-spacing:1px;">工具</a>
+      </div>
+    </nav>
+
+    <article style="padding:44px 0 20px;">
+      <div style="color:#9c5b3f;font-size:11px;letter-spacing:5px;text-transform:uppercase;margin-bottom:20px;">創業卷 · 考據</div>
+      <h1 style="font-family:'Noto Serif TC',serif;font-size:clamp(27px,4.6vw,34px);font-weight:600;line-height:1.42;letter-spacing:.5px;margin-bottom:18px;text-wrap:balance;">全力推一個數字，團隊會忘了它原本要量什麼</h1>
+      <div style="font-family:'EB Garamond','Noto Serif TC',serif;font-size:19px;color:#554d40;line-height:1.7;margin-bottom:20px;">書要你每段時間只全力推一個數字。推的時候有兩件事要防：沒有人負責的事被擠掉；數字推高了，它原本要量的那件事卻沒有變好。書提醒過第一件，但沒有寫成推的期間要照做的步驟；第二件書沒有談到。</div>
+      <div style="color:#938a78;font-size:13px;letter-spacing:1px;border-bottom:1px solid #e3ddd0;padding-bottom:24px;margin-bottom:34px;">啟發自《Lean Analytics 精實數據分析》· 回查原書＋查研究 · 約 5 分鐘</div>
+
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">這本書最核心的做法，書裡叫『唯一關鍵指標』（One Metric That Matters）：<b style="color:#9c5b3f;">任何一段時間，只挑一個數字全力推；其他數字照樣收集、放在報告裡看，但不以它們為目標。</b>下文把全力推的那個數字叫『主力數字』。書沒有規定一段時間多長；它把新創分成五個階段（本站的<a href="book-lean-analytics.html">地圖頁</a>有整理），走到下一個階段就換主力數字。</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">假設有一個做網上預約系統的小團隊，已經有一批店家付費用了一年以上，這一季的主力數字是『試用之後付費的店家比例』（照書的分法，這個團隊大致在『營收』那個階段；以一季為期是我為了舉例定的）。這個比例是用來量一件事：店家覺得這個系統值得付錢。客服回覆要多久、老客戶有沒有續用，這些數字照樣放在每週報告裡。</p>
+      <div style="border:1px solid #cec6b4;background:#fbf9f4;border-radius:4px;padding:20px 22px;margin:8px 0 30px;font-family:'Noto Serif TC',serif;font-size:17px;line-height:1.85;color:#9c5b3f;">要哪件事進步，就替它定目標，這一點有研究支持；書把目標集中在一個數字上，方向是對的。推的時候有兩件事要防。<b>第一件：推主力數字的時候，有些事會變差，而這些事沒有人負責。第二件：主力數字推高了，它原本要量的那件事卻沒有變好。</b>書提醒過第一件，但沒有寫成推的期間要照做的步驟；第二件書沒有談到。我的建議是開始推之前把這兩件事要盯什麼寫下來，推的期間定期回頭查。寫下來能不能減少這兩件事，目前查不到直接測過的研究。</div>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">書做對的部分</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">2002 年，目標設定研究的兩位主要學者 Locke 和 Latham 整理了幾十年的研究。其中一個發現是：<b style="color:#9c5b3f;">同一份工作要顧的幾樣表現裡，人只在有定目標的那幾樣進步，沒有定目標的那幾樣沒有進步。</b>這個發現有兩面。定了目標的會進步：把力氣集中在一個數字上，那個數字比較推得上去，書在這一點做對了。沒定目標的不會進步：這是集中的代價，下一節談。</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">書要的是只推一個。只推一個是不是比推兩三個好，我查不到證據，也沒有證據說它比較差。</p>
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">第一件要防：沒有人負責的事被擠掉</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">同一個發現的另一面是：沒有定目標的那幾樣不會進步。研究講的是一份工作裡的幾樣表現；我把它類推到團隊：只放在報告裡、沒有人以它為目標的數字，就是沒有定目標的那幾樣。研究只說它們不會進步，沒有測會不會變差；我的判斷是，變差由推的辦法造成。下面的例子裡，『追試用的店家』這個推法佔走了客服的時間，讓老客戶的回覆變差。</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">放回那個團隊看。為了讓更多試用的店家付錢，客服把時間花在追試用的店家，老客戶的來信就回得慢了。回覆時間在每週報告裡，可是沒有人負責它，回覆時間越拉越長，也沒有人知道多少算出事。<b style="color:#9c5b3f;">下文把這類事叫『被擠掉的事』：推主力數字的時候變差、又沒有人負責的事。</b></p>
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">第二件要防：數字推高了，要量的事沒變好</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">2012 年，Choi、Hecht 和 Tayler 三位會計學者做了一項實驗：把一套經營策略轉成幾個績效數字，交給實驗裡要做決定的人。結果是：<b style="color:#9c5b3f;">這些人把數字當成策略本身去追，連推高數字已經違背策略時也照推。</b>研究者把這個現象叫做『替代化』：拿來量目標的工具，取代了目標本身。實驗給的是幾個數字；只推一個數字時會不會一樣，這項研究沒有測。這一篇我只讀到摘要，實驗的細節沒有核對。論文的主題是獎金制度怎樣影響替代化；這裡只用到摘要裡『人會把數字當成策略本身去追』這一點，獎金的部分沒有用到。</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">放回那個團隊看。試用快結束時打個折，付費比例就上升了；可是有一部分店家只為了便宜才付錢，並沒有更覺得系統值得付錢。比例上去了，它要量的那件事沒有變。團隊開會時如果只看比例，會以為店家更覺得系統值得付錢了。</p>
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">書做了什麼，沒做什麼</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:14px;">這本書沒有忽略副作用。第 6 章章末有一道選數字的練習題，要讀者自問：全公司只改善這一個數字，會弄壞什麼。第 4 章開頭也提醒，只用數據把事業的一部分推到最好、不退後看全局，可能很危險。另外幾章的例子裡，也示範過在主力數字旁邊另外盯一個數字，看主力數字以外的事有沒有出問題，這屬於第一件。書沒有處理到的有兩處：</p>
+      <ul style="font-size:17px;color:#332f28;line-height:1.9;margin:0 0 24px;padding-left:22px;">
+        <li style="margin-bottom:10px;padding-left:6px;"><b style="color:#9c5b3f;">第一件，書沒有寫成推的期間要照做的步驟。</b>練習題只在選數字的時候問一次，第 4 章的提醒是原則，另外盯一個數字的做法只散在個別例子裡。開始推之後，被擠掉的事要盯哪個數字、到哪裡算出事、誰來看，書沒有寫。</li>
+        <li style="padding-left:6px;"><b style="color:#9c5b3f;">第二件，書裡沒有談到。</b>練習題問的是全公司只推這個數字會弄壞什麼；第 4 章講的是只顧事業的一部分，會傷到其他部分。這兩處和那些例子，管的都是主力數字以外的事；推高的主力數字本身還代不代表它原本要量的事，書沒有問。</li>
+      </ul>
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">怎麼做</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">下面五步是我依研究和書裡的練習題整理的建議，書裡沒有寫成這樣的步驟。</p>
+      <div style="border:1px solid #cec6b4;border-radius:4px;overflow:hidden;margin:20px 0 28px;background:#fbf9f4;">
+        <div style="display:grid;grid-template-columns:1fr 1.3fr;font-family:'Noto Serif TC',serif;font-size:13px;letter-spacing:1px;color:#9c5b3f;background:rgba(156,91,63,.05);border-bottom:1px solid #e3ddd0;">
+          <div style="padding:12px 16px;border-right:1px solid #e3ddd0;">什麼時候</div><div style="padding:12px 16px;">做什麼</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1.3fr;border-bottom:1px solid #e3ddd0;font-size:14.5px;line-height:1.7;">
+          <div style="padding:13px 16px;border-right:1px solid #e3ddd0;color:#4d463b;">① 開始推之前</div><div style="padding:13px 16px;color:#332f28;"><b style="color:#9c5b3f;">寫下主力數字要量的是哪件事</b>，寫成一句話，例如『店家覺得值得付錢』。不要寫成另一個數字：寫成數字，它也會變成被推的目標。之後看這件事有沒有變好，靠問人和看實際使用，例如問幾個剛付費的店家為什麼付錢、有沒有真的在用。這一步防第二件。</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1.3fr;border-bottom:1px solid #e3ddd0;font-size:14.5px;line-height:1.7;">
+          <div style="padding:13px 16px;border-right:1px solid #e3ddd0;color:#4d463b;">② 開始推之前</div><div style="padding:13px 16px;color:#332f28;">寫下團隊最可能用的推法，一到三件，例如打折、追試用的店家。再從這些推法往下想，寫出被擠掉的事，被擠掉的事合計最多三件。<b style="color:#9c5b3f;">每件配一條照看線：盯著它的一個數字或觀察，加上一個警戒點。</b>照看線用數字也可以：它只定一個警戒點，不要求它進步，防的是變差；照看線也會被灌水，表格下面另有一段。例如盯『老客戶來信到第一次回覆的時間』，警戒點是『超過一個工作天』。不知道定多少時，拿自己上一季的平均當基準，差得明顯才算到了警戒點，例如差一成以上；差一點點就算到，會每週都在查原因。還沒有數字可看，就寫觀察，例如每週問三個老客戶，三個人裡有兩個抱怨同一件事就算到了。這一步防第一件。</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1.3fr;border-bottom:1px solid #e3ddd0;font-size:14.5px;line-height:1.7;">
+          <div style="padding:13px 16px;border-right:1px solid #e3ddd0;color:#4d463b;">③ 開始推之前</div><div style="padding:13px 16px;color:#332f28;">寫下誰負責看、多久看一次，例如每週開會時看。第①步說的問店家，也由這個人做或安排。兩三個人的團隊，可以指定沒有在追試用店家的那個人，例如負責開發系統的人。</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1.3fr;border-bottom:1px solid #e3ddd0;font-size:14.5px;line-height:1.7;">
+          <div style="padding:13px 16px;border-right:1px solid #e3ddd0;color:#4d463b;">④ 每次看的時候</div><div style="padding:13px 16px;color:#332f28;">做兩件事。<b style="color:#9c5b3f;">先問推法：</b>逐項問每個推法有沒有讓第①步那件事變好。不必算得很精：問剛付費的店家為什麼付錢。說『因為有折扣』，表示是折扣讓他付錢，不表示他覺得系統值得付錢，打折這個推法就算沒有讓那件事變好；說『試用時客服教我用，發現預約少出錯』，追試用店家這個推法才算讓那件事變好。同一個推法也可能同時擠掉別的事，例如老客戶的回覆，那由照看線管。沒有讓那件事變好的推法，它帶來的上升不算進步；它若另有好處（例如打折讓更多店家認識這個系統），可以留著，沒有就停掉，其他推法照樣推。大部分推法都沒有讓那件事變好，先換推法；換過一兩輪推法還是這樣，有兩個可能：那件事本身很難改善，或這個數字太容易被不相干的推法推高。兩種都值得停下來，重想這一段要推什麼。<b style="color:#9c5b3f;">再看照看線：</b>有一條到了警戒點，先查原因。是某個推法造成的，就改那個推法；不是，就直接把那件事補回來，例如撥人手先回老客戶的信。</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1.3fr;font-size:14.5px;line-height:1.7;">
+          <div style="padding:13px 16px;border-right:1px solid #e3ddd0;color:#4d463b;">⑤ 換主力數字時</div><div style="padding:13px 16px;color:#332f28;">重寫第①到③步。數字換了，推法和被擠掉的事也跟著換。</div>
+        </div>
+      </div>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">照看線本身也可以被灌水，例如盯回覆時間，客服就先回一句『收到』把時間壓低。所以看的人除了看數字，也要抽查實際內容，例如讀幾封回信。要更嚴，可以用本站另一支工具<a href="tool-line-witness.html">門檻線見證卡</a>，把其中一條照看線交給跟結果沒有切身關係的外人看著；那支工具把照看線叫『門檻線』。</p>
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">還不知道的事</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;"><b style="color:#9c5b3f;">事先寫下這些、定期回頭查，能不能減少這兩件事，我查不到直接測過的研究。</b>上面兩項研究說明的是：沒有定目標的那幾樣不會進步；人會把數字當成策略本身去追。從這兩點推到『寫下來、定期查就比較少出事』，是我的推論。替代化那一篇我只讀到摘要。兩項研究的對象都不是新創團隊：Locke 和 Latham 整理的是一般工作的研究，替代化那一篇是實驗裡的受試者。</p>
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">那我留下什麼</h2>
+      <ol style="font-size:17px;color:#332f28;line-height:1.9;margin:0 0 24px;padding-left:22px;">
+        <li style="margin-bottom:10px;padding-left:6px;"><b style="color:#9c5b3f;">把力氣集中在一個主力數字上。</b>要哪件事進步就替它定目標，這有研究支持；只推一個是否比推兩三個好，查不到證據。</li>
+        <li style="margin-bottom:10px;padding-left:6px;"><b style="color:#9c5b3f;">開始推之前，寫下主力數字要量的是哪件事；每次看的時候，問推法有沒有讓那件事變好。</b>沒有讓它變好的上升，不算進步。</li>
+        <li style="padding-left:6px;"><b style="color:#9c5b3f;">被擠掉的事各配一條照看線，指定誰看、多久看。</b>沒有人以它為目標的事不會進步，推的辦法傷到它們時，也要有人及早看到。</li>
+      </ol>
+      <div style="border:1px solid #cec6b4;border-radius:4px;padding:32px;text-align:center;margin:44px 0 10px;background:#fbf9f4;box-shadow:inset 0 0 0 4px #f3efe7,inset 0 0 0 5px #cec6b4;">
+        <div style="font-family:'Noto Serif TC',serif;font-size:20px;color:#9c5b3f;margin-bottom:8px;">❦</div>
+        <div style="font-family:'Noto Serif TC',serif;font-size:18px;font-weight:600;margin-bottom:6px;">把主力數字寫成一張卡</div>
+        <p style="font-size:15px;color:#554d40;line-height:1.85;margin-bottom:20px;font-family:'EB Garamond','Noto Serif TC',serif;">本站的『指標代價清單』讓你把上面第①到③步一格一格填好（指標，就是你要推的那個數字）：推它是為了什麼、團隊會怎麼推、哪些事會被擠掉，每件事配一條照看線和負責看的人。一個數字寫一張卡，卡片存在你自己的瀏覽器裡，之後回來逐條對照。工具只在照看線到了警戒點時，才問推高的數字還代不代表那件事：已經付出代價了，要確認換來的上升是不是真的。第④步要你每次看卡都問這件事，不必等照看線出事；其他時候看卡，這一問要你自己補上。</p>
+        <a href="tool-crowd-out.html" style="display:inline-block;background:#9c5b3f;color:#fbf9f4;padding:14px 30px;border-radius:2px;font-size:15px;letter-spacing:2px;">開始寫指標代價清單 →</a>
+        <div style="margin-top:16px;font-size:13px;letter-spacing:1px;"><a href="book-lean-analytics.html">看《Lean Analytics 精實數據分析》地圖 →</a></div>
+      </div>
+
+      <div style="font-size:13px;color:#938a78;line-height:1.85;border-top:1px solid #e3ddd0;padding-top:22px;margin-top:38px;">
+        <b style="font-family:'Noto Serif TC',serif;color:#5a5344;font-size:13px;display:block;margin-bottom:9px;">本文查證的方法與來源</b>
+        <p style="margin-bottom:12px;">這一篇做了兩件事：一是<b style="color:#5a5344;">回查原書</b>，確認作者對全力推一個數字的副作用實際說了什麼；二是<b style="color:#5a5344;">查研究</b>，看集中推一個數字有沒有依據、推的過程會出什麼事。標『只讀到摘要』的，我沒有讀到全文。</p>
+        <ul style="margin-left:18px;margin-bottom:12px;">
+          <li style="margin-bottom:5px;">Locke, E. A. &amp; Latham, G. P. (2002). Building a practically useful theory of goal setting and task motivation: A 35-year odyssey. <i>American Psychologist</i>, 57(9), 705–717.（讀全文；『有定目標的那幾樣進步、沒有定的不進步』在第 706 頁。）</li>
+          <li style="margin-bottom:5px;">Choi, J., Hecht, G. W. &amp; Tayler, W. B. (2012). Lost in translation: The effects of incentive compensation on strategy surrogation. <i>The Accounting Review</i>, 87(4), 1135–1163.（只讀到摘要。）</li>
+        </ul>
+        <div style="line-height:1.8;padding-top:18px;margin-top:6px;border-top:1px solid #e3ddd0;">『全力推一個數字時，要寫下它量的是哪件事，並替被擠掉的事配照看線』是我讀完研究之後的判斷，你完全可以有不同的判斷。本文是我讀完《Lean Analytics》全書、並逐處回查原書之後的取捨，不代表原書立場，未引用書中原文，也未轉述書中的案例故事與人物；文中的預約系統團隊是我假設的例子。文中『怎麼做』的幾步是我的整理，原書沒有寫成這樣的步驟。書中方法是否適合你，請自行判斷。</div>
+      </div>
+
+      <div style="border-top:1px solid #e3ddd0;margin-top:38px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <a href="founders.html" style="font-size:13px;letter-spacing:1px;color:#938a78;">← 回創業卷</a>
+        <a href="article-line-witness.html" style="font-size:13px;letter-spacing:1px;color:#9c5b3f;">同一本書的另一篇：事先劃好的線，要找一個外人看著 →</a>
+      </div>
+    </article>
+
+    <footer style="color:#938a78;font-size:12px;text-align:center;padding:44px 0 48px;letter-spacing:.5px;">
+      <span style="font-family:'Noto Serif TC',serif;">TOOLBOOK<span style="color:#9c5b3f;">.</span> EDITIONS</span> · 把好書變成工具
+          <div style="margin-top:8px;font-size:11px;color:#a89f8c;letter-spacing:.5px;">© 2026 Toolbook · 內容著作權所有，轉載請註明出處</div>
+    </footer>
+
+  </div>
+</div>
+</body>
+</html>
