@@ -143,7 +143,9 @@
     { no: "P-32", name: "偽觸動回收卡", key: "toolbook_false_resonance_history_v1", file: "tool-false-resonance.html", unit: "張", label: "打到我的那一件事", vol: "personal", pick: function (c) { return c.line; } },
     { no: "P-33", name: "換成一次性", key: "toolbook_once_history_v1", file: "tool-once.html", unit: "張", label: "做一次就好的那個動作", vol: "personal", pick: function (c) { return c.swap; } },
     { no: "P-34", name: "緩衝配置卡", key: "toolbook_buffer_history_v1", file: "tool-buffer.html", unit: "張", label: "留在裡面的那一塊", vol: "personal", pick: function (c) { return c.slot; } },
-    { no: "P-35", name: "目標對帳卡", key: "toolbook_goal_ledger_history_v1", file: "tool-goal-ledger.html", unit: "張", label: "第一件目標", vol: "personal", pick: function (c) { return (c.text || "").split("\n\n")[1]; } }
+    { no: "P-35", name: "目標對帳卡", key: "toolbook_goal_ledger_history_v1", file: "tool-goal-ledger.html", unit: "張", label: "第一件目標", vol: "personal", pick: function (c) { return (c.text || "").split("\n\n")[1]; } },
+    { no: "P-36", name: "結果分揀卡", key: "toolbook_result_sort_history_v1", file: "tool-result-sort.html", unit: "張", label: "檢討的決定", vol: "personal", pick: function (c) { return (c.text || "").split("\n\n")[1]; } },
+    { no: "P-37", name: "把握紀錄表", key: "toolbook_confidence_log_v1", file: "tool-confidence-log.html", unit: "筆", label: "要判斷的事", vol: "personal", pick: function (c) { return c.q; } }
   ];
 
   var VOL = (function () {

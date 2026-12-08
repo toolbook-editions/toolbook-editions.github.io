@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 測試流量開關：?qa=1 起、?qa=0 還原 */(function(){try{var s=location.search,k="toolbook_qa";if(/[?&]qa=1(&|$)/.test(s))localStorage.setItem(k,"1");if(/[?&]qa=0(&|$)/.test(s))localStorage.removeItem(k);if(localStorage.getItem(k)==="1")window["ga-disable-G-CKM6MRRVBM"]=true;}catch(e){}})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CKM6MRRVBM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CKM6MRRVBM');</script>
+<script src="./support.js"></script>
+<!-- toolbook-icons -->
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-f.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f3efe7">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="fonts.css?v=2">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#e9e3d6;color:#241f18;font-family:-apple-system,"PingFang TC","PingFang SC",sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;}
+  a{color:#35456a;text-decoration:none;transition:.18s;}
+  a:hover{color:#26324f;}
+  input,textarea,button{font-family:inherit;}
+  input::placeholder,textarea::placeholder{color:#b9b09a;}
+  textarea:focus,input:focus{outline:none;border-color:#35456a!important;box-shadow:0 0 0 2px rgba(53,69,106,.08);}
+  .stage::-webkit-scrollbar{width:0;}
+  ::selection{background:rgba(53,69,106,.15);}
+</style>
+</helmet>
+<div style="position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:26px 18px;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E&quot;);background-color:#e9e3d6;">
+
+  <div style="width:min(440px,100%);height:min(860px,94vh);display:flex;flex-direction:column;background:#fbf9f4;border:1px solid #cec6b4;border-radius:8px;box-shadow:0 20px 60px rgba(36,31,24,.16);overflow:hidden;position:relative;">
+
+    <div style="flex:none;height:52px;display:flex;align-items:center;padding:0 20px;position:relative;border-bottom:1px solid #efe9dd;">
+      <span onClick="{{ onBack }}" style="font-size:24px;line-height:1;width:24px;cursor:pointer;color:{{ backColor }};">‹</span>
+      <div style="position:absolute;left:0;right:0;text-align:center;pointer-events:none;font-family:'Noto Serif TC',serif;font-size:13px;color:#938a78;letter-spacing:2px;">{{ topTitle }}</div>
+      <a href="index.html" style="margin-left:auto;color:#938a78;font-size:16px;line-height:1;" title="回首頁">✕</a>
+    </div>
+
+    <div class="stage" style="flex:1;overflow-y:auto;padding:22px 26px 8px;">
+
+      <sc-if value="{{ s0 }}">
+        <div style="text-align:center;padding:14px 0 6px;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:30px;color:#35456a;margin-bottom:16px;">❦</div>
+          <div style="font-family:'Noto Serif TC',serif;color:#35456a;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">工具 Nº P-37 · 對照</div>
+          <h1 style="font-family:'Noto Serif TC',serif;font-size:27px;font-weight:600;line-height:1.7;letter-spacing:.5px;">你說七成的事，<br />實際成了幾成？</h1>
+          <p style="color:#938a78;font-size:13.5px;line-height:1.9;margin-top:16px;">事前寫下幾成把握和揭曉的日子，到期回來對照。<br />累積夠多筆，就看得出自己哪一級把握給得太高或太低。<br />紀錄只存在這個瀏覽器。</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:22px;">
+          <button onClick="{{ onGoNew }}" style="text-align:left;border:1px solid #cec6b4;background:#fff;color:#241f18;border-radius:3px;padding:14px 16px;font-size:14.5px;cursor:pointer;line-height:1.6;"><b style="color:#35456a;font-family:'Noto Serif TC',serif;">記一筆新的</b><br /><span style="color:#938a78;font-size:12px;">一個結果日後會揭曉的判斷</span></button>
+          <button onClick="{{ onGoDue }}" style="text-align:left;border:1px solid {{ dueBd }};background:#fff;color:#241f18;border-radius:3px;padding:14px 16px;font-size:14.5px;cursor:pointer;line-height:1.6;"><b style="color:#35456a;font-family:'Noto Serif TC',serif;">到期對照</b><span style="color:#B0563C;font-size:13px;margin-left:8px;">{{ dueBadge }}</span><br /><span style="color:#938a78;font-size:12px;">{{ dueHint }}</span></button>
+          <button onClick="{{ onGoStats }}" style="text-align:left;border:1px solid #cec6b4;background:#fff;color:#241f18;border-radius:3px;padding:14px 16px;font-size:14.5px;cursor:pointer;line-height:1.6;"><b style="color:#35456a;font-family:'Noto Serif TC',serif;">我的把握帳</b><br /><span style="color:#938a78;font-size:12px;">{{ statsHint }}</span></button>
+        </div>
+        <div style="border-left:2px solid #cec6b4;padding:10px 0 10px 14px;margin-top:22px;color:#554d40;font-size:12.5px;line-height:1.85;">拿不準的事也要記。只記有把握的事，你只看得到高把握那幾級；拿不準的那幾級給得準不準，就看不出來。</div>
+        <div onClick="{{ onOpenExample }}" style="margin-top:16px;text-align:center;color:#35456a;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;">看一個填好的例子 →</div>
+      </sc-if>
+
+      <sc-if value="{{ s1 }}">
+        <div style="font-family:'Noto Serif TC',serif;color:#35456a;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">記一筆</div>
+        <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;">你要判斷的是什麼？</h2>
+        <p style="color:#938a78;font-size:13px;margin-bottom:8px;">寫成一件日後看得到結果的事。存下之後，把握和日期都不能改。</p>
+        <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:16px 0 7px;">要判斷的事</label>
+        <input value="{{ q }}" onInput="{{ onQ }}" maxlength="60" placeholder="例如：新供應商這批貨會準時到" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
+        <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:16px 0 4px;">怎樣算成</label>
+        <p style="color:#938a78;font-size:12px;margin-bottom:6px;line-height:1.7;">寫到揭曉那天，一看就分得出成或沒成。</p>
+        <input value="{{ rule }}" onInput="{{ onRule }}" maxlength="80" placeholder="例如：12 月 20 日或之前全數到倉" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
+        <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:18px 0 7px;">你有幾成把握會成？</label>
+        <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:6px;">
+          <sc-for list="{{ confBtns }}" as="b" hint-placeholder-count="11">
+            <button onClick="{{ b.on }}" style="border:1px solid {{ b.bd }};background:{{ b.bg }};color:{{ b.fg }};border-radius:3px;padding:9px 0;font-size:13.5px;cursor:pointer;">{{ b.n }}</button>
+          </sc-for>
+        </div>
+        <div style="font-size:12px;color:#938a78;margin-top:6px;line-height:1.7;">0 成＝肯定不會成；5 成＝一半一半；10 成＝肯定會成。</div>
+        <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:18px 0 7px;">哪一天揭曉？</label>
+        <input value="{{ due }}" onInput="{{ onDue }}" type="date" min="{{ todayIso }}" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:11px 14px;font-size:14.5px;color:#241f18;" />
+      </sc-if>
+
+      <sc-if value="{{ s2 }}">
+        <div style="display:flex;flex-direction:column;justify-content:center;min-height:100%;text-align:center;padding:20px 0;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:26px;color:#35456a;margin-bottom:14px;">✓</div>
+          <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.6;margin-bottom:12px;">記下了</h2>
+          <div style="border:1px solid #e3ddd0;background:#fff;border-radius:4px;padding:16px 18px;text-align:left;font-size:13.5px;line-height:1.8;color:#4d463b;white-space:pre-wrap;">{{ lastText }}</div>
+          <p style="color:#938a78;font-size:12.5px;line-height:1.8;margin-top:14px;">揭曉那天打開這張表，在第一頁按『到期對照』標結果。<br />可以在手機日曆加一個提醒。</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ s3 }}">
+        <div style="font-family:'Noto Serif TC',serif;color:#35456a;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">到期對照</div>
+        <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;">結果出來了嗎？</h2>
+        <p style="color:#938a78;font-size:13px;margin-bottom:8px;">照你當時寫的『怎樣算成』判斷。結果提早知道的，還沒到期也可以先標。對照了就不能改；按錯了，可以到『我的把握帳』的全部紀錄刪掉那一筆，這一筆就不算。不要重記：結果已經知道，再填的把握就不是事前的把握。</p>
+        <sc-if value="{{ noOpen }}">
+          <p style="color:#554d40;font-size:14px;line-height:1.9;margin-top:16px;">目前沒有等待揭曉的紀錄。</p>
+        </sc-if>
+        <sc-for list="{{ openRows }}" as="o" hint-placeholder-count="0">
+          <div style="border:1px solid {{ o.bd }};background:#fff;border-radius:3px;padding:13px 15px;margin-top:12px;">
+            <div style="display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:{{ o.dateColor }};margin-bottom:4px;"><span>{{ o.dueLabel }}</span><span>把握 {{ o.conf }} 成</span></div>
+            <div style="font-family:'Noto Serif TC',serif;font-size:15px;line-height:1.55;">{{ o.q }}</div>
+            <div style="font-size:12.5px;color:#938a78;margin:3px 0 8px;line-height:1.7;">怎樣算成：{{ o.rule }}</div>
+            <div style="display:flex;gap:6px;">
+              <button onClick="{{ o.onYes }}" style="flex:1;border:1px solid #cec6b4;background:#fff;color:#241f18;border-radius:3px;padding:9px 0;font-size:13px;cursor:pointer;">成了</button>
+              <button onClick="{{ o.onNo }}" style="flex:1;border:1px solid #cec6b4;background:#fff;color:#241f18;border-radius:3px;padding:9px 0;font-size:13px;cursor:pointer;">沒成</button>
+              <button onClick="{{ o.onUnclear }}" style="flex:1;border:1px solid #cec6b4;background:#fff;color:#241f18;border-radius:3px;padding:9px 0;font-size:13px;cursor:pointer;">說不清</button>
+            </div>
+          </div>
+        </sc-for>
+        <div style="font-size:12px;color:#938a78;margin-top:14px;line-height:1.7;">『說不清』不算進把握帳。說不清的筆數多，代表『怎樣算成』要寫得更具體。</div>
+      </sc-if>
+
+      <sc-if value="{{ s4 }}">
+        <div style="font-family:'Noto Serif TC',serif;color:#35456a;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">我的把握帳</div>
+        <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;">你說的把握，<br />和實際成了幾成</h2>
+        <div style="border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;margin-top:12px;font-size:13.5px;line-height:1.8;color:#4d463b;">{{ summary }}</div>
+        <sc-for list="{{ groups }}" as="g" hint-placeholder-count="0">
+          <div style="border-top:1px solid #e3ddd0;padding:12px 2px;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;">
+              <span style="font-family:'Noto Serif TC',serif;font-size:15px;color:#35456a;">說 {{ g.conf }} 成</span>
+              <span style="font-size:12.5px;color:#938a78;">{{ g.count }}</span>
+            </div>
+            <div style="font-size:13.5px;color:#4d463b;line-height:1.75;margin-top:2px;">{{ g.read }}</div>
+          </div>
+        </sc-for>
+        <div style="border:1px solid #cec6b4;border-radius:4px;background:#fff;padding:18px;margin-top:20px;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#938a78;margin-bottom:8px;">怎麼讀這本帳</div>
+          <p style="color:#554d40;font-size:13px;line-height:1.8;font-family:'EB Garamond','Noto Serif TC',serif;">每一級把握少於 5 筆時不顯示比例，整體少於 10 筆時不判讀；筆數少時，看到的偏差可以只是碰巧。實際比例和你說的相差兩成或更多，才判給得太高或太低；相差不到兩成，算大致相符。</p>
+          <p style="color:#554d40;font-size:13px;line-height:1.8;font-family:'EB Garamond','Noto Serif TC',serif;margin-top:8px;">這本帳讓你看得見自己哪一級把握給得太高或太低。對照久了判斷會不會越來越準，目前沒有研究直接回答。</p>
+        </div>
+        <div style="font-family:'Noto Serif TC',serif;font-size:16px;font-weight:600;margin:24px 0 6px;">全部紀錄</div>
+        <p style="font-size:12px;color:#938a78;margin-bottom:8px;">只能刪除，不能修改。最多留 200 筆。</p>
+        <sc-for list="{{ allRows }}" as="r" hint-placeholder-count="0">
+          <div style="border:1px solid #e3ddd0;background:#fbf9f4;border-radius:4px;padding:12px 14px;margin-bottom:8px;">
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:#938a78;margin-bottom:4px;"><span>{{ r.meta }}</span><span onClick="{{ r.onDel }}" style="cursor:pointer;text-decoration:underline;">刪除</span></div>
+            <div style="font-size:13.5px;line-height:1.7;color:#4d463b;">{{ r.q }}</div>
+          </div>
+        </sc-for>
+        <div style="border:1px solid #cec6b4;border-radius:4px;background:#fff;padding:18px;margin-top:20px;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#938a78;margin-bottom:8px;">這張表的界線</div>
+          <p style="color:#554d40;font-size:13px;line-height:1.8;font-family:'EB Garamond','Noto Serif TC',serif;">一件事成了或沒成，單看一次說明不了你判斷得好不好；要檢討某一次的結果，用 <a href="tool-result-sort.html">結果分揀卡</a>。為什麼要事前寫下把握：<a href="article-sort-the-result.html">同一個決定，換一個結果</a>。想在決定前寫下理由、對照別人的判斷，用 <a href="tool-judgment-log.html">判斷記錄卡</a>；這張表記的是幾成把握，對照的是說幾成、實際成了幾成。</p>
+          <p style="font-size:11px;color:#b9b09a;line-height:1.7;margin-top:10px;">這張表啟發自《Thinking in Bets 對賭》。『用數字說出把握、事後拿結果對照』是書的建議；事前寫清楚怎樣算成、存下後不能改、筆數不夠不判讀、說不清的另計，是我查證研究之後加上的做法，不是書中的原樣。</p>
+        </div>
+        <div style="border-top:1px solid #e3ddd0;margin-top:24px;padding-top:22px;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:16px;font-weight:600;margin-bottom:10px;">這個工具對你有用嗎？</div>
+          <div style="display:flex;gap:8px;">
+            <button onClick="{{ onRateYes }}" style="flex:1;border:1px solid #cec6b4;background:#fff;color:#35456a;border-radius:2px;padding:11px 0;font-size:14px;cursor:pointer;">有用</button>
+            <button onClick="{{ onRateMid }}" style="flex:1;border:1px solid #cec6b4;background:#fff;color:#35456a;border-radius:2px;padding:11px 0;font-size:14px;cursor:pointer;">還好</button>
+            <button onClick="{{ onRateNo }}" style="flex:1;border:1px solid #cec6b4;background:#fff;color:#35456a;border-radius:2px;padding:11px 0;font-size:14px;cursor:pointer;">沒用</button>
+          </div>
+          <div style="min-height:16px;text-align:center;color:#35456a;font-size:11px;margin:8px 0 16px;">{{ subStatus }}</div>
+          <p style="font-size:12px;color:#b9b09a;margin-bottom:8px;line-height:1.7;">想多說一句，或留 Email 收新工具上線通知？以下都可留空。</p>
+          <form onSubmit="{{ onSubmitFeedback }}">
+            <textarea value="{{ feedbackText }}" onInput="{{ onFeedbackText }}" maxlength="500" placeholder="你希望下一個工具處理什麼？" style="width:100%;min-height:64px;border:1px solid #cec6b4;background:#fff;border-radius:2px;padding:12px 14px;font-size:14px;color:#241f18;line-height:1.7;resize:vertical;outline:none;margin-bottom:8px;"></textarea>
+            <div style="display:flex;gap:8px;">
+              <input value="{{ email }}" onInput="{{ onEmail }}" type="email" placeholder="你的 Email（可留空）" style="flex:1;min-width:0;border:1px solid #cec6b4;background:#fff;border-radius:2px;padding:12px 14px;font-size:14px;color:#241f18;outline:none;" />
+              <button type="submit" style="border:none;background:#35456a;color:#fbf9f4;border-radius:2px;padding:0 20px;font-size:13px;letter-spacing:1px;cursor:pointer;white-space:nowrap;">{{ subLabel }}</button>
+            </div>
+          </form>
+        </div>
+      </sc-if>
+
+    </div>
+
+    <div style="flex:none;padding:12px 26px 22px;background:linear-gradient(transparent,#fbf9f4 30%);">
+      <sc-if value="{{ showGate }}">
+        <div style="text-align:center;font-size:11px;color:#938a78;margin-bottom:8px;height:15px;letter-spacing:.5px;">{{ gateMsg }}</div>
+      </sc-if>
+      <sc-if value="{{ showMain }}">
+        <button onClick="{{ onMain }}" disabled="{{ mainDisabled }}" style="display:block;width:100%;border:none;background:{{ mainBg }};color:#fbf9f4;border-radius:2px;padding:15px;font-size:15px;font-weight:600;letter-spacing:1px;cursor:pointer;opacity:{{ mainOp }};">{{ mainLabel }}</button>
+      </sc-if>
+      <sc-if value="{{ showHome }}">
+        <button onClick="{{ onHome }}" style="display:block;width:100%;border:1px solid #cec6b4;background:transparent;color:#35456a;border-radius:2px;padding:12px;font-size:13px;letter-spacing:1px;cursor:pointer;margin-top:8px;">返回主頁</button>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{ toastOn }}">
+      <div style="position:absolute;bottom:96px;left:50%;transform:translateX(-50%);background:#241f18;color:#fbf9f4;padding:10px 18px;border-radius:3px;font-size:12px;letter-spacing:.5px;white-space:nowrap;">{{ toastMsg }}</div>
+    </sc-if>
+
+  </div>
+
+  <sc-if value="{{ exampleOpen }}">
+    <div onClick="{{ onCloseExample }}" style="position:fixed;inset:0;z-index:30;background:rgba(36,31,24,.4);display:flex;justify-content:center;">
+      <div onClick="{{ stop }}" style="width:min(440px,100%);height:100%;background:#f3efe7;padding:22px 24px 34px;overflow-y:auto;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;white-space:nowrap;">一個填好的例子</div>
+          <span onClick="{{ onCloseExample }}" style="color:#938a78;font-size:22px;cursor:pointer;">✕</span>
+        </div>
+        <p style="font-size:12.5px;color:#938a78;margin-bottom:18px;line-height:1.75;">假設有個專案主管，三個月裡記了 14 筆工作上的判斷：12 筆已經揭曉成或沒成，1 筆說不清，1 筆還沒到期。把握帳長這樣：</p>
+        <div style="border:1px solid #cec6b4;background:#fff;border-radius:4px;padding:16px 18px;">
+          <div style="font-size:13px;line-height:1.8;color:#4d463b;margin-bottom:10px;">已揭曉 12 筆（說不清 1 筆另計）。</div>
+          <div style="border-top:1px solid #e3ddd0;padding:10px 0;"><div style="font-family:'Noto Serif TC',serif;color:#35456a;">說 8 成 · 7 筆</div><div style="font-size:13px;color:#4d463b;line-height:1.7;">實際成了 4 筆，約 6 成。比你說的低了兩成或更多，這一級的把握給得太高。</div></div>
+          <div style="border-top:1px solid #e3ddd0;padding:10px 0;"><div style="font-family:'Noto Serif TC',serif;color:#35456a;">說 5 成 · 3 筆</div><div style="font-size:13px;color:#4d463b;line-height:1.7;">還太少，先不看比例。</div></div>
+          <div style="border-top:1px solid #e3ddd0;padding:10px 0 0;"><div style="font-family:'Noto Serif TC',serif;color:#35456a;">說 9 成 · 2 筆</div><div style="font-size:13px;color:#4d463b;line-height:1.7;">還太少，先不看比例。</div></div>
+        </div>
+        <div style="border-left:2px solid #cec6b4;padding:2px 0 2px 14px;margin-top:18px;color:#554d40;font-size:13.5px;line-height:1.85;">這位主管下一次想說『八成會準時』的時候，可以先停一下，翻翻那 7 筆裡沒成的 3 筆是哪一類事。</div>
+        <button onClick="{{ onCloseExample }}" style="display:block;width:100%;border:none;background:#35456a;color:#fbf9f4;border-radius:2px;padding:14px;font-size:14px;letter-spacing:1px;cursor:pointer;margin-top:24px;">懂了</button>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:480,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = {
+    step: 0, q: "", rule: "", conf: "", due: "", lastText: "",
+    items: [], toastOn: false, toastMsg: "", feedbackText: "", email: "", subLabel: "傳給創作者", subStatus: "",
+    exampleOpen: false, started: false,
+  };
+  HKEY = "toolbook_confidence_log_v1";
+  TOOL = "把握紀錄表";
+  RES = { yes: "成了", no: "沒成", unclear: "說不清" };
+  componentDidMount() { try { const raw = localStorage.getItem(this.HKEY); if (raw) { const a = JSON.parse(raw); if (Array.isArray(a)) this.setState({ items: a.slice(0, 200) }); } } catch (_) {} }
+  markStarted() { if (this.state.started || this._started) return; this._started = true; this.setState({ started: true }); if (typeof gtag === "function") gtag("event", "tool_start", { tool_name: this.TOOL }); }
+  iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  todayIso() { return this.iso(new Date()); }
+  dot(isoStr) { return (isoStr || "").split("-").join("."); }
+  persist(items) { this.setState({ items }); try { localStorage.setItem(this.HKEY, JSON.stringify(items)); } catch (_) {} }
+  textOf(it) { return it.q + "\n怎樣算成：" + it.rule + "\n把握：" + it.conf + " 成 · 揭曉日 " + this.dot(it.due) + (it.result ? "\n結果：" + this.RES[it.result] + "（" + this.dot(it.resolvedAt) + " 對照）" : ""); }
+  open() { return this.state.items.filter(it => !it.result).sort((a, b) => a.due < b.due ? -1 : 1); }
+  dueNow() { const t = this.todayIso(); return this.open().filter(it => it.due <= t); }
+  gateOk() { const s = this.state; return !!s.q.trim() && !!s.rule.trim() && s.conf !== "" && !!s.due && s.due >= this.todayIso(); }
+  go(step) { if (step === 1 || step === 3 || step === 4) this.markStarted(); this.setState({ step }); const st = document.querySelector(".stage"); if (st) st.scrollTop = 0; }
+  save() {
+    if (!this.gateOk()) return;
+    const s = this.state;
+    const it = { id: "c_" + Date.now().toString(36), createdAt: new Date().toISOString(), q: s.q.trim(), rule: s.rule.trim(), conf: Number(s.conf), due: s.due, result: "", resolvedAt: "" };
+    it.text = this.textOf(it);
+    this.persist([it, ...s.items].slice(0, 200));
+    this.setState({ lastText: it.text, q: "", rule: "", conf: "", due: "" });
+    if (typeof gtag === "function") gtag("event", "tool_complete", { tool_name: this.TOOL });
+    this.go(2);
+  }
+  resolve(id, r) {
+    const items = this.state.items.map(it => { if (it.id !== id) return it; const n = { ...it, result: r, resolvedAt: this.todayIso() }; n.text = this.textOf(n); return n; });
+    this.persist(items); this.toast("已記下：" + this.RES[r]);
+  }
+  del(id) { if (!window.confirm("刪除這一筆？刪除後無法復原。")) return; this.persist(this.state.items.filter(it => it.id !== id)); }
+  toast(msg) { this.setState({ toastOn: true, toastMsg: msg }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toastOn: false }), 1700); }
+  stats() {
+    const done = this.state.items.filter(it => it.result === "yes" || it.result === "no");
+    const unclear = this.state.items.filter(it => it.result === "unclear").length;
+    const total = done.length;
+    const by = {};
+    done.forEach(it => { const c = it.conf; by[c] = by[c] || { n: 0, k: 0 }; by[c].n++; if (it.result === "yes") by[c].k++; });
+    const groups = Object.keys(by).map(Number).sort((a, b) => b - a).map(c => {
+      const g = by[c]; let read;
+      if (total < 10 || g.n < 5) read = "還太少，先不看比例。";
+      else {
+        const actual = Math.round(g.k / g.n * 10), diff = c - actual;
+        read = "實際成了 " + g.k + " 筆，約 " + actual + " 成。" + (diff >= 2 ? "比你說的低了兩成或更多，這一級的把握給得太高。" : diff <= -2 ? "比你說的高了兩成或更多，這一級的把握給得太低。" : "和你說的大致相符。");
+      }
+      return { conf: c, count: g.n + " 筆", read };
+    });
+    const summary = total === 0 && unclear === 0
+      ? "還沒有揭曉的紀錄。先記幾筆，到期回來對照。"
+      : "已揭曉 " + total + " 筆" + (unclear ? "（說不清 " + unclear + " 筆另計）" : "") + "。" + (total < 10 ? "累積到 10 筆再看偏差，目前還差 " + (10 - total) + " 筆。" : "");
+    return { groups, summary, total };
+  }
+  rate(v) { if (typeof gtag === "function") gtag("event", "tool_feedback", { tool_name: this.TOOL, helped: v }); this.setState({ subStatus: "已收到你的回饋，謝謝 ✓" }); }
+  onSubmitFeedback(e) { e.preventDefault(); var self = this; var fd = new FormData(); fd.append("email", this.state.email || ""); fd.append("message", this.state.feedbackText || ""); fd.append("tool", this.TOOL); fd.append("_subject", "Toolbook 工具回饋 · " + this.TOOL); fd.append("submission_type", "工具完成後回饋"); this.setState({ subLabel: "傳送中…", subStatus: "" }); fetch("https://formspree.io/f/mlgkgveq", { method: "POST", body: fd, headers: { Accept: "application/json" } }).then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function () { self.setState({ subLabel: "已送出", subStatus: "已傳給創作者 ✓" }); }).catch(function () { self.setState({ subLabel: "傳給創作者", subStatus: "送出失敗，請稍後再試" }); }); }
+
+  renderVals() {
+    const s = this.state, step = s.step, t = this.todayIso();
+    const due = this.dueNow(), open = this.open();
+    const st = step === 4 ? this.stats() : { groups: [], summary: "", total: 0 };
+    const doneCount = s.items.filter(it => it.result === "yes" || it.result === "no").length;
+    const gateBad = step === 1 && !this.gateOk();
+    const gateMsg = !gateBad ? "" : (s.due && s.due < t ? "揭曉日不能早於今天" : "四欄都要填");
+    const confBtns = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => { const on = String(s.conf) === String(n); return { n, on: () => this.setState({ conf: String(n) }), bd: on ? "#35456a" : "#e3ddd0", bg: on ? "#35456a" : "#fff", fg: on ? "#fbf9f4" : "#241f18" }; });
+    const openRows = open.map(it => { const late = it.due <= t; return { q: it.q, rule: it.rule, conf: it.conf, dueLabel: (late ? "到期 · " : "未到期 · ") + this.dot(it.due), dateColor: late ? "#B0563C" : "#938a78", bd: late ? "#d9b9a9" : "#e3ddd0", onYes: () => this.resolve(it.id, "yes"), onNo: () => this.resolve(it.id, "no"), onUnclear: () => this.resolve(it.id, "unclear") }; });
+    const allRows = s.items.map(it => ({ q: it.q, meta: "把握 " + it.conf + " 成 · " + (it.result ? this.RES[it.result] : "揭曉日 " + this.dot(it.due)), onDel: () => this.del(it.id) }));
+    const titles = { 0: "把握紀錄表", 1: "記一筆", 2: "記一筆", 3: "到期對照", 4: "我的把握帳" };
+    const mainLabel = step === 1 ? "存下這一筆" : step === 2 ? "再記一筆" : "記一筆新的";
+    return {
+      topTitle: titles[step] || "", backColor: step === 0 ? "transparent" : "#938a78", onBack: () => this.go(0),
+      s0: step === 0, s1: step === 1, s2: step === 2, s3: step === 3, s4: step === 4,
+      onGoNew: () => this.go(1), onGoDue: () => this.go(3), onGoStats: () => this.go(4),
+      dueBadge: due.length ? due.length + " 筆到期" : "", dueBd: due.length ? "#d9b9a9" : "#cec6b4",
+      dueHint: open.length ? "等待揭曉 " + open.length + " 筆" : "目前沒有等待揭曉的紀錄",
+      statsHint: doneCount ? "已揭曉 " + doneCount + " 筆" : "還沒有揭曉的紀錄",
+      q: s.q, onQ: e => this.setState({ q: e.target.value }), rule: s.rule, onRule: e => this.setState({ rule: e.target.value }),
+      confBtns, due: s.due, onDue: e => this.setState({ due: e.target.value }), todayIso: t,
+      lastText: s.lastText,
+      noOpen: open.length === 0, openRows,
+      summary: st.summary, groups: st.groups, allRows,
+      showGate: step === 1, gateMsg,
+      showMain: step === 1 || step === 2 || step === 3 || step === 4,
+      onMain: step === 1 ? () => this.save() : () => this.go(1),
+      mainLabel, mainDisabled: gateBad ? "disabled" : "", mainOp: gateBad ? ".5" : "1", mainBg: gateBad ? "#b7bdcb" : "#35456a",
+      showHome: step === 0 || step === 2 || step === 4, onHome: () => { window.location.href = "index.html"; },
+      toastOn: s.toastOn, toastMsg: s.toastMsg,
+      feedbackText: s.feedbackText, email: s.email, subLabel: s.subLabel, subStatus: s.subStatus,
+      onFeedbackText: e => this.setState({ feedbackText: e.target.value }), onEmail: e => this.setState({ email: e.target.value }),
+      onSubmitFeedback: e => this.onSubmitFeedback(e), onRateYes: () => this.rate("yes"), onRateMid: () => this.rate("half"), onRateNo: () => this.rate("no"),
+      exampleOpen: s.exampleOpen, onOpenExample: () => this.setState({ exampleOpen: true }), onCloseExample: () => this.setState({ exampleOpen: false }), stop: e => e.stopPropagation(),
+    };
+  }
+}
+</script>
+</body>
+</html>
