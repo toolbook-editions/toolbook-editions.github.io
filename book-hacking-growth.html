@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 測試流量開關：?qa=1 起、?qa=0 還原 */(function(){try{var s=location.search,k="toolbook_qa";if(/[?&]qa=1(&|$)/.test(s))localStorage.setItem(k,"1");if(/[?&]qa=0(&|$)/.test(s))localStorage.removeItem(k);if(localStorage.getItem(k)==="1")window["ga-disable-G-CKM6MRRVBM"]=true;}catch(e){}})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CKM6MRRVBM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CKM6MRRVBM');</script>
+<title>《Hacking Growth 增長黑客》工具地圖 · 先過一道門，再跑一個循環 · Toolbook</title>
+<meta name="description" content="這本書要你先確認產品對一群用戶不可或缺，再挑一個北極星指標，每週把改產品的想法做成試驗。逐條查證後的地圖：流程可以照著跑；40% 門檻只有作者的經驗，查不到研究；看似勝出的試驗裡，研究估約五分之一是假的，書寫的是二十分之一。">
+<link rel="stylesheet" href="fonts.css?v=2">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:#f3efe7;color:#241f18;font-family:"Noto Serif TC",-apple-system,"PingFang TC",serif;line-height:1.9;-webkit-font-smoothing:antialiased;}
+  a{color:#9c5b3f;text-decoration:none;transition:.18s;}
+  a:hover{color:#7a4530;}
+  ::selection{background:rgba(156,91,63,.15);}
+  .num-wrap{overflow-x:auto;margin:0 0 14px;}
+  .num{width:100%;border-collapse:collapse;font-size:14px;line-height:1.7;min-width:560px;}
+  .num th{font-family:'Noto Serif TC',serif;font-weight:600;text-align:left;color:#6b6353;font-size:13px;letter-spacing:1px;padding:8px 10px;border-bottom:1px solid #cec6b4;}
+  .num td{padding:10px;border-bottom:1px solid #e3ddd0;vertical-align:top;color:#4d463b;}
+  .num td:first-child{font-family:'Noto Serif TC',serif;color:#241f18;white-space:nowrap;}
+  /* 手機版：兩行式頁首（品牌獨佔上排維持大器、連結退下排），全站一致 */
+  @media(max-width:600px){
+    nav{flex-direction:column !important;align-items:flex-start !important;gap:11px !important;padding:16px 0 14px !important;}
+    nav > a{letter-spacing:clamp(2px,1.4vw,4px) !important;font-size:clamp(17px,5vw,19px) !important;}
+    nav > a .ed{font-size:10px !important;letter-spacing:2px !important;margin-left:8px !important;display:inline !important;}
+    nav > div{gap:20px !important;}
+    nav > div a{font-size:12px !important;letter-spacing:1px !important;}
+    .two-col{grid-template-columns:1fr !important;}
+    .axis-row{grid-template-columns:1fr !important;gap:2px !important;}
+  }
+</style>
+<!-- toolbook-icons -->
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-f.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f3efe7">
+</head>
+<body>
+<div style="position:relative;min-height:100vh;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E&quot;);">
+  <div style="max-width:760px;margin:0 auto;padding:0 26px;">
+
+    <nav style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;position:sticky;top:0;z-index:5;background:#f3efe7;border-bottom:1px solid #e3ddd0;">
+      <a href="founders.html" style="font-family:'Noto Serif TC',serif;font-size:clamp(15px,4.2vw,17px);letter-spacing:clamp(1px,1.2vw,4px);font-weight:600;color:#241f18;white-space:nowrap;">TOOLBOOK<span style="color:#9c5b3f;">.</span><span class="ed" style="font-size:10px;letter-spacing:clamp(1px,0.8vw,3px);color:#9c5b3f;text-transform:uppercase;font-weight:400;margin-left:clamp(4px,1.5vw,7px);">創業卷</span></a>
+      <div style="display:flex;gap:clamp(14px,4.5vw,22px);flex-shrink:0;">
+        <a href="founders.html#tools" style="color:#938a78;font-size:13px;letter-spacing:1px;">工具</a>
+        <a href="founders.html#maps" style="color:#938a78;font-size:13px;letter-spacing:1px;">地圖</a>
+        <a href="index.html" style="color:#938a78;font-size:13px;letter-spacing:1px;">個人卷</a>
+      </div>
+    </nav>
+
+
+
+    <header style="padding:44px 0 30px;border-bottom:1px solid #e3ddd0;margin-bottom:36px;">
+      <div style="color:#9c5b3f;font-size:12px;letter-spacing:4px;text-transform:uppercase;margin-bottom:18px;">工具地圖 · 創業卷</div>
+      <h1 style="font-family:'Noto Serif TC',serif;font-size:clamp(27px,4.6vw,34px);line-height:1.35;font-weight:600;margin-bottom:16px;text-wrap:balance;">《Hacking Growth 增長黑客》<br>先過一道門，再跑一個循環</h1>
+      <div style="font-family:'EB Garamond','Noto Serif TC',serif;font-size:19px;color:#554d40;line-height:1.7;margin-bottom:20px;">先確認產品對一群用戶已經不可或缺，再挑一個指標，每週把改產品的想法做成試驗——書把增長寫成一條可以照著跑的流程。</div>
+      <p style="font-size:17px;color:#332f28;margin-bottom:18px;line-height:1.95;">這本書要解決的問題是：不靠大筆廣告預算，一家公司怎樣持續找到增長。兩位作者 Sean Ellis 與 Morgan Brown 的答案是一套固定流程：先用一份問卷和留存曲線（同一批新用戶過了幾天、幾週後還剩多少人在用）確認產品對一群用戶已經不可或缺；再把增長拆成一條算式，從中挑一個最能代表產品核心價值的指標，書裡叫北極星指標；然後由跨部門的小組每週開會，把改產品的想法排好先後，逐個做成試驗。書的後半把同一套流程分段用在找新用戶（獲客）、讓新用戶第一次用出價值（啟用）、留住用戶（留存）、收錢（變現）四段上。</p>
+      <p style="font-size:17px;color:#332f28;margin-bottom:18px;line-height:1.95;">我先把全書的主張逐條整理，替每一條分別找支持和反對的研究，也查了書中的做法今天還做不做得到。查的過程中我寫了三十四條批評，再逐條回原書核對：二十條原樣成立；十二條的理由要改，多半是因為作者其實在書的另一處處理過；兩條被書推翻。下面寫的判斷，都是兩輪查完之後仍然成立的。</p>
+      <p style="font-size:17px;color:#332f28;margin-bottom:0;line-height:1.95;"><b style="color:#9c5b3f;">結論先講：流程可以照著跑，書裡最常被引用的兩個說法要拆開看。</b>問卷的 40% 門檻（回答『非常失望』的人占多少）只有作者的經驗，我查不到研究支持，也查不到研究推翻；『試驗做得越多越快，學得越多』，我查不到直接測過的研究。書說看似贏了的試驗裡大約二十分之一是假的，一項分析兩千七百多個實驗的研究估出大約五分之一。</p>
+    </header>
+
+    <div style="background:#fbf9f4;border:1px solid #e3ddd0;border-radius:4px;padding:22px 24px;margin:0 0 40px;">
+      <h3 style="font-family:'Noto Serif TC',serif;font-size:15px;margin-bottom:14px;color:#241f18;">這本書的形狀：一道門、一個循環、四段路</h3>
+      <div class="axis-row" style="display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;font-size:15px;line-height:1.85;color:#5a5344;padding:5px 0;"><b style="font-family:'Noto Serif TC',serif;color:#6f7f5c;white-space:nowrap;">一道門</b><span>前言、第 2 章。問用戶如果不能再用這個產品會有多失望，再看留存曲線後段有沒有平下來，也就是掉到某個比例之後不再往下掉，代表有一群人固定留下。門沒過，作者要你回去改產品，先不衝增長。</span></div>
+      <div class="axis-row" style="display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;font-size:15px;line-height:1.85;color:#5a5344;padding:5px 0;"><b style="font-family:'Noto Serif TC',serif;color:#6f7f5c;white-space:nowrap;">一個循環</b><span>第 1、3、4 章。寫出成長算式、挑北極星指標，然後每一兩週跑一輪：看數據、想點子、排先後、做試驗，做完回到看數據。</span></div>
+      <div class="axis-row" style="display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;font-size:15px;line-height:1.85;color:#5a5344;padding:5px 0;"><b style="font-family:'Noto Serif TC',serif;color:#6f7f5c;white-space:nowrap;">四段路</b><span>第 5–8 章。獲客、啟用、留存、變現各一章，每章一份戰術清單，借用了不少其他學者的架構。第 9 章寫增長停下來的原因和重新起步的做法。</span></div>
+      <div style="background:rgba(156,91,63,.05);border-left:2px solid #9c5b3f;padding:12px 16px;margin-top:14px;font-size:15px;line-height:1.8;color:#4d463b;"><b style="font-family:'Noto Serif TC',serif;color:#9c5b3f;display:block;margin-bottom:4px;font-size:13px;letter-spacing:1px;">被引用最多的兩處，證據最少</b>40% 門檻在第 2 章，『越快學得越多』在第 4 章，兩處書中都只有作者自己的經驗。書裡示範用的公司，大部分是作者任職或創辦過的，另有一家是作者說明了是虛構的；全書沒有一個照這套方法做了仍然失敗的例子。</div>
+    </div>
+
+    <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.4;margin:0 0 8px;display:flex;align-items:baseline;gap:12px;"><i style="font-style:normal;font-size:18px;margin-right:2px;color:#6f7f5c;">↻</i>從問卷到試驗，五個關口</h2>
+    <div style="font-size:15px;color:#6b6353;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid #e3ddd0;line-height:1.85;">書的方法部分是一條先後很固定的流程。下面照書的順序排，每一格右上角標出查證後的用法：改過才用、只當假設，或者只排先後（分數只拿來決定先測哪個）。</div>
+
+    <div style="border:1px solid #e3ddd0;background:#fbf9f4;border-radius:4px;padding:24px 26px;margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap;"><h3 style="font-family:'Noto Serif TC',serif;font-size:20px;font-weight:600;line-height:1.35;">第一關 · 問卷加留存，確認產品不可或缺</h3><span style="font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:3px 9px;background:transparent;color:#9c5b3f;border:1px solid #9c5b3f;white-space:nowrap;">改過才用</span></div>
+      <div style="font-size:13px;color:#938a78;letter-spacing:.5px;margin-bottom:12px;">書上的做法：問仍在用的用戶，如果不能再用會有多失望；選『非常失望』的達 40%，就可以全力衝增長；25% 到 40% 多半只要微調產品或改說法；不到 25%，可能問錯了人，或者產品要大改。</div>
+      <p style="font-size:15px;margin-bottom:12px;color:#4d463b;line-height:1.85;">問卷本身可以用，作者也替它加了條件：只問仍在用的人；主問題至少收幾百份回覆，只有幾十份會誤導；只在判斷產品有沒有核心價值的階段用；問完再看留存曲線。作者另外寫明社交網絡類產品是例外，因為這類產品的核心價值就是用戶本身；作者沒有說明這類產品要怎樣改做法。</p>
+      <div style="background:rgba(156,91,63,.05);border-left:2px solid #9c5b3f;padding:12px 16px;margin-top:14px;font-size:15px;line-height:1.8;color:#4d463b;"><b style="font-family:'Noto Serif TC',serif;color:#9c5b3f;display:block;margin-bottom:4px;font-size:13px;letter-spacing:1px;">40% 和 25% 是作者的經驗線，書也沒交代分母怎麼算</b>書對 40% 的交代只有作者在很多家創業公司做過這份問卷，25% 那條線連這一句都沒有。我查不到研究把問卷分數和公司之後的增長對照過，所以兩條線沒有研究支持，也沒有研究說它們錯。書還漏了一件會直接改變分數的事：選『已經不用了』的人要不要算進分母。同一批回覆，換一個分母可以從 40% 以下變成 40% 以上。份數也要算進去：只收 30 份、量到 40% 時，抽樣範圍（把所有符合條件的用戶都問一遍，比例可能落在的區間）大約是 22% 到 58%，25% 和 40% 兩條線都在裡面。用的時候把分子、分母、篩選條件一起寫下，拿來追同一個產品前後的變化，不拿去比別家公司。<a href="article-where-forty-came-from.html" style="color:#9c5b3f;display:block;margin-top:10px;">→ 這一條的完整查證：40% 從哪來、它說明不了什麼</a></div>
+      <div style="background:rgba(156,107,82,.07);border-left:2px solid #9c6b52;padding:12px 16px;margin-top:14px;font-size:15px;line-height:1.8;color:#4d463b;"><b style="font-family:'Noto Serif TC',serif;color:#9c6b52;display:block;margin-bottom:4px;font-size:13px;letter-spacing:1px;">同一個 40% 被搬到別的地方</b>《Running Lean 精實執行》把這個數字改用在留存率上，當成用戶留下幾成才算過關。問卷和留存曲線量的是兩件事，本站另一篇查過這樣借用的依據。<a href="article-doors-not-numbers.html" style="color:#9c6b52;display:block;margin-top:10px;">→ 這本書給你門的位置，沒給你門檻的高度</a></div>
+    </div>
+
+    <div style="border:1px solid #e3ddd0;background:#fbf9f4;border-radius:4px;padding:24px 26px;margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap;"><h3 style="font-family:'Noto Serif TC',serif;font-size:20px;font-weight:600;line-height:1.35;">第二關 · 找出用戶發現價值的那一步</h3><span style="font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:3px 9px;background:transparent;color:#9c6b52;border:1px solid #9c6b52;white-space:nowrap;">只當假設</span></div>
+      <div style="font-size:13px;color:#938a78;letter-spacing:.5px;margin-bottom:12px;">書上的做法：比較最愛產品的用戶做過哪些事，找出一個行為門檻（書裡叫『啊哈時刻』），再改新用戶的第一段體驗，讓更多人更快走到那裡</div>
+      <p style="font-size:15px;margin-bottom:12px;color:#4d463b;line-height:1.85;">書裡舉的幾個行為門檻，寫法都是『做到這件事的用戶比較會留下』，作者沒有說推過門檻就一定留下。作者也承認這一步有時很難找準，書中也有一個例子在找到相關（兩件事常一起出現，不代表一件導致另一件）之後，再打電話問用戶，查清楚原因。</p>
+      <div style="background:rgba(156,107,82,.07);border-left:2px solid #9c6b52;padding:12px 16px;margin-top:14px;font-size:15px;line-height:1.8;color:#4d463b;"><b style="font-family:'Noto Serif TC',serif;color:#9c6b52;display:block;margin-bottom:4px;font-size:13px;letter-spacing:1px;">本來投入的人，做得多也留得久</b>我查到的公司裡，沒有一家公開過『把新用戶推過門檻之後，留存真的上升』的數字。書裡的門檻都是『新用戶做到某個數量就會留下來』這一類，例如關注夠多的人。研究者在一個社交平台做過隨機實驗，新用戶關注的人數不動，只改變關注對象的組合，各組的留存差不多（Su 等人，2020）。這個實驗不能直接說明書中的門檻無效，但示範了觀察資料裡的相關會在實驗裡消失。因此找到的門檻先當成要測的假設：一半新用戶引導去做、一半不引導，比過留存再決定要不要全力推。宣布『數據證明了』之前，可以先用本站的<a href="tool-data-check.html">數據自檢卡</a>過一遍。</div>
+    </div>
+
+    <div style="border:1px solid #e3ddd0;background:#fbf9f4;border-radius:4px;padding:24px 26px;margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap;"><h3 style="font-family:'Noto Serif TC',serif;font-size:20px;font-weight:600;line-height:1.35;">第三關 · 寫成長算式，挑北極星指標</h3><span style="font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:3px 9px;background:transparent;color:#9c5b3f;border:1px solid #9c5b3f;white-space:nowrap;">改過才用</span></div>
+      <div style="font-size:13px;color:#938a78;letter-spacing:.5px;margin-bottom:12px;">書上的做法：把推動增長的因素寫成一條算式，從裡面挑一個最能代表產品核心價值的數字，全隊一起推</div>
+      <p style="font-size:15px;margin-bottom:12px;color:#4d463b;line-height:1.85;">挑一個貼近核心價值、難以灌水的數字，有間接的研究支持。作者也沒有讓團隊只看一個數字：第 4 章要求大部分試驗同時記錄不止一個指標，因為一個數字變好，可能是犧牲另一個換來的；每週會議也要回顧北極星以外的關鍵指標。</p>
+      <div style="background:rgba(156,91,63,.05);border-left:2px solid #9c5b3f;padding:12px 16px;margin-top:14px;font-size:15px;line-height:1.8;color:#4d463b;"><b style="font-family:'Noto Serif TC',serif;color:#9c5b3f;display:block;margin-bottom:4px;font-size:13px;letter-spacing:1px;">北極星這一層，少了常設的照看副作用的指標</b>試驗和週會兩層，書都放了照看副作用的指標；談北極星時，書只提醒要選對指標，沒有要求同時看副作用的指標。可是會計學的實驗發現，管理者容易忘了指標只是用來看策略有沒有做到，轉而把推高指標本身當成目標，只用單一指標計酬時最明顯（Choi、Hecht 與 Tayler，2012）。另外，作者說北極星要從算式裡挑一個因素，作者自己舉的例子挑的卻是算式算出來的結果，兩種挑法書沒有分開講。舉個自編的例子：算式是『新用戶數 × 用出價值的比例 × 每人每週用幾次』，挑一個因素是只推『用出價值的比例』，挑結果則是推『每週總使用次數』，後者三個因素任何一個變好都會讓它上升。替北極星配照看指標，本站已有拆《Lean Analytics 精實數據分析》時做的<a href="tool-crowd-out.html">指標代價清單</a>（Nº 19），這本書不另做。</div>
+    </div>
+
+    <div style="border:1px solid #e3ddd0;background:#fbf9f4;border-radius:4px;padding:24px 26px;margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap;"><h3 style="font-family:'Noto Serif TC',serif;font-size:20px;font-weight:600;line-height:1.35;">第四關 · 替想法打分，排出先後</h3><span style="font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:3px 9px;background:transparent;color:#9c6b52;border:1px solid #9c6b52;white-space:nowrap;">只排先後</span></div>
+      <div style="font-size:13px;color:#938a78;letter-spacing:.5px;margin-bottom:12px;">書上的做法：每個想法按預期影響、有多大把握、做起來容不容易各打 1 到 10 分（取三項英文字首叫 ICE），取平均，照分數排</div>
+      <p style="font-size:15px;margin-bottom:12px;color:#4d463b;line-height:1.85;">作者自己說這個分數是重要參考，不應該當成唯一依據，並提醒分數低的想法不要輕易丟掉。</p>
+      <div style="background:rgba(156,107,82,.07);border-left:2px solid #9c6b52;padding:12px 16px;margin-top:14px;font-size:15px;line-height:1.8;color:#4d463b;"><b style="font-family:'Noto Serif TC',serif;color:#9c6b52;display:block;margin-bottom:4px;font-size:13px;letter-spacing:1px;">沒有人檢驗過這個分數</b>照 ICE 排和隨便排，哪一種比較快找到有效的想法，我查不到任何研究比較過。相鄰的研究對『事先估得準』不利：一項鼓勵人上健身房的大型實驗裡，事先預測的效果平均比實際高九倍多（Milkman 等人，2021）。照作者自己的用法，分數用來逼團隊把理由寫出來、決定先測哪個，不拿來估成功機率。書用三項平均，影響小但容易做的想法會排得比較前：影響 2、把握 8、容易 10，平均 6.7；影響 8、把握 6、容易 4，平均只有 6。改用三項相乘，前者是 160、後者是 192，因為相乘時只要有一項很低，總分就會被拉低很多，容易做補不回影響小。另一個做法是請幾個人各自打分再取平均。</div>
+    </div>
+
+    <div style="border:1px solid #e3ddd0;background:#fbf9f4;border-radius:4px;padding:24px 26px;margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap;"><h3 style="font-family:'Noto Serif TC',serif;font-size:20px;font-weight:600;line-height:1.35;">第五關 · 每週大量做試驗</h3><span style="font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:3px 9px;background:transparent;color:#9c5b3f;border:1px solid #9c5b3f;white-space:nowrap;">改過才用</span></div>
+      <div style="font-size:13px;color:#938a78;letter-spacing:.5px;margin-bottom:12px;">書上的做法：大部分試驗得不到想要的結果，所以要多做、做快；書說領先的增長團隊每週做二三十個</div>
+      <p style="font-size:15px;margin-bottom:12px;color:#4d463b;line-height:1.85;">開始做對照試驗有研究支持：三萬五千多家新創公司開始用 A/B 測試工具（把用戶隨機分兩組，一組用舊版、一組用新版）一年後，網站造訪量提升三成到一倍（Koning、Hasan 與 Chatterji，2022）。這項研究看不到各公司做了幾次試驗，支持的只到『開始測』。作者自己也替速度加了限制：第 3 章說速度本身不是目標，作者舉的例子是一個小改動要跑兩個多月才分得出結果，流量小的團隊遇到這種情況，應該放棄它，改做影響可能更大的；第 4 章建議先慢慢起步，流程站穩再加快。</p>
+      <div style="background:rgba(156,91,63,.05);border-left:2px solid #9c5b3f;padding:12px 16px;margin-top:14px;font-size:15px;line-height:1.8;color:#4d463b;"><b style="font-family:'Noto Serif TC',serif;color:#9c5b3f;display:block;margin-bottom:4px;font-size:13px;letter-spacing:1px;">二十分之一要改成大約五分之一</b>書用 95% 這條線（結果要明顯到碰巧出現的機會不到百分之五，才算贏），說看似成功的試驗大約二十分之一是假的。二十分之一說的是另一件事：沒有效果的改動裡，大約二十個有一個會碰巧量出兩版有差別，新版贏、舊版贏各一半。Berman 與 Van den Bulte（2022）分析一個測試平台上 2,766 個實驗，估出看似成功的改動大約五分之一推出後沒有效果，原因是被測的改動大約七成本來就沒效果。做得快，勝出名單裡假的比例不會下降。作者的兩條規則方向正確：拿不定主意就用 99%；兩組打成平手就維持舊版。我再加兩件：要全面推出的勝出先用新一批用戶重測一次；開測前按每天的流量估好要跑幾天，把線寫下來再看結果。<a href="article-one-in-five.html" style="color:#9c5b3f;display:block;margin-top:10px;">→ 這一條的完整查證：測得快，是不是就學得多</a></div>
+    </div>
+
+    <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.4;margin:50px 0 8px;display:flex;align-items:baseline;gap:12px;"><i style="font-style:normal;font-size:18px;margin-right:2px;color:#9c6b52;">≠</i>四段戰術，今天要換做法的幾項</h2>
+    <div style="font-size:15px;color:#6b6353;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #e3ddd0;line-height:1.85;">第 5–8 章的戰術靠的是 2010 到 2016 年的平台條件。我查了十二項做法：六項照用，六項要換做法，沒有一整項失效；另有兩個細項，一個已經做不到、一個已經量不準。下表列要換做法的幾項，右欄是查到的變化與日期。</div>
+
+    <div class="num-wrap">
+      <table class="num">
+        <thead><tr><th>做法</th><th>書寫成時的前提</th><th>今天</th></tr></thead>
+        <tbody>
+          <tr><td>重新定向廣告</td><td>跨 App 追蹤用戶的識別碼預設可用</td><td>iOS 14.5（2021 年 4 月）起，每個 App 要逐一徵求用戶同意才可以跨 App 追蹤。iOS 上不經同意向用戶再投廣告，這個細項已經做不到</td></tr>
+          <tr><td>搜尋引擎優化</td><td>排名高，就有人點進網站</td><td>Google 2024 年 5 月起在搜尋結果頂部放 AI 摘要，用戶不點連結也看得到答案。排名能換到多少點擊，要重新量</td></tr>
+          <tr><td>郵件與推送提醒</td><td>推送預設就能發；開信數算得準</td><td>Android 13 起推送要用戶同意；Apple 郵件 2021 年 9 月起替用戶預先載入圖片，信沒打開也算開過。用開信率判斷郵件試驗，這個細項已經不準，改看點擊</td></tr>
+          <tr><td>定價試驗</td><td>可以對不同人群自由測價</td><td>歐盟 2022 年 5 月起，按個人資料調整的價格要事先告知。測價照做，加上告知</td></tr>
+          <tr><td>推薦獎勵</td><td>送獎勵請人推薦，沒有特別規範</td><td>美國聯邦貿易委員會 2023 年的背書指南要求揭露推薦人拿了好處</td></tr>
+          <tr><td>結帳頁的稀缺、熱門提示</td><td>書沒有提相關規範</td><td>書寫成時已經禁止，書沒有提：歐盟 2005 年的不公平商業行為指令把謊稱限時列為一律禁止。只放真實的提示</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="background:rgba(156,107,82,.07);border-left:2px solid #9c6b52;padding:12px 16px;margin-bottom:16px;font-size:15px;line-height:1.8;color:#4d463b;"><b style="font-family:'Noto Serif TC',serif;color:#9c6b52;display:block;margin-bottom:4px;font-size:13px;letter-spacing:1px;">方法部分沒有過時</b>問卷、北極星指標、打分排先後、每週會議、按加入月份分批看留存，這幾樣依賴的條件很少，2017 年出版至今都還在。改變的是戰術：公司拿得到的用戶數據、能接觸用戶的次數都少了，困難從『想不出要測的新版本』變成『流量不夠測』。</div>
+
+    <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.4;margin:50px 0 8px;display:flex;align-items:baseline;gap:12px;"><i style="font-style:normal;font-size:18px;margin-right:2px;color:#9c6b52;">◌</i>書裡另外三處，查完怎麼用</h2>
+    <div style="font-size:15px;color:#6b6353;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #e3ddd0;line-height:1.85;">這三處在四段戰術裡，查證結果各不相同：一組數字不要再引用，一條作者的保留有研究支持，一條作者劃過的界線放錯了章。</div>
+    <div style="border:1px solid #cec6b4;background:#fbf9f4;border-radius:4px;padding:24px 26px;margin-bottom:16px;">
+      <p style="font-size:15px;color:#4d463b;line-height:1.85;margin-bottom:12px;"><b style="color:#9c5b3f;">留存提升 5%、利潤增加 25% 到 95%：不要再引用。</b>書在第 4、7 章都用了這組數字。書注明的出處是 Reichheld 與 Schefter 2000 年刊在《哈佛商業評論》的〈E-Loyalty〉。這篇文章沒有重新計算，是回顧 Reichheld 與 Sasser 1990 年刊在同一份刊物的〈Zero Defections〉；1990 年那篇用的是三家美國服務業公司的例子，算法沒有公開（這一層我只讀到轉述）。兩篇的上限也不一樣，1990 年是 85%，2000 年變成 95%，沒有說明為什麼。『留存影響很大』這個方向有別的研究支持：留存改善 1%，公司價值大約升 5%（Gupta、Lehmann 與 Stuart，2004，五家公司）。實際影響多少，要看你那一行的獲客成本和毛利。</p>
+      <p style="font-size:15px;color:#4d463b;line-height:1.85;margin-bottom:12px;"><b style="color:#9c5b3f;">推薦一傳十、十傳百：作者自己的保留有研究支持。</b>作者說每位用戶平均帶來超過一位新用戶幾乎做不到，做到了也維持不久。大規模的擴散研究發現，超過九成九的擴散在第一層就停了（Goel 等人，2016）。推薦計畫仍然值得做：被推薦來的客戶，平均價值比一般客戶至少高 16%（Schmitt、Skiera 與 Van den Bulte，2011）。只是把它算成第一層的加成，不要指望連鎖擴散。</p>
+      <p style="font-size:15px;color:#4d463b;line-height:1.85;margin-bottom:0;"><b style="color:#9c5b3f;">說服原則用在收費頁：效果真實，規模化之後很小。</b>說服原則指心理學家 Cialdini 整理的幾種讓人更容易答應的手法，例如強調數量有限、讓人看到別人都在買。美國兩個替政府做行為實驗的小組（用改寫通知信、調整表單這類小改動，推動民眾完成某件事），做過的 126 個隨機實驗，平均效果約 1.4 個百分點（DellaVigna 與 Linos，2022）。作者在獲客那一章已經把『騙用戶做他們本來不會做的事』列為不可做，到收費那一章談稀缺和熱門提示時，沒有把這條界線帶過去。用之前可以先過本站的<a href="tool-tactic-conditions.html">說服技巧條件卡</a>。</p>
+    </div>
+
+    <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.4;margin:50px 0 8px;display:flex;align-items:baseline;gap:12px;"><i style="font-style:normal;font-size:18px;margin-right:2px;color:#9c6b52;">×</i>這六件我不做</h2>
+    <div style="font-size:15px;color:#6b6353;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #e3ddd0;line-height:1.85;">工具給出的結論，用的人會照著做。下面幾項，做進工具會把沒有證據的說法變成判定條件，或者和站上已有的工具重複。</div>
+
+    <div style="border-top:1px solid #e3ddd0;padding:18px 0;"><b style="font-family:'Noto Serif TC',serif;font-size:17px;display:block;margin-bottom:5px;color:#6b6353;">用 40% 判定『可以全力衝增長』</b><span style="font-size:15px;color:#332f28;line-height:1.8;display:block;">40% 和 25% 查不到研究。問卷計分卡只顯示分數、抽樣範圍和兩種算法，結論最多寫到『兩種算法都過 40%、範圍也整段在 40% 以上才算過線』，並註明這只是訊號，不保證之後會增長。</span></div>
+    <div style="border-top:1px solid #e3ddd0;padding:18px 0;"><b style="font-family:'Noto Serif TC',serif;font-size:17px;display:block;margin-bottom:5px;color:#6b6353;">用 ICE 分數估成功機率</b><span style="font-size:15px;color:#332f28;line-height:1.8;display:block;">沒有研究測過照分數排比隨便排好，事前估計又普遍高估。試驗清單只用分數排先後，低分的想法留在清單上。</span></div>
+    <div style="border-top:1px solid #e3ddd0;padding:18px 0;"><b style="font-family:'Noto Serif TC',serif;font-size:17px;display:block;margin-bottom:5px;color:#6b6353;">留存 5% 換利潤 25% 到 95%</b><span style="font-size:15px;color:#332f28;line-height:1.8;display:block;">算法沒有公開，上限換過一次沒有說明。任何工具都不出現這組數字。</span></div>
+    <div style="border-top:1px solid #e3ddd0;padding:18px 0;"><b style="font-family:'Noto Serif TC',serif;font-size:17px;display:block;margin-bottom:5px;color:#6b6353;">北極星指標挑選卡</b><span style="font-size:15px;color:#332f28;line-height:1.8;display:block;">挑一個數字全力推、同時寫下會擠掉什麼，指標代價清單已經做了。再做一支會重複。</span></div>
+    <div style="border-top:1px solid #e3ddd0;padding:18px 0;"><b style="font-family:'Noto Serif TC',serif;font-size:17px;display:block;margin-bottom:5px;color:#6b6353;">推薦計畫的擴散計算器</b><span style="font-size:15px;color:#332f28;line-height:1.8;display:block;">擴散倍數是每位新用戶平均再帶來幾位新用戶。書中計算擴散倍數的例子算錯了：例子只拿發了邀請的用戶來算，照書自己的定義要用全部新用戶；例子裡發邀請的只佔全部新用戶的四分之一，所以算出來的倍數只有書上的四分之一；作者『很難一傳十、十傳百』的結論不變。連鎖推薦在研究裡又極少見。做成計算器，會把『一傳十、十傳百』當成可以期待的目標。</span></div>
+    <div style="border-top:1px solid #e3ddd0;border-bottom:1px solid #e3ddd0;padding:18px 0;"><b style="font-family:'Noto Serif TC',serif;font-size:17px;display:block;margin-bottom:5px;color:#6b6353;">說服原則變現清單</b><span style="font-size:15px;color:#332f28;line-height:1.8;display:block;">說服技巧條件卡已經劃出真實提示和不實提示的界線，不另做。</span></div>
+
+    <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.4;margin:50px 0 8px;">工具做到哪裡</h2>
+    <div style="font-size:15px;color:#6b6353;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid #e3ddd0;line-height:1.85;"><b style="color:#9c5b3f;">這本書做了兩支工具：不可或缺性問卷計分卡（Nº 21）、試驗清單（Nº 22）</b>，分別接上面的第一關和第四、五關。兩支工具都可以直接用，紀錄只存在你自己的瀏覽器裡。</div>
+
+    <div class="two-col" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;">
+      <div style="border:1px solid #cec6b4;background:#f6efe6;padding:18px 20px;border-radius:4px;"><b style="font-family:'Noto Serif TC',serif;font-size:15px;display:block;margin-bottom:5px;"><a href="tool-must-have-score.html">不可或缺性問卷計分卡</a> <span style="font-size:11px;letter-spacing:1px;color:#9c5b3f;font-weight:400;">Nº 21</span></b><span style="font-size:15px;color:#6b6353;line-height:1.75;">做完一輪問卷，填入四個選項各收到幾份，以及這次寄給了誰。卡片同時算含和不含『已經不用了』的兩個分數，各附抽樣範圍；較低那個算法的範圍跨過分界線、或者份數不到 100，就寫『還分不出』；兩種算法都過 40%、範圍也整段在 40% 以上才算過線，這也只是訊號，不保證之後會增長。結果存在你的瀏覽器裡，下次用同一條篩選再問時並排比較，篩選不同會標出來。</span></div>
+      <div style="border:1px solid #cec6b4;background:#f6efe6;padding:18px 20px;border-radius:4px;"><b style="font-family:'Noto Serif TC',serif;font-size:15px;display:block;margin-bottom:5px;"><a href="tool-test-backlog.html">試驗清單</a> <span style="font-size:11px;letter-spacing:1px;color:#9c5b3f;font-weight:400;">Nº 22</span></b><span style="font-size:15px;color:#6b6353;line-height:1.75;">把改產品的想法逐列寫下、打 ICE 分排先後；開測前按每天的流量估要跑幾天，開測前選定 95% 或 99%，按下『開始測』之後這條線就鎖住，不能再改。要全面推出的勝出可以標『待重測』。一季結束，清單照各試驗用的線，估勝出名單裡大約有幾個是碰巧贏的。</span></div>
+    </div>
+    <div style="background:rgba(156,91,63,.05);border-left:2px solid #9c5b3f;padding:12px 16px;font-size:15px;line-height:1.8;color:#4d463b;margin-bottom:16px;"><b style="font-family:'Noto Serif TC',serif;color:#9c5b3f;display:block;margin-bottom:4px;font-size:13px;letter-spacing:1px;">別本拆出來的這幾支也接得上</b>想把 40% 當成自己的線，先用<a href="tool-line-witness.html">門檻線見證卡</a>在看分數之前寫下來，找一個團隊以外的人看著。選定北極星之後，用<a href="tool-crowd-out.html">指標代價清單</a>寫下推它會擠掉什麼。試驗做在一條找客戶的管道上時，<a href="tool-middle-ring.html">中圈測試設定器</a>處理那條管道的及格線，<a href="tool-test-or-optimize.html">測試或優化判定器</a>判斷它該再測還是開始優化。</div>
+
+    <div style="border:1px solid #cec6b4;background:#fbf9f4;border-radius:4px;padding:24px 26px;margin:34px 0 16px;">
+      <h3 style="font-family:'Noto Serif TC',serif;font-size:17px;margin-bottom:8px;">它跟同卷幾本書的接點</h3>
+      <p style="font-size:15px;color:#4d463b;line-height:1.85;margin-bottom:12px;"><a href="book-running-lean.html">《Running Lean 精實執行》</a>和<a href="book-lean-analytics.html">《Lean Analytics 精實數據分析》</a>都用到了同一個 40%：前者把它搬到留存率上當門檻，依據是作者問過 Sean Ellis、對方同意；後者把它列進參考數字，並轉述 Ellis 自己說這條線定得有點隨意。兩本都沒有引研究，<b style="color:#9c5b3f;">所以三本書都寫了 40%，背後仍然只有 Sean Ellis 一個人的經驗。</b></p>
+      <p style="font-size:15px;color:#4d463b;line-height:1.85;margin-bottom:0;">跟<a href="book-traction.html">《Traction 牽引力》</a>的接點在第 5 章。本書找客戶管道的分類註明出自那本書的兩位作者，卻沒有提那本書；本書先按商業模式刷掉明顯不合適的管道，那本書在第一輪則不否決任何管道。差別在第一輪篩得多嚴，兩本可以一起讀。</p>
+    </div>
+
+    <div style="border:1px solid #cec6b4;border-radius:4px;padding:32px;text-align:center;margin:44px 0 14px;background:#fbf9f4;box-shadow:inset 0 0 0 4px #f3efe7,inset 0 0 0 5px #cec6b4;">
+      <div style="font-family:'Noto Serif TC',serif;font-size:20px;color:#9c5b3f;margin-bottom:8px;">❦</div>
+      <div style="font-family:'Noto Serif TC',serif;font-size:19px;font-weight:600;margin-bottom:8px;">兩篇查證</div>
+      <p style="font-size:15px;color:#554d40;margin-bottom:20px;line-height:1.85;font-family:'EB Garamond','Noto Serif TC',serif;">一篇查問卷的兩條分界線從哪裡來、分母和份數怎樣改變分數；一篇查做得越快是否學得越多，以及勝出名單裡有幾成是假的。</p>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+        <a href="article-where-forty-came-from.html" style="display:inline-block;background:#9c5b3f;color:#fbf9f4;padding:14px 30px;border-radius:2px;font-size:15px;letter-spacing:2px;">40% 從哪來、它說明不了什麼 →</a>
+        <a href="article-one-in-five.html" style="display:inline-block;border:1px solid #9c5b3f;color:#9c5b3f;padding:13px 29px;border-radius:2px;font-size:15px;letter-spacing:2px;">測得快，是不是就學得多 →</a>
+      </div>
+    </div>
+
+    <div style="font-size:13px;color:#938a78;line-height:1.8;border-top:1px solid #e3ddd0;padding-top:20px;margin-top:38px;">這一頁整理的是我讀《Hacking Growth 增長黑客》之後的取捨與判斷，原書立場不由我代表；頁內沒有放書裡的原句，書中的案例與人物也沒有轉述。中文書名用的是我讀的簡體中譯本書名；台灣的繁體中文版書名是《成長駭客攻略》。問卷門檻和試驗兩部分的文獻，分別列在〈40% 從哪來、它說明不了什麼〉與〈測得快，是不是就學得多〉兩篇文章末尾；其他段落用到的研究，括號裡寫了作者與年份，平台和法規的變化寫了日期。<br><br>還有兩點。第一，這份批評本身也出過錯：三十四條批評逐條回原書之後，二十條原樣成立、十二條的理由要改、兩條被書推翻；最常見的錯法是寫成『書裡沒有處理』，回查發現作者在別章或同一章的另一段處理了。上面各段寫的，只有回查後仍然成立的部分。第二，這本書出版於 2017 年。它的老化集中在第 5–8 章的戰術：追蹤用戶要經過同意、開信數不準、搜尋結果多了 AI 摘要；方法部分沒有一條被研究直接推翻，40% 和試驗節奏兩處是證據不足。書中方法是否適合你，請自行判斷。</div>
+
+    <div style="border-top:1px solid #e3ddd0;margin-top:34px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <a href="founders.html#maps" style="font-size:13px;letter-spacing:1px;color:#938a78;">← 回創業卷地圖</a>
+      <a href="founders.html" style="font-size:13px;letter-spacing:1px;color:#9c5b3f;">回創業卷首頁 →</a>
+    </div>
+
+    <footer style="color:#938a78;font-size:12px;text-align:center;padding:44px 0 48px;letter-spacing:.5px;">
+      <span style="font-family:'Noto Serif TC',serif;">TOOLBOOK<span style="color:#9c5b3f;">.</span> 創業卷</span> · 把好書變成工具
+          <div style="margin-top:8px;font-size:11px;color:#a89f8c;letter-spacing:.5px;">© 2026 Toolbook · 內容著作權所有，轉載請註明出處</div>
+    </footer>
+
+  </div>
+</div>
+</body>
+</html>

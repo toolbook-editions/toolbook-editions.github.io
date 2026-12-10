@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 測試流量開關：?qa=1 起、?qa=0 還原 */(function(){try{var s=location.search,k="toolbook_qa";if(/[?&]qa=1(&|$)/.test(s))localStorage.setItem(k,"1");if(/[?&]qa=0(&|$)/.test(s))localStorage.removeItem(k);if(localStorage.getItem(k)==="1")window["ga-disable-G-CKM6MRRVBM"]=true;}catch(e){}})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CKM6MRRVBM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CKM6MRRVBM');</script>
+<title>40% 從哪來、它說明不了什麼 · Toolbook</title>
+<meta name="description" content="《Hacking Growth 增長黑客》用一份問卷判斷產品是否已經不可或缺：40% 的用戶說不能再用會非常失望，就可以全力衝增長。40% 和 25% 兩條線來自作者的經驗，查不到研究出處，也沒有證據說它們錯。這篇整理作者自己加的條件、書沒有交代的分母，以及報告分數時要一起寫下的東西。">
+<link rel="stylesheet" href="fonts.css?v=2">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:#f3efe7;color:#241f18;font-family:"Noto Serif TC",-apple-system,"PingFang TC",serif;line-height:1.95;-webkit-font-smoothing:antialiased;}
+  a{color:#9c5b3f;text-decoration:none;transition:.18s;}
+  a:hover{color:#7a4530;}
+  ::selection{background:rgba(156,91,63,.15);}
+  @media(max-width:600px){
+    nav{flex-direction:column !important;align-items:flex-start !important;gap:11px !important;padding:16px 0 14px !important;}
+    nav > a{letter-spacing:clamp(2px,1.4vw,4px) !important;font-size:clamp(17px,5vw,19px) !important;}
+    nav > a .ed{font-size:10px !important;letter-spacing:2px !important;margin-left:8px !important;display:inline !important;}
+    nav > div{gap:20px !important;}
+    nav > div a{font-size:12px !important;letter-spacing:1px !important;}
+    .two-col{grid-template-columns:1fr !important;}
+  }
+</style>
+<!-- toolbook-icons -->
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-f.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f3efe7">
+</head>
+<body>
+<div style="position:relative;min-height:100vh;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E&quot;);">
+  <div style="max-width:660px;margin:0 auto;padding:0 26px;">
+
+    <nav style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;position:sticky;top:0;z-index:5;background:#f3efe7;border-bottom:1px solid #e3ddd0;">
+      <a href="index.html" style="font-family:'Noto Serif TC',serif;font-size:clamp(15px,4.2vw,17px);letter-spacing:clamp(1px,1.2vw,4px);font-weight:600;color:#241f18;white-space:nowrap;">TOOLBOOK<span style="color:#9c5b3f;">.</span><span class="ed" style="font-size:10px;letter-spacing:clamp(1px,0.8vw,3px);color:#9c5b3f;text-transform:uppercase;font-weight:400;margin-left:clamp(4px,1.5vw,7px);">Editions</span></a>
+      <div style="display:flex;gap:clamp(14px,4.5vw,22px);flex-shrink:0;">
+        <a href="founders.html" style="color:#938a78;font-size:13px;letter-spacing:1px;">創業卷</a>
+        <a href="founders.html#tools" style="color:#938a78;font-size:13px;letter-spacing:1px;">工具</a>
+      </div>
+    </nav>
+
+    <article style="padding:44px 0 20px;">
+      <div style="color:#9c5b3f;font-size:11px;letter-spacing:5px;text-transform:uppercase;margin-bottom:20px;">創業卷 · 考據</div>
+      <h1 style="font-family:'Noto Serif TC',serif;font-size:clamp(27px,4.6vw,34px);font-weight:600;line-height:1.42;letter-spacing:.5px;margin-bottom:18px;text-wrap:balance;">40% 從哪來、它說明不了什麼</h1>
+      <div style="font-family:'EB Garamond','Noto Serif TC',serif;font-size:19px;color:#554d40;line-height:1.7;margin-bottom:20px;">書用一份問卷判斷產品是否已經不可或缺，40% 的用戶說會非常失望就算過線。這條線和書裡另一條 25% 的分界線，都來自作者的經驗，我查不到研究出處，也查不到證據說它們錯。分數能說明多少，要看問了誰、收了幾份、怎麼算。</div>
+      <div style="color:#938a78;font-size:13px;letter-spacing:1px;border-bottom:1px solid #e3ddd0;padding-bottom:24px;margin-bottom:34px;">啟發自《Hacking Growth 增長黑客》· 回查原書＋查來源 · 約 6 分鐘</div>
+
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">這本書的兩位作者是 Sean Ellis 與 Morgan Brown，在前言和第 2 章教一份很短的問卷，書裡叫『不可或缺性問卷』，原本由 Sean Ellis 設計。問卷有好幾道題，最關鍵的一道（下文稱主問題）問用戶：假如以後不能再用這個產品，你會有多失望；選項四個：非常失望、有點失望、不失望、已經不用了。<b style="color:#9c5b3f;">作者給了三段判讀：選非常失望的有 40% 或以上，團隊就具備全力衝增長的條件；在 25% 到 40% 之間，多半只要微調產品或改寫介紹產品的說法；不到 25%，可能是找來問的用戶不對，或產品還要大改。</b></p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">一個百分比，三段判讀，對一個要決定下一季把錢花在哪的小團隊很有吸引力。下面分三件事看：這兩條線從哪裡來、作者自己替問卷加了哪些條件、書沒有交代的部分會怎樣影響分數。</p>
+
+      <div style="border:1px solid #cec6b4;background:#fbf9f4;border-radius:4px;padding:20px 22px;margin:8px 0 30px;font-family:'Noto Serif TC',serif;font-size:17px;line-height:1.85;color:#9c5b3f;">40% 是作者做過很多次問卷之後定下的經驗線，25% 連這樣的說明都沒有；書裡沒有列出研究或數據，我也查不到有研究測過這兩條線能不能預測之後的增長。<b>沒有人測過，所以也沒有證據說它們錯。</b>問卷本身可以用；用的時候，同一個分數要連同分母（算了哪些回覆）、篩選條件（寄給哪些人）一起寫，拿來比同一個產品前後的變化，並且跟留存曲線（同一批新用戶過了幾週、幾個月還有幾成在用）對照。這個分數說明不了的是：產品之後一定會增長，以及兩家公司誰的產品比較好。</div>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">兩條線的來歷</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">書裡對 40% 的交代只有作者自己的經驗：在很多家創業公司做過這份問卷，看到 40% 是一條分界。第 2 章再補一句，說作者在整段職業生涯裡一再證實這份問卷可靠。兩處都沒有寫做過幾家公司、每家收了幾份回覆、40% 這個數是怎樣定出來的。25% 那條線連這一句經驗說明都沒有，書直接給出分段。</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">書沒有替這兩條線標出處；我再找書外的研究，也找不到把問卷分數和公司之後的增長、存活對照過的研究。<b style="color:#9c5b3f;">我能下的結論只到『查不到出處』：沒有研究支持這兩條線，也沒有研究推翻它們。</b>一條經驗線可以是準的，只是目前沒有人用數據檢查過。</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">同一個 40% 也出現在別的創業書裡。《精實執行》借用同一個數字，改成拿來衡量用戶過一段時間後還留下幾成，本站<a href="article-doors-not-numbers.html">另一篇</a>查過這樣借用站不站得住。這一篇只談它在問卷裡的原本用法。</p>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">作者自己加的條件</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:16px;">作者沒有讓這份問卷隨便用。第 2 章寫了幾個條件，用分數之前要先對一遍：</p>
+      <ul style="font-size:17px;color:#332f28;line-height:1.9;margin:0 0 24px;padding-left:22px;">
+        <li style="margin-bottom:10px;padding-left:6px;"><b style="color:#9c5b3f;">問仍在用的人。</b>作者要求問活躍用戶，不問已經很久沒用的人，理由是不再用的人給不出有用的回答，很多根本不回。問卷仍然留著『已經不用了』這個選項，我的理解是篩選再嚴，也會有人剛好停用了。</li>
+        <li style="margin-bottom:10px;padding-left:6px;"><b style="color:#9c5b3f;">主問題至少收幾百份回覆。</b>作者明寫只有幾十份時，得到的結果會誤導；用戶不夠多，就改為多做訪談。</li>
+        <li style="margin-bottom:10px;padding-left:6px;"><b style="color:#9c5b3f;">只在判斷階段用。</b>作者建議只在確認產品有沒有核心價值時問，產品已經在增長之後就不再問。</li>
+        <li style="padding-left:6px;"><b style="color:#9c5b3f;">問卷之後再看留存。</b>作者的評估分兩步，問卷是第一步，第二步看用戶留存是否穩定，並拿同行業可比的產品作基準。</li>
+      </ul>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">幾百份這個要求很有道理，我用常用的抽樣算法估過：只收 30 份、量到 40% 時，如果把所有符合條件的用戶都問一遍，比例可能落在 22% 到 58% 之間，25% 和 40% 兩條線都在這個範圍裡，分不出產品在哪一段；收到 300 份，範圍收窄到大約 34% 到 46%，已經整段高過 25%，可是低端在 40% 以下、高端在 40% 以上，仍然分不出有沒有過 40%。所以幾百份只是起碼：分數離分界線只差幾個百分點時，收到幾百份也看不出是過線還是沒過，要再多收，或者不要把結果讀成過線。</p>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">書沒有交代的：分母怎麼定</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">選項裡有一個『已經不用了』。算這個比例的時候，選這一項的人要不要放進分母，全書沒有說。問卷又寄給誰、怎樣才算活躍用戶，書也只說要問活躍的人，沒有說近期用過幾次、多久以內算數。這兩件事會直接改變分數。</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">舉一個假設的例子。一個做記帳 App 的小團隊，把問卷寄給過去三個月登入過的用戶，收回 600 份。這個篩選比作者要求的寬：三個月裡登入過一次就算在內，試用幾天就離開的人也收到了問卷，所以選『已經不用了』的不少。結果是 200 份選非常失望，180 份選已經不用了。把 600 份全部算進去，非常失望佔 33%，落在中間那一段；把選『已經不用了』的 180 份拿掉，分母剩 420，非常失望變成接近 48%，明顯過了線。同一批回覆，換一個算法就從中段變成過線。書沒有說拿哪一個去對 40%。我的做法是兩個都寫，兩個都過 40%、而且份數撐得起的範圍也整段在 40% 以上，才當成過線；只有拿掉『已經不用了』的那個過線，就當成還在中段；含停用者那個整段在 25% 以下時，照較低那一段讀。以較嚴的算法為準，是因為拿掉停用的人分數一定變高；作者自己也提過，受訪者篩得越嚴，分數越高，兩個都過線比較不會高估。</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">篩選條件的影響也一樣。假如團隊改為只寄給過去兩星期用過五次以上的人，回信的都是最常用的那一批，選非常失望的比例自然更高。作者在前言自己提過這個現象：在已經把產品各項功能都用熟的用戶裡，分數高得多。<b style="color:#9c5b3f;">書寫了篩過的用戶分數會偏高，卻沒有寫篩到哪裡為止、分母要怎樣算，所以兩個團隊都說自己是 40%，算的可以是兩回事。</b></p>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">用的時候怎麼做</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">下面三點是我的建議，書裡沒有寫成這樣的步驟。</p>
+      <div style="border:1px solid #cec6b4;border-radius:4px;overflow:hidden;margin:20px 0 28px;background:#fbf9f4;">
+        <div style="display:grid;grid-template-columns:1fr 1.3fr;font-family:'Noto Serif TC',serif;font-size:13px;letter-spacing:1px;color:#9c5b3f;background:rgba(156,91,63,.05);border-bottom:1px solid #e3ddd0;">
+          <div style="padding:12px 16px;border-right:1px solid #e3ddd0;">做什麼</div><div style="padding:12px 16px;">怎樣做</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1.3fr;border-bottom:1px solid #e3ddd0;font-size:14.5px;line-height:1.7;">
+          <div style="padding:13px 16px;border-right:1px solid #e3ddd0;color:#4d463b;">① 報告分數時，三樣一起寫</div><div style="padding:13px 16px;color:#332f28;">寫<b style="color:#9c5b3f;">分子</b>（選非常失望的份數）、<b style="color:#9c5b3f;">分母</b>（一共算了幾份、有沒有算『已經不用了』）、<b style="color:#9c5b3f;">篩選條件</b>（寄給誰，例如過去三個月登入過的用戶）。例如寫成『200／600，含已經不用了；寄給過去三個月登入過的用戶』。只寫一個百分比，別人無法知道它是怎樣算出來的。</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1.3fr;border-bottom:1px solid #e3ddd0;font-size:14.5px;line-height:1.7;">
+          <div style="padding:13px 16px;border-right:1px solid #e3ddd0;color:#4d463b;">② 追同一個產品前後的變化</div><div style="padding:13px 16px;color:#332f28;">隔一段時間用同一條篩選條件、同一種算法再問一次，例如每改一輪產品之後問一次。前後比的是自己，篩選和算法不變，分數的升跌才看得出產品有沒有改善。拿自己的分數去比別家公司的 40%，對方的分母和篩選條件你不知道，所以比不出高下。</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1.3fr;font-size:14.5px;line-height:1.7;">
+          <div style="padding:13px 16px;border-right:1px solid #e3ddd0;color:#4d463b;">③ 和留存曲線一起看</div><div style="padding:13px 16px;color:#332f28;">這是作者自己的第二步。按週或按月畫出同一批新用戶還有幾成在用，看曲線後段有沒有平下來；平下來代表有一批人過了很久仍然固定在用，產品留得住人。問卷分數上升、留存曲線也平下來，兩樣說的是同一件事；分數上升、曲線照樣一直往下掉，先回頭查分母和篩選條件有沒有改過，再找幾個選非常失望的用戶，問他們實際怎樣用。</div>
+        </div>
+      </div>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">40% 本身也是作者在沒有交代分母的情況下定的，所以只能當參考。照這三點做，它就從一條判定成敗的線，變成要配合留存一起看的參考：兩個分數都過了線，照作者的說法可以開始把注意力轉去增長；這只是訊號，不保證產品之後會增長，要等留存曲線也平下來，再真的加碼。</p>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">還不知道的事</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;"><b style="color:#9c5b3f;">40% 和 25% 準不準，目前沒有研究可以回答。</b>要回答，需要收集很多家公司的問卷分數，連同分母和篩選條件，再看這些公司之後幾年的增長；我查不到有人做過。上面三點建議能不能讓判斷更準，我也沒有找到直接測過的研究，是我依書中的條件和抽樣算法推出來的。</p>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">那我留下什麼</h2>
+      <ol style="font-size:17px;color:#332f28;line-height:1.9;margin:0 0 24px;padding-left:22px;">
+        <li style="margin-bottom:10px;padding-left:6px;"><b style="color:#9c5b3f;">問卷照用，兩條分界線當作者的經驗看。</b>查不到研究出處，也查不到證據說它們錯。</li>
+        <li style="margin-bottom:10px;padding-left:6px;"><b style="color:#9c5b3f;">作者的條件照做：問仍在用的人、主問題收幾百份、問完再看留存。</b>幾十份回覆分不出產品在哪一段。</li>
+        <li style="padding-left:6px;"><b style="color:#9c5b3f;">報告分數時寫齊分子、分母、篩選條件，拿來追自己前後的變化。</b>同一批回覆，換一個分母就可以從 40% 以下變成 40% 以上。</li>
+      </ol>
+
+      <div style="border:1px solid #cec6b4;border-radius:4px;padding:32px;text-align:center;margin:44px 0 10px;background:#fbf9f4;box-shadow:inset 0 0 0 4px #f3efe7,inset 0 0 0 5px #cec6b4;">
+        <div style="font-family:'Noto Serif TC',serif;font-size:20px;color:#9c5b3f;margin-bottom:8px;">❦</div>
+        <div style="font-family:'Noto Serif TC',serif;font-size:18px;font-weight:600;margin-bottom:6px;">把每一次問卷的分數和算法記在一起</div>
+        <p style="font-size:15px;color:#554d40;line-height:1.85;margin-bottom:20px;font-family:'EB Garamond','Noto Serif TC',serif;">本站的『不可或缺性問卷計分卡』讓你填入各選項的回覆份數和這一次的篩選條件，同時列出含與不含『已經不用了』的兩種分數，份數太少時會提醒你分數還分不出在哪一段。每一次的結果存在你自己的瀏覽器裡，下次再問時拿來對照。</p>
+        <a href="tool-must-have-score.html" style="display:inline-block;background:#9c5b3f;color:#fbf9f4;padding:14px 30px;border-radius:2px;font-size:15px;letter-spacing:2px;">開始填問卷計分卡 →</a>
+      </div>
+
+      <div style="font-size:13px;color:#938a78;line-height:1.85;border-top:1px solid #e3ddd0;padding-top:22px;margin-top:38px;">
+        <b style="font-family:'Noto Serif TC',serif;color:#5a5344;font-size:13px;display:block;margin-bottom:9px;">本文查證的方法與來源</b>
+        <p style="margin-bottom:12px;">這一篇做了兩件事：一是<b style="color:#5a5344;">回查原書</b>，在前言和第 2 章核對兩條分界線的寫法、作者給問卷加的條件，並逐條查注釋；二是<b style="color:#5a5344;">查來源</b>，找有沒有研究把問卷分數和之後的增長對照過。下面幾項我只讀到網頁轉述或搜尋摘錄，沒有讀到原文，所以沒有放進正文，列出來供你自己查：</p>
+        <ul style="margin-left:18px;margin-bottom:12px;">
+          <li style="margin-bottom:5px;">MeasuringU（一家做用戶體驗量測的美國公司，文章作者為 Lewis 與 Sauro）談這份問卷的文章，據摘錄稱，找不到以這道題為研究對象、並經其他學者審查後刊登的論文。（只讀到搜尋摘錄。）</li>
+          <li style="margin-bottom:5px;">本書作者之一 Sean Ellis 2009 年接受創業部落格 Venture Hacks 的訪談，據轉述提到看過約 150 家公司、分界也可以是 35% 或 45%。這是書外的說法，書裡沒有這一層保留。（只讀到轉述。）</li>
+          <li style="margin-bottom:5px;">正文的抽樣範圍是我用比例的常用算法自己算的（約九成五把握的範圍）：30 份、量到 40% 時約 22%–58%；300 份時約 34%–46%。</li>
+        </ul>
+        <div style="line-height:1.8;padding-top:18px;margin-top:6px;border-top:1px solid #e3ddd0;">『兩條分界線查不到出處，用分數時要連同分母和篩選條件一起看』是我回查原書與查找來源之後的判斷，你完全可以有不同的判斷。本文是我讀完《Hacking Growth》全書、並逐處回查原書之後的取捨，不代表原書立場，未引用書中原文，也未轉述書中的案例故事與人物；文中的記帳 App 團隊是我假設的例子。文中『用的時候怎麼做』三點是我的整理，原書沒有寫成這樣的步驟。書中方法是否適合你，請自行判斷。</div>
+      </div>
+
+      <div style="border-top:1px solid #e3ddd0;margin-top:38px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <a href="founders.html" style="font-size:13px;letter-spacing:1px;color:#938a78;">← 回創業卷</a>
+        <a href="article-doors-not-numbers.html" style="font-size:13px;letter-spacing:1px;color:#9c5b3f;">相近的一篇：《精實執行》把同一個 40% 改用在留存率上 →</a>
+      </div>
+    </article>
+
+    <footer style="color:#938a78;font-size:12px;text-align:center;padding:44px 0 48px;letter-spacing:.5px;">
+      <span style="font-family:'Noto Serif TC',serif;">TOOLBOOK<span style="color:#9c5b3f;">.</span> EDITIONS</span> · 把好書變成工具
+          <div style="margin-top:8px;font-size:11px;color:#a89f8c;letter-spacing:.5px;">© 2026 Toolbook · 內容著作權所有，轉載請註明出處</div>
+    </footer>
+
+  </div>
+</div>
+</body>
+</html>

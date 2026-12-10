@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 測試流量開關：?qa=1 起、?qa=0 還原 */(function(){try{var s=location.search,k="toolbook_qa";if(/[?&]qa=1(&|$)/.test(s))localStorage.setItem(k,"1");if(/[?&]qa=0(&|$)/.test(s))localStorage.removeItem(k);if(localStorage.getItem(k)==="1")window["ga-disable-G-CKM6MRRVBM"]=true;}catch(e){}})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CKM6MRRVBM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CKM6MRRVBM');</script>
+<script src="./support.js"></script>
+<!-- toolbook-icons -->
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-f.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f3efe7">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="fonts.css?v=2">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#e9e3d6;color:#241f18;font-family:-apple-system,"PingFang TC","PingFang SC",sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;}
+  a{color:#9c5b3f;text-decoration:none;transition:.18s;}
+  a:hover{color:#7a4530;}
+  input,textarea,button{font-family:inherit;}
+  input::placeholder,textarea::placeholder{color:#b9b09a;}
+  textarea:focus,input:focus{outline:none;border-color:#9c5b3f!important;box-shadow:0 0 0 2px rgba(156,91,63,.08);}
+  .stage::-webkit-scrollbar{width:0;}
+  ::selection{background:rgba(156,91,63,.15);}
+</style>
+</helmet>
+<div style="position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:26px 18px;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E&quot;);background-color:#e9e3d6;">
+
+  <div style="width:min(440px,100%);height:min(860px,94vh);display:flex;flex-direction:column;background:#fbf9f4;border:1px solid #cec6b4;border-radius:8px;box-shadow:0 20px 60px rgba(36,31,24,.16);overflow:hidden;position:relative;">
+
+    <div style="flex:none;height:52px;display:flex;align-items:center;padding:0 20px;position:relative;border-bottom:1px solid #efe9dd;">
+      <span onClick="{{ onBack }}" style="font-size:24px;line-height:1;width:24px;cursor:pointer;color:{{ backColor }};">‹</span>
+      <div style="position:absolute;left:0;right:0;display:flex;gap:6px;justify-content:center;pointer-events:none;">
+        <sc-for list="{{ dots }}" as="d" hint-placeholder-count="3">
+          <span style="height:5px;border-radius:3px;transition:.3s;width:{{ d.w }};background:{{ d.bg }};"></span>
+        </sc-for>
+      </div>
+      <a href="founders.html" style="margin-left:auto;color:#938a78;font-size:16px;line-height:1;" title="回創業卷">✕</a>
+    </div>
+
+    <div class="stage" style="flex:1;overflow-y:auto;padding:22px 26px 8px;">
+
+      <sc-if value="{{ s0 }}">
+        <div style="display:flex;flex-direction:column;justify-content:center;min-height:100%;text-align:center;padding:20px 0;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:30px;color:#9c5b3f;margin-bottom:20px;">❦</div>
+          <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">工具 Nº 21 · 問卷計分</div>
+          <h1 style="font-family:'Noto Serif TC',serif;font-size:27px;font-weight:600;line-height:1.7;letter-spacing:.5px;">把問卷分數，<br />連同算法一起記下來</h1>
+          <p style="color:#938a78;font-size:13.5px;line-height:1.9;margin-top:18px;">做完一輪『如果不能再用這個產品，你會有多失望』的問卷之後，填入四個選項各收了幾份、這一輪寄給了誰。卡片<b style="color:#9c5b3f;">同時算兩種分數</b>，各附一個範圍，再和同一個產品上一次的分數並排。<br />答案只存在這部裝置。</p>
+          <div style="text-align:left;border-left:2px solid #cec6b4;padding:10px 0 10px 14px;margin-top:20px;color:#554d40;font-size:12.5px;line-height:1.85;"><b>還沒做問卷的話：</b>寄給仍在用的用戶，問『假如以後不能再用這個產品，你會有多失望』，放四個選項：非常失望、有點失望、不失望、已經不用了。不到 100 份，卡片一律判『還分不出』；100 份到幾百份之間，範圍跨過分界線時也判『還分不出』，所以最好收到幾百份再回來填。</div>
+          <div style="text-align:left;border-left:2px solid #cec6b4;padding:10px 0 10px 14px;margin-top:20px;color:#554d40;font-size:12.5px;line-height:1.85;">40% 與 25% 是作者的經驗線，查不到研究驗證，也查不到研究說它們錯。這張卡只拿你的產品和它自己的上一次比，不提供業界比較：別家公司的分數算了哪些回覆、寄給了誰，你無從得知。</div>
+          <div style="text-align:left;border-left:2px solid #cec6b4;padding:10px 0 10px 14px;margin-top:10px;color:#554d40;font-size:12.5px;line-height:1.85;"><b>什麼時候用。</b>作者建議只在判斷產品有沒有核心價值的階段問，產品已經在增長之後就不再問；這張卡不會擋你，只是過了那個階段，分數能說明的更少。作者也把社交網絡類產品列為例外：這類產品的價值來自用戶彼此，用戶還少的時候，分數低說明不了產品本身好不好。</div>
+          <div onClick="{{ onOpenExample }}" style="margin-top:20px;color:#9c5b3f;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;">看一個做完的例子 →</div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ s1 }}">
+        <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">Step 01 · 這一輪問了誰</div>
+        <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;">這一輪問卷，<br />寄給了哪些人？</h2>
+        <p style="color:#938a78;font-size:13px;margin-bottom:8px;">產品名稱要和上一次寫得一樣，卡片才找得到上一張來並排。</p>
+        <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:14px 0 7px;">產品名稱</label>
+        <input value="{{ product }}" onInput="{{ onProduct }}" maxlength="40" placeholder="例如：小店記帳 App" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
+        <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:16px 0 7px;">這一輪收問卷的日期（填截止那天）</label>
+        <input type="date" value="{{ roundDate }}" onInput="{{ onRoundDate }}" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:12px 15px;font-size:14.5px;color:#241f18;" />
+        <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:16px 0 7px;">寄給誰、怎樣才算『仍在用』</label>
+        <textarea value="{{ filter }}" onInput="{{ onFilter }}" maxlength="160" placeholder="例如：過去兩星期登入過至少三次的用戶；還在免費試用期的不算" style="width:100%;min-height:78px;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:12px 15px;font-size:14.5px;color:#241f18;line-height:1.7;resize:vertical;"></textarea>
+        <sc-if value="{{ hasPrevFilter }}">
+          <div style="border:1px solid #cec6b4;border-radius:3px;padding:12px 15px;margin-top:12px;">
+            <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#938a78;margin-bottom:4px;">上一次（{{ prevFilterDate }}）的寫法</div>
+            <div style="font-size:13.5px;color:#241f18;line-height:1.7;white-space:pre-wrap;">{{ prevFilterText }}</div>
+            <div onClick="{{ onUsePrevFilter }}" style="margin-top:8px;color:#9c5b3f;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;">沿用這個寫法</div>
+          </div>
+        </sc-if>
+        <div style="border-left:2px solid #cec6b4;padding:12px 0 12px 16px;margin-top:16px;color:#554d40;font-family:'EB Garamond','Noto Serif TC',serif;font-size:14px;line-height:1.9;">這一格會跟分數一起存。作者要求只問仍在用的人，但沒有說用過幾次、多久以內才算；篩得越嚴，回信的越是最常用的那一批，分數就越高，作者自己也提過這一點。下次再問時用同一個寫法，前後的升跌才看得出產品有沒有改善。</div>
+      </sc-if>
+
+      <sc-if value="{{ s2 }}">
+        <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">Step 02 · 四個選項各幾份</div>
+        <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;">主問題的四個選項，<br />各收了幾份？</h2>
+        <p style="color:#938a78;font-size:13px;margin-bottom:8px;">主問題是『假如以後不能再用這個產品，你會有多失望』。只數答了這一題的回覆，填整數，沒有人選的填 0。篩選條件定得再寬或再嚴，都會有人剛好停用了，所以『已經不用了』照實填。</p>
+        <sc-for list="{{ countRows }}" as="r" hint-placeholder-count="4">
+          <div style="display:flex;align-items:center;gap:12px;margin-top:12px;">
+            <label style="flex:1;font-family:'Noto Serif TC',serif;font-size:14.5px;color:#554d40;">{{ r.label }}</label>
+            <input value="{{ r.value }}" onInput="{{ r.onInput }}" inputmode="numeric" maxlength="6" placeholder="0" style="width:110px;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:11px 14px;font-size:15px;color:#241f18;text-align:right;" />
+          </div>
+        </sc-for>
+        <div style="display:flex;justify-content:space-between;border-top:1px solid #e3ddd0;margin-top:14px;padding-top:10px;font-size:13.5px;color:#554d40;"><span>一共</span><span>{{ totalText }}</span></div>
+        <sc-if value="{{ showFewNote }}">
+          <div style="border-left:2px solid #9c6b52;background:#f6efe9;padding:12px 15px;margin-top:14px;border-radius:0 3px 3px 0;color:#554d40;font-size:13px;line-height:1.8;"><b style="color:#9c6b52;">少於 100 份也可以填，結果會判『還分不出』。</b>作者要求主問題至少收幾百份，只有幾十份時結果會誤導；這張卡在這個份數下一律判『還分不出』。份數不夠時，作者的建議是改為多找用戶訪談。</div>
+        </sc-if>
+        <sc-if value="{{ showMidNote }}">
+          <div style="border-left:2px solid #9c6b52;background:#f6efe9;padding:12px 15px;margin-top:14px;border-radius:0 3px 3px 0;color:#554d40;font-size:13px;line-height:1.8;"><b style="color:#9c6b52;">份數還不到幾百份。</b>作者要求主問題至少收幾百份。這個份數下，含停用者的分數離 40% 或 25% 只差幾個百分點時，卡片會判『還分不出』。</div>
+        </sc-if>
+      </sc-if>
+
+      <sc-if value="{{ s3 }}">
+        <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">Step 03 · 留存曲線</div>
+        <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;">同一批新用戶的留存曲線，<br />後段平下來了嗎？</h2>
+        <p style="color:#938a78;font-size:13px;margin-bottom:12px;">留存曲線：把同一批新用戶按週或按月畫出來，看過了幾週、幾個月還有幾成在用。作者的評估分兩步，問卷之後要看這一條。後段大約指新用戶開始用之後幾週到幾個月那一截；資料還沒那麼長，就選『還沒畫』。</p>
+        <sc-for list="{{ retOpts }}" as="t" hint-placeholder-count="3">
+          <div onClick="{{ t.onClick }}" style="border:1px solid {{ t.bd }};background:{{ t.bg }};border-radius:4px;padding:12px 15px;margin-bottom:8px;cursor:pointer;">
+            <div style="font-size:14.5px;color:{{ t.fg }};margin-bottom:1px;">{{ t.label }}</div>
+            <div style="font-size:12px;color:#938a78;line-height:1.55;">{{ t.desc }}</div>
+          </div>
+        </sc-for>
+      </sc-if>
+
+      <sc-if value="{{ s4 }}">
+        <div style="text-align:center;font-family:'Noto Serif TC',serif;font-size:10px;letter-spacing:5px;text-transform:uppercase;color:#938a78;margin:4px 0 14px;">你的問卷計分卡</div>
+
+        <div style="position:relative;border:1px solid #cec6b4;border-radius:3px;padding:28px 22px 22px;background:#f3efe7;box-shadow:inset 0 0 0 5px #fbf9f4,inset 0 0 0 6px #cec6b4;">
+          <div style="text-align:center;font-family:'Noto Serif TC',serif;font-size:22px;color:#9c5b3f;">❦</div>
+          <div style="text-align:center;font-family:'Noto Serif TC',serif;font-size:15px;letter-spacing:4px;padding-left:4px;margin-top:4px;">不 可 或 缺 性 問 卷</div>
+          <div style="text-align:center;font-size:8.5px;letter-spacing:3px;color:#938a78;text-transform:uppercase;margin-top:5px;">Must-Have Score · 創業卷</div>
+          <div style="width:30px;height:1px;background:#9c5b3f;opacity:.6;margin:16px auto 18px;"></div>
+          <div style="font-family:'Noto Serif TC',serif;font-size:17px;line-height:1.5;white-space:pre-wrap;">{{ cardProduct }}</div>
+          <div style="font-size:12.5px;color:#938a78;margin-bottom:12px;">{{ cardDate }} · 一共 {{ cardTotal }} 份</div>
+          <div style="font-size:9px;letter-spacing:2.3px;text-transform:uppercase;color:#938a78;margin-bottom:4px;">寄給誰</div>
+          <div style="font-size:13.5px;line-height:1.7;color:#554d40;margin-bottom:14px;white-space:pre-wrap;">{{ cardFilter }}</div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div style="background:#fbf9f4;border:1px solid #e3ddd0;border-radius:3px;padding:12px;">
+              <div style="font-size:11px;color:#938a78;line-height:1.5;">含『已經不用了』</div>
+              <div style="font-family:'Noto Serif TC',serif;font-size:26px;color:#9c5b3f;line-height:1.3;margin-top:4px;">{{ inclPct }}</div>
+              <div style="font-size:11.5px;color:#554d40;">{{ inclFrac }}</div>
+              <div style="font-size:11.5px;color:#554d40;">範圍 {{ inclRange }}</div>
+            </div>
+            <div style="background:#fbf9f4;border:1px solid #e3ddd0;border-radius:3px;padding:12px;">
+              <div style="font-size:11px;color:#938a78;line-height:1.5;">不含『已經不用了』</div>
+              <div style="font-family:'Noto Serif TC',serif;font-size:26px;color:#9c5b3f;line-height:1.3;margin-top:4px;">{{ exclPct }}</div>
+              <div style="font-size:11.5px;color:#554d40;">{{ exclFrac }}</div>
+              <div style="font-size:11.5px;color:#554d40;">範圍 {{ exclRange }}</div>
+            </div>
+          </div>
+          <sc-if value="{{ noStopped }}">
+            <div style="font-size:12px;color:#938a78;margin-top:6px;">這一輪沒有人選『已經不用了』，兩種算法結果相同。</div>
+          </sc-if>
+          <div style="font-size:11.5px;color:#938a78;line-height:1.7;margin-top:6px;">範圍：以這個份數估，假如把所有符合條件的用戶都問一遍，比例可能落在的區間（約九成五把握）。</div>
+
+          <div style="border-top:1px solid #e3ddd0;margin-top:16px;padding-top:14px;">
+            <div style="font-size:9px;letter-spacing:2.3px;text-transform:uppercase;color:#938a78;margin-bottom:4px;">判讀</div>
+            <div style="font-family:'Noto Serif TC',serif;font-size:18px;color:{{ verdictColor }};line-height:1.5;">{{ verdictTitle }}</div>
+            <div style="font-size:13px;color:#554d40;line-height:1.85;margin-top:6px;white-space:pre-wrap;">{{ verdictBody }}</div>
+          </div>
+          <sc-if value="{{ showFewOnCard }}">
+            <div style="font-size:12.5px;line-height:1.7;color:#a6552f;margin-top:8px;">⚠ {{ fewText }}</div>
+          </sc-if>
+
+          <div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0 0;margin-top:12px;border-top:1px dotted #e3ddd0;"><span style="font-size:13px;color:#554d40;white-space:nowrap;">留存曲線後段</span><span style="font-size:13px;color:#241f18;text-align:right;">{{ cardRet }}</span></div>
+          <div style="text-align:center;font-size:11.5px;color:#938a78;line-height:1.7;margin-top:16px;">40% 與 25% 是作者的經驗線，未經研究驗證。</div>
+          <div style="text-align:center;font-size:8px;letter-spacing:2px;color:#938a78;text-transform:uppercase;margin-top:10px;">Toolbook · MMXXVI</div>
+        </div>
+
+        <div style="border:1px solid #cec6b4;border-radius:4px;background:#fff;padding:16px 18px;margin-top:16px;">
+          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#938a78;margin-bottom:8px;">和上一次並排</div>
+          <sc-if value="{{ hasPrev }}">
+            <div style="display:grid;grid-template-columns:auto 1fr 1fr;gap:6px 10px;font-size:12.5px;color:#554d40;line-height:1.6;">
+              <span></span><span style="color:#938a78;">上一次</span><span style="color:#938a78;">這一次</span>
+              <span style="color:#938a78;white-space:nowrap;">日期</span><span>{{ cmpPrevDate }}</span><span>{{ cmpCurDate }}</span>
+              <span style="color:#938a78;white-space:nowrap;">含停用</span><span>{{ cmpPrevIncl }}</span><span>{{ cmpCurIncl }}</span>
+              <span style="color:#938a78;white-space:nowrap;">不含停用</span><span>{{ cmpPrevExcl }}</span><span>{{ cmpCurExcl }}</span>
+              <span style="color:#938a78;white-space:nowrap;">判讀</span><span>{{ cmpPrevVerdict }}</span><span>{{ cmpCurVerdict }}</span>
+              <span style="color:#938a78;white-space:nowrap;">寄給誰</span><span style="white-space:pre-wrap;">{{ cmpPrevFilter }}</span><span style="white-space:pre-wrap;">{{ cmpCurFilter }}</span>
+            </div>
+            <sc-if value="{{ filterDiff }}">
+              <div style="border-left:2px solid #a6552f;background:#f6efe9;padding:10px 14px;margin-top:12px;border-radius:0 3px 3px 0;color:#554d40;font-size:13px;line-height:1.8;"><b style="color:#a6552f;">篩選條件不同，不能直接比。</b>兩次寄給的人不一樣，分數升了或跌了，說明不了產品有沒有改善。下一次照其中一個寫法再問，才有可以比的一對。</div>
+            </sc-if>
+            <sc-if value="{{ filterSame }}">
+              <div style="font-size:12.5px;color:#938a78;line-height:1.8;margin-top:10px;">兩次的篩選條件寫法相同，可以拿來比前後。</div>
+            </sc-if>
+          </sc-if>
+          <sc-if value="{{ noPrev }}">
+            <p style="font-size:13px;color:#554d40;line-height:1.8;">這是「{{ cardProduct }}」的第一張卡。下次用同一條篩選條件再問一次，產品名稱寫得一樣，新的卡就會和這一張並排。</p>
+          </sc-if>
+        </div>
+
+        <div style="border:1px solid #cec6b4;border-radius:4px;background:#fbf9f4;padding:16px 18px;margin-top:14px;">
+          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#938a78;margin-bottom:8px;">已經記下的</div>
+          <p style="color:#554d40;font-size:13px;line-height:1.8;margin:0;">這一輪的四個份數、兩種分數與範圍、寄給誰、留存曲線的狀況，已存進這部裝置的計分紀錄。</p>
+        </div>
+
+        <div style="border-left:2px solid #9c6b52;background:#f6efe9;padding:14px 16px;margin-top:14px;border-radius:0 3px 3px 0;">
+          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#938a78;margin-bottom:6px;">這個分數說明不了的事</div>
+          <p style="color:#554d40;font-size:12.5px;line-height:1.8;margin:0 0 8px;"><b>40% 與 25% 是作者的經驗線。</b>查不到研究驗證，也查不到研究說它們錯。</p>
+          <p style="color:#554d40;font-size:12.5px;line-height:1.8;margin:0 0 8px;"><b>兩種算法都過 40%，說明的只是這一輪問到的人裡，有多少說會非常失望。</b>產品之後會不會增長、現在可不可以全力衝增長，這個分數回答不了；作者自己的第二步是看留存曲線。</p>
+          <p style="color:#554d40;font-size:12.5px;line-height:1.8;margin:0;"><b>範圍是用常用的抽樣算法估的</b>（約九成五把握），前提是回信的人和沒回信的人差不多。回信的人集中在最常用的那一批時，分數會偏高，範圍反映不到這一點。</p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px;">
+          <button onClick="{{ onSaveImage }}" style="border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:12px;font-size:13px;cursor:pointer;">儲存為圖片</button>
+          <button onClick="{{ onCopy }}" style="border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:12px;font-size:13px;cursor:pointer;">複製文字</button>
+          <button onClick="{{ onShare }}" style="border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:12px;font-size:13px;cursor:pointer;">分享這張</button>
+        </div>
+
+        <div style="border:1px solid #cec6b4;border-radius:4px;background:#fff;padding:20px;margin-top:24px;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#938a78;margin-bottom:8px;">想把 40% 當成自己的線</div>
+          <p style="color:#554d40;font-size:13.5px;line-height:1.8;font-family:'EB Garamond','Noto Serif TC',serif;">下一輪問卷寄出之前，先用<a href="tool-line-witness.html">門檻線見證卡</a>寫下線、過了和沒過各做什麼，再找一個團隊以外的人看著。這一張記的是分數怎樣算出來；那一張管的是線寫下之後有沒有被挪。</p>
+        </div>
+
+        <div style="border-top:1px solid #e3ddd0;margin-top:24px;padding-top:22px;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:16px;font-weight:600;margin-bottom:10px;">這個工具對你有用嗎？</div>
+          <div style="display:flex;gap:8px;">
+            <button onClick="{{ onRateYes }}" style="flex:1;border:1px solid #cec6b4;background:#fff;color:#9c5b3f;border-radius:2px;padding:11px 0;font-size:14px;cursor:pointer;">有用</button>
+            <button onClick="{{ onRateMid }}" style="flex:1;border:1px solid #cec6b4;background:#fff;color:#9c5b3f;border-radius:2px;padding:11px 0;font-size:14px;cursor:pointer;">還好</button>
+            <button onClick="{{ onRateNo }}" style="flex:1;border:1px solid #cec6b4;background:#fff;color:#9c5b3f;border-radius:2px;padding:11px 0;font-size:14px;cursor:pointer;">沒用</button>
+          </div>
+          <div style="min-height:16px;text-align:center;color:#9c5b3f;font-size:11px;margin:8px 0 16px;">{{ subStatus }}</div>
+          <p style="font-size:12px;color:#b9b09a;margin-bottom:8px;line-height:1.7;">想多說一句，或留 Email 收新工具上線通知？以下都可留空。</p>
+          <form onSubmit="{{ onSubmitFeedback }}">
+            <textarea value="{{ feedbackText }}" onInput="{{ onFeedbackText }}" maxlength="500" placeholder="你希望下一個工具處理什麼？" style="width:100%;min-height:64px;border:1px solid #cec6b4;background:#fff;border-radius:2px;padding:12px 14px;font-size:14px;color:#241f18;line-height:1.7;resize:vertical;outline:none;margin-bottom:8px;"></textarea>
+            <div style="display:flex;gap:8px;">
+              <input value="{{ email }}" onInput="{{ onEmail }}" type="email" placeholder="你的 Email（可留空）" style="flex:1;border:1px solid #cec6b4;background:#fff;border-radius:2px;padding:12px 14px;font-size:14px;color:#241f18;outline:none;" />
+              <button type="submit" style="border:none;background:#9c5b3f;color:#fbf9f4;border-radius:2px;padding:0 20px;font-size:13px;letter-spacing:1px;cursor:pointer;white-space:nowrap;">{{ subLabel }}</button>
+            </div>
+          </form>
+          <p style="font-size:11px;color:#b9b09a;line-height:1.7;margin-top:10px;">這張卡啟發自《Hacking Growth 增長黑客》第 2 章的不可或缺性問卷。卡上的做法是我的整理：兩種算法並列、抽樣範圍、篩選條件跟分數一起存、和上一次並排，書裡沒有寫成這樣的步驟。40% 與 25% 是作者的經驗線，未經研究驗證。方法是否適合你，請自行判斷。<a href="article-where-forty-came-from.html">這兩條線的來歷，見〈40% 從哪來、它說明不了什麼〉→</a></p>
+        </div>
+      </sc-if>
+
+    </div>
+
+    <div style="flex:none;padding:12px 26px 22px;background:linear-gradient(transparent,#fbf9f4 30%);">
+      <sc-if value="{{ showGate }}">
+        <div style="text-align:center;font-size:11px;color:#938a78;margin-bottom:8px;height:15px;letter-spacing:.5px;">{{ gateMsg }}</div>
+      </sc-if>
+      <button onClick="{{ onNext }}" disabled="{{ nextDisabled }}" style="display:block;width:100%;border:none;background:{{ nextBg }};color:#fbf9f4;border-radius:2px;padding:15px;font-size:15px;font-weight:600;letter-spacing:1px;cursor:pointer;opacity:{{ nextOp }};">{{ nextLabel }}</button>
+      <sc-if value="{{ showHomeBtn }}">
+        <button onClick="{{ onHome }}" style="display:block;width:100%;border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:12px;font-size:13px;letter-spacing:1px;cursor:pointer;margin-top:8px;">返回主頁</button>
+      </sc-if>
+      <sc-if value="{{ showRecordsBtn }}">
+        <button onClick="{{ onOpenRecords }}" style="display:block;width:100%;border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:12px;font-size:13px;letter-spacing:1px;cursor:pointer;margin-top:8px;">查看計分紀錄（{{ recordsCount }}）</button>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{ toastOn }}">
+      <div style="position:absolute;bottom:96px;left:50%;transform:translateX(-50%);background:#241f18;color:#fbf9f4;padding:10px 18px;border-radius:3px;font-size:12px;letter-spacing:.5px;white-space:nowrap;">{{ toastMsg }}</div>
+    </sc-if>
+
+  </div>
+
+  <sc-if value="{{ exampleOpen }}">
+    <div onClick="{{ onCloseExample }}" style="position:fixed;inset:0;z-index:30;background:rgba(36,31,24,.4);display:flex;justify-content:center;">
+      <div onClick="{{ stop }}" style="width:min(440px,100%);height:100%;background:#f3efe7;padding:22px 24px 34px;overflow-y:auto;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;white-space:nowrap;">一個做完的例子</div>
+          <span onClick="{{ onCloseExample }}" style="color:#938a78;font-size:22px;cursor:pointer;">✕</span>
+        </div>
+        <p style="font-size:12.5px;color:#938a78;margin-bottom:18px;line-height:1.75;">假設一個做記帳 App 的小團隊，把問卷寄給過去三個月登入過的用戶，收回 600 份：非常失望 200、有點失望 150、不失望 70、已經不用了 180。</p>
+
+        <div style="border:1px solid #cec6b4;border-radius:3px;padding:22px 20px 18px;background:#f3efe7;box-shadow:inset 0 0 0 5px #f3efe7,inset 0 0 0 6px #cec6b4;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div style="background:#fbf9f4;border:1px solid #e3ddd0;border-radius:3px;padding:12px;">
+              <div style="font-size:11px;color:#938a78;">含『已經不用了』</div>
+              <div style="font-family:'Noto Serif TC',serif;font-size:24px;color:#9c5b3f;line-height:1.3;margin-top:4px;">33%</div>
+              <div style="font-size:11.5px;color:#554d40;">200／600</div>
+              <div style="font-size:11.5px;color:#554d40;">範圍 30%–37%</div>
+            </div>
+            <div style="background:#fbf9f4;border:1px solid #e3ddd0;border-radius:3px;padding:12px;">
+              <div style="font-size:11px;color:#938a78;">不含『已經不用了』</div>
+              <div style="font-family:'Noto Serif TC',serif;font-size:24px;color:#9c5b3f;line-height:1.3;margin-top:4px;">48%</div>
+              <div style="font-size:11.5px;color:#554d40;">200／420</div>
+              <div style="font-size:11.5px;color:#554d40;">範圍 43%–52%</div>
+            </div>
+          </div>
+          <div style="font-family:'Noto Serif TC',serif;font-size:17px;color:#9c5b3f;margin-top:14px;">還在中段（只有不含停用者的算法過 40%）</div>
+        </div>
+
+        <div style="margin-top:20px;">
+          <div style="border-left:2px solid #cec6b4;padding:2px 0 2px 14px;margin-bottom:12px;color:#554d40;font-size:13.5px;line-height:1.85;"><b>同一批回覆，兩個算法差了 15 個百分點。</b>三個月裡登入過一次就收到問卷，試用幾天就離開的人也在內，所以選『已經不用了』的有 180 份。拿掉他們，分數過了 40%；算進去，就在 40% 以下。</div>
+          <div style="border-left:2px solid #cec6b4;padding:2px 0 2px 14px;margin-bottom:12px;color:#554d40;font-size:13.5px;line-height:1.85;"><b>卡片以兩個都過才算過線。</b>拿掉停用的人，分數一定變高，所以只有一個過線時記成『還在中段』。</div>
+          <div style="border-left:2px solid #cec6b4;padding:2px 0 2px 14px;color:#554d40;font-size:13.5px;line-height:1.85;"><b>下一輪如果改成只寄給過去兩星期用過五次以上的人</b>，回信的都是最常用的那一批，分數自然更高。兩張卡並排時，卡片會標出『篩選條件不同，不能直接比』。</div>
+        </div>
+
+        <button onClick="{{ onCloseExample }}" style="display:block;width:100%;border:none;background:#9c5b3f;color:#fbf9f4;border-radius:2px;padding:14px;font-size:14px;letter-spacing:1px;cursor:pointer;margin-top:24px;">懂了，關閉</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ recordsOpen }}">
+    <div onClick="{{ onCloseRecords }}" style="position:fixed;inset:0;z-index:30;background:rgba(36,31,24,.4);display:flex;justify-content:center;">
+      <div onClick="{{ stop }}" style="width:min(440px,100%);height:100%;background:#f3efe7;padding:22px 24px 34px;overflow-y:auto;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;white-space:nowrap;">計分紀錄</div>
+          <span onClick="{{ onCloseRecords }}" style="color:#938a78;font-size:22px;cursor:pointer;">✕</span>
+        </div>
+        <p style="font-size:12px;color:#938a78;margin-bottom:18px;">紀錄只保存在這部裝置的目前瀏覽器。同一個產品的卡片，篩選條件寫法相同的才拿來比前後。</p>
+        <sc-if value="{{ hasCards }}">
+          <sc-for list="{{ cards }}" as="c" hint-placeholder-count="0">
+            <div style="background:#fbf9f4;border:1px solid #e3ddd0;border-radius:4px;padding:18px;margin-bottom:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;color:#938a78;font-size:11px;margin-bottom:10px;"><span style="white-space:nowrap;">第 {{ c.idx }} 張 · {{ c.date }}</span><span onClick="{{ c.onDel }}" style="cursor:pointer;">刪除</span></div>
+              <div style="font-family:'Noto Serif TC',serif;font-size:16px;white-space:pre-wrap;">{{ c.product }}</div>
+              <div style="font-size:13px;color:#554d40;margin-top:6px;white-space:pre-wrap;">{{ c.scores }}</div>
+              <div style="font-family:'Noto Serif TC',serif;font-size:14.5px;color:#9c5b3f;margin-top:6px;">{{ c.verdict }}</div>
+              <div style="font-size:9px;letter-spacing:2px;color:#938a78;margin-top:10px;">寄給誰</div><div style="font-size:13px;margin-top:3px;color:#554d40;white-space:pre-wrap;">{{ c.filter }}</div>
+              <div style="font-size:9px;letter-spacing:2px;color:#938a78;margin-top:10px;">留存曲線後段</div><div style="font-size:13px;margin-top:3px;color:#554d40;">{{ c.ret }}</div>
+              <button onClick="{{ c.onCopy }}" style="display:block;width:100%;border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:10px 0;font-size:13px;cursor:pointer;margin-top:12px;">複製這張卡的文字</button>
+            </div>
+          </sc-for>
+        </sc-if>
+        <sc-if value="{{ noCards }}">
+          <div style="text-align:center;color:#938a78;font-size:13px;padding:60px 10px;">還沒有卡片。<br />完成第一張後，會保存在這裡。</div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:480,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = {
+    step: 0, product: "", roundDate: "", filter: "", cVery: "", cSome: "", cNot: "", cStop: "", ret: "",
+    toastOn: false, toastMsg: "", feedbackText: "", email: "", subLabel: "傳給創作者", subStatus: "",
+    cards: [], savedId: "", recordsOpen: false, started: false, exampleOpen: false,
+  };
+  HKEY = "toolbook_must_have_history_v1";
+  TOOL = "不可或缺性問卷計分卡";
+
+  RET = {
+    flat: ["平下來了", "過了一段時間，有一批人固定在用，比例不再往下掉。"],
+    falling: ["還在往下掉", "每過一段時間，還在用的比例都比上一段少。"],
+    none: ["還沒畫", "還沒有這條曲線，或者用戶太少，畫不出來。"],
+  };
+  VERDICT = {
+    pass: "兩種算法都過 40%",
+    middle: "還在中段（只有不含停用者的算法過 40%）",
+    unclear: "還分不出",
+    below: "兩種算法都在 40% 以下",
+    lowSplit: "照較低那一段讀：25% 以下（只有不含停用者的算法過 40%）",
+    middleX: "還在中段（照含停用者那一段讀）",
+    lowSplitX: "照較低那一段讀：25% 以下",
+  };
+
+  componentDidMount() {
+    try { const raw = localStorage.getItem(this.HKEY); if (raw) { const a = JSON.parse(raw); if (Array.isArray(a)) this.setState({ cards: a.slice(0, 50) }); } } catch (_) {}
+    this.setState({ roundDate: this.today() });
+  }
+  today() { const d = new Date(); const p = n => (n < 10 ? "0" : "") + n; return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()); }
+  set(k, v) { this.setState({ [k]: v }); }
+  norm(t) { return String(t || "").replace(/\s+/g, " ").trim(); }
+  num(v) { const t = String(v == null ? "" : v).replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0)).replace(/[,，、\s]/g, ""); return /^\d+$/.test(t) ? parseInt(t, 10) : null; }
+  counts() { const s = this.state; return { very: this.num(s.cVery), some: this.num(s.cSome), not: this.num(s.cNot), stopped: this.num(s.cStop) }; }
+  countsOk() { const c = this.counts(); if ([c.very, c.some, c.not, c.stopped].some(x => x === null)) return false; return (c.very + c.some + c.not) > 0; }
+
+  /* 常態近似：p ± 1.96 × √(p(1−p)/n)，夾在 0–100%，取整數百分比 */
+  ci(k, n) {
+    const p = k / n, h = 1.96 * Math.sqrt(p * (1 - p) / n);
+    return { k, n, p: Math.round(p * 100), lo: Math.round(Math.max(0, p - h) * 100), hi: Math.round(Math.min(1, p + h) * 100) };
+  }
+  band(r) {
+    if (r.lo >= 40) return "high";
+    if (r.hi < 25) return "low";
+    if (r.hi < 40 && r.lo >= 25) return "mid";
+    if (r.hi >= 40) return "cross40";
+    return "cross25";
+  }
+  bandText(b) { return b === "high" ? "整段在 40% 以上" : b === "mid" ? "落在 25%–40%" : b === "low" ? "整段在 25% 以下" : b === "cross25" ? "跨過 25%" : "跨過 40%"; }
+  compute(c) {
+    const total = c.very + c.some + c.not + c.stopped, active = c.very + c.some + c.not;
+    const incl = this.ci(c.very, total), excl = this.ci(c.very, active);
+    const I = this.band(incl), E = this.band(excl);
+    let key, why = "";
+    if (total < 100) { key = "unclear"; why = "few"; }
+    else if (I === "high" && E === "high") key = "pass";
+    else if (E === "high" && I === "mid") key = "middle";
+    else if (E === "high" && I === "low") key = "lowSplit";
+    /* 含停用者的分數一定較低；它已整段落在 40% 以下，不含的那個再跨線也改變不了結論，照較低那一段讀 */
+    else if (E === "cross40" && I === "mid") key = "middleX";
+    else if (E === "cross40" && I === "low") key = "lowSplitX";
+    else if ((I === "mid" || I === "low") && (E === "mid" || E === "low" || E === "cross25")) key = "below";
+    else { key = "unclear"; why = "cross"; }
+    return { total, active, incl, excl, I, E, key, why };
+  }
+  verdictBody(r, ret) {
+    const crossLine = (name, x, b) => name + "的範圍是 " + x.lo + "%–" + x.hi + "%，跨過了 " + (b === "cross40" ? "40%" : "25%") + " 這條線。";
+    if (r.key === "unclear" && r.why === "few")
+      return "只收了 " + r.total + " 份。不到 100 份，這張卡一律不判段；作者要求主問題至少收幾百份。份數不夠時，作者的建議是改為多找用戶訪談。";
+    if (r.key === "unclear") {
+      const parts = [];
+      if (r.I === "cross40" || r.I === "cross25") parts.push(crossLine("含停用者", r.incl, r.I));
+      if ((r.E === "cross40" || r.E === "cross25") && !(r.I === "cross40" || r.I === "cross25")) parts.push(crossLine("不含停用者", r.excl, r.E));
+      return parts.join("\n") + "\n同一批人再問一次，分數可能落在線的另一邊。要分出來，就再多收回覆。";
+    }
+    if (r.key === "pass") {
+      if (ret === "falling") return "兩個範圍的低端都在 40% 以上，留存曲線卻還在往下掉，問卷和留存說的不一樣。先別把這一輪當成過線：先查這一輪寄給誰、分母怎麼算，有沒有和以前不同、有沒有篩得太嚴；再找幾個選『非常失望』的人，問他們實際怎樣用。";
+      const tail = ret === "flat" ? "留存曲線後段也平下來了，兩樣說的是同一件事。" : "留存曲線還沒畫。作者的評估還有第二步：畫出同一批新用戶過了幾週、幾個月還有幾成在用。";
+      return "兩個範圍的低端都在 40% 以上。這說明這一輪問到的人裡，說會非常失望的比例夠高；產品之後會不會增長，分數說明不了。" + tail;
+    }
+    if (r.key === "lowSplit")
+      return "把選『已經不用了』的人拿掉，分數過了 40%；把他們算進去，整段在 25% 以下。兩種算法落在不同段，照較低那一段讀：拿掉停用者的分數一定偏高，和過 40% 要兩種算法都過是同一個道理。作者的經驗是：25% 以下，可能找來問的用戶不對，或產品還要大改。這一輪選『已經不用了』的有 " + (r.incl.n - r.excl.n) + " 份，也先查寄給誰、怎樣才算仍在用。";
+    if (r.key === "middle") {
+      const base = "把選『已經不用了』的人拿掉，分數過了 40%；把他們算進去，就在 40% 以下。拿掉停用的人分數一定變高，所以這張卡要兩個都過才算過線。";
+      const adv = "作者的經驗是：25%–40% 這一段多半只要微調產品，或改寫介紹產品的說法。";
+      return ret === "falling" ? base + adv + "\n留存曲線也還在往下掉。先查寄給誰和分母，再找幾個選『非常失望』的人，問他們實際怎樣用。" : base + adv;
+    }
+    if (r.key === "middleX" || r.key === "lowSplitX") {
+      const mid = r.key === "middleX";
+      return "不含停用者的範圍是 " + r.excl.lo + "%–" + r.excl.hi + "%，跨過了 40%；含停用者的" + this.bandText(r.I) + "。含停用者的分數一定較低，它已經整段在 40% 以下，所以不含的那個就算再多收回覆過了 40%，這一輪也不算過線。照較低那一段讀，不必為了它再多收回覆。" + (mid ? "作者的經驗是：25%–40% 這一段多半只要微調產品，或改寫介紹產品的說法。" : "作者的經驗是：25% 以下，可能找來問的用戶不對，或產品還要大改。這一輪選『已經不用了』的有 " + (r.incl.n - r.excl.n) + " 份，也先查寄給誰、怎樣才算仍在用。") + (ret === "falling" ? "\n留存曲線也還在往下掉。先查寄給誰和分母，再找幾個選『非常失望』的人，問他們實際怎樣用。" : "");
+    }
+    const seg = r.I === "low" ? "25% 以下" : "25%–40%";
+    const split = r.I !== r.E ? "兩種算法的結果不一樣。拿掉停用者的分數一定偏高，所以照含停用者那一個讀：這一輪讀成 " + seg + "。" : "";
+    const adv = r.I === "low" ? "作者的經驗是：25% 以下，可能找來問的用戶不對，或產品還要大改。" : "作者的經驗是：25%–40% 這一段多半只要微調產品，或改寫介紹產品的說法。";
+    return "兩個範圍都整段在 40% 以下。含停用者的算法" + this.bandText(r.I) + "，不含的" + this.bandText(r.E) + "。" + split + adv;
+  }
+  verdictTitle(r, ret) { return (r.key === "pass" && ret === "falling") ? "問卷和留存說法不一致" : this.VERDICT[r.key]; }
+
+  prevCard() {
+    const s = this.state, name = this.norm(s.product).toLowerCase(); if (!name) return null;
+    return s.cards.find(c => c.id !== s.savedId && this.norm(c.product).toLowerCase() === name) || null;
+  }
+
+  flow() { return [0, 1, 2, 3, 4]; }
+  gateOk(step) {
+    const s = this.state;
+    if (step === 1) return !!s.product.trim() && !!s.roundDate && !!s.filter.trim();
+    if (step === 2) return this.countsOk();
+    if (step === 3) return !!s.ret;
+    return true;
+  }
+  scrollTop() { const st = document.querySelector(".stage"); if (st) st.scrollTop = 0; }
+  next() {
+    if (!this.gateOk(this.state.step)) return;
+    if (this.state.step === 0 && !this.state.started) { this.setState({ started: true }); if (typeof gtag === "function") gtag("event", "tool_start", { tool_name: this.TOOL }); }
+    const fl = this.flow(); const i = fl.indexOf(this.state.step); const n = fl[Math.min(fl.length - 1, i + 1)];
+    if (n === 4) this.archive();
+    this.setState({ step: n });
+    this.scrollTop();
+  }
+  prev() { const fl = this.flow(); const i = fl.indexOf(this.state.step); const p = fl[Math.max(0, i - 1)]; this.setState({ step: p }); this.scrollTop(); }
+  pick(k, v) { this.setState({ [k]: v }); }
+
+  newCard() {
+    if (!window.confirm("開新的一張？剛才那張已存進計分紀錄。")) return;
+    this.setState({ step: 1, product: this.state.product, roundDate: this.today(), filter: "", cVery: "", cSome: "", cNot: "", cStop: "", ret: "", savedId: "" });
+    this.scrollTop();
+  }
+  save(cards) { this.setState({ cards }); try { localStorage.setItem(this.HKEY, JSON.stringify(cards.slice(0, 50))); return true; } catch (_) { return false; } }
+  record() {
+    const s = this.state, c = this.counts(), r = this.compute(c);
+    return { product: this.norm(s.product), roundDate: s.roundDate, filter: s.filter.trim(),
+      counts: c, total: r.total, active: r.active, incl: r.incl, excl: r.excl,
+      verdict: r.key, conflict: r.key === "pass" && s.ret === "falling", retention: s.ret };
+  }
+  archive() {
+    const s = this.state; if (!this.countsOk()) return;
+    const rec = this.record();
+    if (s.savedId && s.cards.some(c => c.id === s.savedId)) {
+      this.save(s.cards.map(c => c.id !== s.savedId ? c : Object.assign({}, c, rec, { updatedAt: new Date().toISOString() })));
+      return;
+    }
+    const card = Object.assign({ id: "mh_" + Date.now().toString(36), createdAt: new Date().toISOString() }, rec);
+    this.setState({ savedId: card.id });
+    if (this.save([card, ...s.cards].slice(0, 50)) && typeof gtag === "function") gtag("event", "tool_complete", { tool_name: this.TOOL });
+  }
+  deleteCard(id) { if (!window.confirm("刪除這張卡？")) return; this.save(this.state.cards.filter(c => c.id !== id)); }
+
+  fmtDay(d) { return d ? String(d).replace(/-/g, "/") : "—"; }
+  fmtDate(iso) { return new Date(iso).toLocaleDateString("zh-HK", { year: "numeric", month: "2-digit", day: "2-digit" }); }
+  scoreLine(x) { return x ? x.p + "%（" + x.k + "／" + x.n + "，範圍 " + x.lo + "%–" + x.hi + "%）" : "—"; }
+  shortScore(x) { return x ? x.p + "%（" + x.lo + "–" + x.hi + "%）" : "—"; }
+  cardVerdict(c) { return c.conflict ? "問卷和留存說法不一致" : (this.VERDICT[c.verdict] || "—"); }
+  retText(k) { return this.RET[k] ? this.RET[k][0] : "—"; }
+  fewText(t) { return t < 200 ? (t < 100 ? "只收了 " : "收了 ") + t + " 份。作者要求主問題至少收幾百份。" : ""; }
+
+  textOf(c) {
+    const r = { total: c.total, incl: c.incl, excl: c.excl, I: this.band(c.incl), E: this.band(c.excl), key: c.verdict, why: c.total < 100 ? "few" : "cross" };
+    return "不可或缺性問卷計分卡\n\n產品：" + c.product + "\n日期：" + this.fmtDay(c.roundDate) + "\n寄給誰：" + c.filter +
+      "\n\n非常失望 " + c.counts.very + "／有點失望 " + c.counts.some + "／不失望 " + c.counts.not + "／已經不用了 " + c.counts.stopped + "（一共 " + c.total + " 份）" +
+      "\n含『已經不用了』：" + this.scoreLine(c.incl) + "\n不含『已經不用了』：" + this.scoreLine(c.excl) +
+      "\n\n判讀：" + this.cardVerdict(c) + "\n" + this.verdictBody(r, c.retention) +
+      (c.total < 200 ? "\n（" + this.fewText(c.total) + "）" : "") +
+      "\n\n留存曲線後段：" + this.retText(c.retention) +
+      "\n\n40% 與 25% 是作者的經驗線，未經研究驗證。";
+  }
+  cardText() { return this.textOf(this.record()); }
+  toast(msg) { this.setState({ toastOn: true, toastMsg: msg }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toastOn: false }), 1900); }
+  async copy() { try { await navigator.clipboard.writeText(this.cardText()); this.toast("已複製卡片文字"); } catch (_) { this.toast("瀏覽器未允許複製"); } }
+  async copyCard(id) { const c = this.state.cards.find(x => x.id === id); if (!c) return; try { await navigator.clipboard.writeText(this.textOf(c)); this.toast("已複製這張卡的文字"); } catch (_) { this.toast("瀏覽器未允許複製"); } }
+  async share() { try { if (navigator.share) await navigator.share({ title: "不可或缺性問卷計分卡", text: this.cardText() }); else { await navigator.clipboard.writeText(this.cardText()); this.toast("已複製卡片文字"); } } catch (_) {} }
+  rate(v) { if (typeof gtag === "function") gtag("event", "tool_feedback", { tool_name: this.TOOL, helped: v }); this.setState({ subStatus: "已收到你的回饋，謝謝 ✓" }); }
+  onSubmitFeedback(e) { e.preventDefault(); var self = this; var fd = new FormData(); fd.append("email", this.state.email || ""); fd.append("message", this.state.feedbackText || ""); fd.append("tool", this.TOOL); fd.append("_subject", "Toolbook 工具回饋 · 不可或缺性問卷計分卡"); fd.append("submission_type", "工具完成後回饋"); this.setState({ subLabel: "傳送中…", subStatus: "" }); fetch("https://formspree.io/f/mlgkgveq", { method: "POST", body: fd, headers: { Accept: "application/json" } }).then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function () { self.setState({ subLabel: "已送出", subStatus: "已傳給創作者 ✓" }); }).catch(function () { self.setState({ subLabel: "傳給創作者", subStatus: "送出失敗，請稍後再試" }); }); }
+  async saveImage() {
+    const c = this.record();
+    const blocks = [{ k: "產品", v: (c.product || "—") + "　" + this.fmtDay(c.roundDate), serif: true, big: true }];
+    blocks.push({ k: "寄給誰", v: c.filter || "—" });
+    blocks.push({ k: "含『已經不用了』", v: this.scoreLine(c.incl) });
+    blocks.push({ k: "不含『已經不用了』", v: this.scoreLine(c.excl) });
+    blocks.push({ k: "判讀", v: this.cardVerdict(c) + (c.total < 200 ? "（" + this.fewText(c.total) + "）" : "") });
+    blocks.push({ k: "留存曲線後段", v: this.retText(c.retention) });
+    try { const m = await import("./toolbook-card.js"); const ok = await m.downloadCardPNG({ title: "不可或缺性問卷", sub: "MUST-HAVE SCORE · Nº 21", filename: "不可或缺性問卷計分卡-Toolbook", mantra: "40% 與 25% 是作者的經驗線，未經研究驗證。", edition: "Toolbook · MMXXVI", blocks }); this.toast(ok ? "卡片圖片已儲存" : "圖片產生失敗"); } catch (_) { this.toast("圖片產生失敗"); }
+  }
+
+  renderVals() {
+    const s = this.state, step = s.step;
+    const dots = [1, 2, 3].map(n => ({ w: n === step ? "16px" : "5px", bg: n === step ? "#9c5b3f" : "#e3ddd0" }));
+    const isResult = step === 4;
+    const showGate = step >= 1 && step <= 3;
+    const gateBad = showGate && !this.gateOk(step);
+
+    const retOpts = ["flat", "falling", "none"].map(k => ({
+      label: this.RET[k][0], desc: this.RET[k][1],
+      bd: s.ret === k ? "#9c5b3f" : "#e3ddd0", bg: s.ret === k ? "rgba(156,91,63,.06)" : "#fbf9f4",
+      fg: s.ret === k ? "#9c5b3f" : "#241f18", onClick: () => this.pick("ret", k),
+    }));
+    const countRows = [["cVery", "非常失望"], ["cSome", "有點失望"], ["cNot", "不失望"], ["cStop", "已經不用了"]].map(([k, label]) => ({
+      label, value: s[k], onInput: e => this.set(k, e.target.value),
+    }));
+    const c = this.counts();
+    const allNums = [c.very, c.some, c.not, c.stopped].every(x => x !== null);
+    const total = allNums ? c.very + c.some + c.not + c.stopped : null;
+
+    const prev = this.prevCard();
+    let res = null, cur = null;
+    if (isResult && this.countsOk()) { cur = this.record(); res = this.compute(cur.counts); }
+    const filterDiff = !!(prev && cur && this.norm(prev.filter) !== this.norm(cur.filter));
+
+    const cards = s.cards.map((x, n) => ({
+      idx: s.cards.length - n, date: this.fmtDay(x.roundDate) || this.fmtDate(x.createdAt),
+      product: x.product || "—",
+      scores: "含停用：" + this.scoreLine(x.incl) + "\n不含停用：" + this.scoreLine(x.excl) + "\n一共 " + (x.total || 0) + " 份",
+      verdict: this.cardVerdict(x), filter: x.filter || "—", ret: this.retText(x.retention),
+      onDel: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.deleteCard(x.id); },
+      onCopy: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.copyCard(x.id); },
+    }));
+
+    const gateMsgs = { 1: "產品名稱、日期、寄給誰都要填", 2: "四格都填整數，沒有人選的填 0", 3: "選一個" };
+
+    return {
+      dots, backColor: step === 0 ? "transparent" : "#938a78", onBack: () => this.prev(),
+      s0: step === 0, s1: step === 1, s2: step === 2, s3: step === 3, s4: isResult,
+      product: s.product, onProduct: e => this.set("product", e.target.value),
+      roundDate: s.roundDate, onRoundDate: e => this.set("roundDate", e.target.value),
+      filter: s.filter, onFilter: e => this.set("filter", e.target.value),
+      hasPrevFilter: step === 1 && !!prev, prevFilterDate: prev ? this.fmtDay(prev.roundDate) : "", prevFilterText: prev ? prev.filter : "",
+      onUsePrevFilter: () => { if (prev) this.set("filter", prev.filter); },
+      countRows, totalText: total === null ? "—" : total + " 份",
+      showFewNote: total !== null && total > 0 && total < 100,
+      showMidNote: total !== null && total >= 100 && total < 200,
+      retOpts,
+      cardProduct: cur ? cur.product : "", cardDate: cur ? this.fmtDay(cur.roundDate) : "", cardTotal: cur ? cur.total : 0, cardFilter: cur ? cur.filter : "",
+      inclPct: cur ? cur.incl.p + "%" : "", inclFrac: cur ? cur.incl.k + "／" + cur.incl.n : "", inclRange: cur ? cur.incl.lo + "%–" + cur.incl.hi + "%" : "",
+      exclPct: cur ? cur.excl.p + "%" : "", exclFrac: cur ? cur.excl.k + "／" + cur.excl.n : "", exclRange: cur ? cur.excl.lo + "%–" + cur.excl.hi + "%" : "",
+      noStopped: !!(cur && cur.counts.stopped === 0),
+      verdictTitle: res ? this.verdictTitle(res, s.ret) : "", verdictBody: res ? this.verdictBody(res, s.ret) : "",
+      verdictColor: res && (res.key === "unclear" || (res.key === "pass" && s.ret === "falling")) ? "#a6552f" : "#9c5b3f",
+      showFewOnCard: !!(cur && cur.total < 200), fewText: cur ? this.fewText(cur.total) : "", cardRet: this.retText(s.ret),
+      hasPrev: !!prev && !!cur, noPrev: !prev && !!cur, filterDiff, filterSame: !!(prev && cur) && !filterDiff,
+      cmpPrevDate: prev ? this.fmtDay(prev.roundDate) : "", cmpCurDate: cur ? this.fmtDay(cur.roundDate) : "",
+      cmpPrevIncl: prev ? this.shortScore(prev.incl) : "", cmpCurIncl: cur ? this.shortScore(cur.incl) : "",
+      cmpPrevExcl: prev ? this.shortScore(prev.excl) : "", cmpCurExcl: cur ? this.shortScore(cur.excl) : "",
+      cmpPrevVerdict: prev ? this.cardVerdict(prev) : "", cmpCurVerdict: cur ? this.cardVerdict(cur) : "",
+      cmpPrevFilter: prev ? prev.filter : "", cmpCurFilter: cur ? cur.filter : "",
+      onCopy: () => this.copy(), onShare: () => this.share(), onSaveImage: () => this.saveImage(), onHome: () => { window.location.href = "founders.html"; },
+      feedbackText: s.feedbackText, email: s.email, subLabel: s.subLabel, subStatus: s.subStatus,
+      onFeedbackText: e => this.set("feedbackText", e.target.value), onEmail: e => this.set("email", e.target.value), onSubmitFeedback: e => this.onSubmitFeedback(e),
+      onRateYes: () => this.rate("yes"), onRateMid: () => this.rate("half"), onRateNo: () => this.rate("no"),
+      showGate, gateMsg: gateBad ? gateMsgs[step] : "",
+      onNext: isResult ? () => this.newCard() : () => this.next(),
+      nextLabel: step === 0 ? "開始" : isResult ? "再記一輪（開新的一張）" : step === 3 ? "算出結果" : "下一步",
+      nextDisabled: gateBad ? "disabled" : "", nextOp: gateBad ? ".5" : "1", nextBg: gateBad ? "#cbb9ac" : "#9c5b3f",
+      toastOn: s.toastOn, toastMsg: s.toastMsg,
+      cards, recordsCount: s.cards.length, hasCards: s.cards.length > 0, noCards: s.cards.length === 0,
+      showHomeBtn: isResult,
+      showRecordsBtn: (step === 0 || isResult) && s.cards.length > 0,
+      onOpenRecords: () => this.set("recordsOpen", true),
+      recordsOpen: s.recordsOpen, onCloseRecords: () => this.set("recordsOpen", false), stop: e => e.stopPropagation(),
+      exampleOpen: s.exampleOpen, onOpenExample: () => this.set("exampleOpen", true), onCloseExample: () => this.set("exampleOpen", false),
+    };
+  }
+}
+</script>
+</body>
+</html>

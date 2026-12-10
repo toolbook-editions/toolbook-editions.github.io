@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 測試流量開關：?qa=1 起、?qa=0 還原 */(function(){try{var s=location.search,k="toolbook_qa";if(/[?&]qa=1(&|$)/.test(s))localStorage.setItem(k,"1");if(/[?&]qa=0(&|$)/.test(s))localStorage.removeItem(k);if(localStorage.getItem(k)==="1")window["ga-disable-G-CKM6MRRVBM"]=true;}catch(e){}})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CKM6MRRVBM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CKM6MRRVBM');</script>
+<title>測得快，是不是就學得多 · Toolbook</title>
+<meta name="description" content="《Hacking Growth 增長黑客》要成長團隊多做試驗、做得快。公司開始用 A/B 測試，網站造訪量會變好，這一點有研究支持；試驗做得越多越快就學得越多，查不到證據。書寫看似成功的試驗約二十次有一次是假的，研究估大約五次有一次。這篇用一百個想法算一次差在哪裡。">
+<link rel="stylesheet" href="fonts.css?v=2">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:#f3efe7;color:#241f18;font-family:"Noto Serif TC",-apple-system,"PingFang TC",serif;line-height:1.95;-webkit-font-smoothing:antialiased;}
+  a{color:#9c5b3f;text-decoration:none;transition:.18s;}
+  a:hover{color:#7a4530;}
+  ::selection{background:rgba(156,91,63,.15);}
+  @media(max-width:600px){
+    nav{flex-direction:column !important;align-items:flex-start !important;gap:11px !important;padding:16px 0 14px !important;}
+    nav > a{letter-spacing:clamp(2px,1.4vw,4px) !important;font-size:clamp(17px,5vw,19px) !important;}
+    nav > a .ed{font-size:10px !important;letter-spacing:2px !important;margin-left:8px !important;display:inline !important;}
+    nav > div{gap:20px !important;}
+    nav > div a{font-size:12px !important;letter-spacing:1px !important;}
+    .two-col{grid-template-columns:1fr !important;}
+  }
+</style>
+<!-- toolbook-icons -->
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-f.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f3efe7">
+</head>
+<body>
+<div style="position:relative;min-height:100vh;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E&quot;);">
+  <div style="max-width:660px;margin:0 auto;padding:0 26px;">
+
+    <nav style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;position:sticky;top:0;z-index:5;background:#f3efe7;border-bottom:1px solid #e3ddd0;">
+      <a href="index.html" style="font-family:'Noto Serif TC',serif;font-size:clamp(15px,4.2vw,17px);letter-spacing:clamp(1px,1.2vw,4px);font-weight:600;color:#241f18;white-space:nowrap;">TOOLBOOK<span style="color:#9c5b3f;">.</span><span class="ed" style="font-size:10px;letter-spacing:clamp(1px,0.8vw,3px);color:#9c5b3f;text-transform:uppercase;font-weight:400;margin-left:clamp(4px,1.5vw,7px);">Editions</span></a>
+      <div style="display:flex;gap:clamp(14px,4.5vw,22px);flex-shrink:0;">
+        <a href="founders.html" style="color:#938a78;font-size:13px;letter-spacing:1px;">創業卷</a>
+        <a href="founders.html#tools" style="color:#938a78;font-size:13px;letter-spacing:1px;">工具</a>
+      </div>
+    </nav>
+
+    <article style="padding:44px 0 20px;">
+      <div style="color:#9c5b3f;font-size:11px;letter-spacing:5px;text-transform:uppercase;margin-bottom:20px;">創業卷 · 考據</div>
+      <h1 style="font-family:'Noto Serif TC',serif;font-size:clamp(27px,4.6vw,34px);font-weight:600;line-height:1.42;letter-spacing:.5px;margin-bottom:18px;text-wrap:balance;">測得快，是不是就學得多</h1>
+      <div style="font-family:'EB Garamond','Noto Serif TC',serif;font-size:19px;color:#554d40;line-height:1.7;margin-bottom:20px;">公司開始用 A/B 測試（把用戶隨機分成兩組，一組用舊版、一組用新版，比較兩組的結果），網站造訪量會變好，這一點有研究支持；試驗做得越多越快就學得越多，我查不到證據。看起來贏了的試驗裡有幾成其實沒效果，書寫的是二十分之一，那是把一句統計說明讀反了，下文會說明；一項分析兩千七百多個實驗的研究估出大約五分之一。</div>
+      <div style="color:#938a78;font-size:13px;letter-spacing:1px;border-bottom:1px solid #e3ddd0;padding-bottom:24px;margin-bottom:34px;">啟發自《Hacking Growth 增長黑客》· 回查原書＋查研究 · 約 7 分鐘</div>
+
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">這本書的增長方法建立在試驗上：團隊把改產品的想法排好先後，逐個做成 A/B 測試，贏的留下。<b style="color:#9c5b3f;">作者主張試驗要多做、做得快</b>，理由是大部分試驗都得不到想要的結果，成功靠數量累積；書中說領先的增長團隊每週做二三十個試驗。作者也加了限制：第 3 章說試驗速度本身不是目標，第 4 章建議團隊先慢慢起步，新流程站穩之後再加快。這篇說的『學得多』，指從試驗得到可靠的結論，也就是留下來的改動真的有效。</p>
+      <div style="border:1px solid #cec6b4;background:#fbf9f4;border-radius:4px;padding:20px 22px;margin:8px 0 30px;font-family:'Noto Serif TC',serif;font-size:17px;line-height:1.85;color:#9c5b3f;">開始用 A/B 測試的新創公司，之後網站造訪量變好，有研究支持。『試驗做得越多越快，學得越多』，我查不到直接測過的研究。<b>勝出的試驗裡有多少是假的：書寫二十分之一，研究估大約五分之一。</b>我的建議有三項：要全面推出的勝出先重測一次；開測之前先看流量夠不夠、結果要明顯到什麼程度才算贏；用自己的試驗紀錄估一下勝出名單裡大約有幾個是假的。</div>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">開始測，有研究支持</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">2022 年，Koning、Hasan 和 Chatterji 三位學者追蹤了三萬五千多家新創公司，比較它們開始用 A/B 測試工具前後的表現。<b style="color:#9c5b3f;">採用一年之後，網站的造訪量提升了三成到一倍。</b>表現本來就好的公司，可能比較會去採用測試工具；研究者用了幾種統計方法盡量排除這個解釋，同時也寫明這一點沒有完全排除，估出來的效果可能偏高。</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">這項研究有一點要知道：它量的是公司有沒有採用測試工具；各公司實際做了多少次試驗，研究者看不到。所以這項研究能支持的只到『開始測』。『測得越多越快，學得越多、增長越快』要另找證據，我查不到直接測過這件事的研究。</p>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">二十分之一對五分之一</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">試驗結果要明顯到什麼程度才算贏，要事先定一條線。書中用的線叫『95% 標準』，名字容易讓人以為九成五的勝出是真的，其實它的意思是：<b style="color:#9c5b3f;">假如新版其實沒有效果，大約每二十次會有一次碰巧量出兩版有差別。</b>這二十分之一裡，新版贏和舊版贏的機會各一半，所以碰巧量出新版贏的，大約是四十分之一。作者把這句話倒過來讀，寫成看似成功的試驗大約每二十次有一次原來是失敗的。</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">兩句問的是兩件事。前一句問的是：沒有效果的改動裡，有多少會碰巧過線。後一句問的是：贏了的改動裡，有多少沒有效果。後一句的答案，要看你測的想法裡本來有多少沒有效果。</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">2022 年，Berman 和 Van den Bulte 分析一個測試平台上兩千七百多個實驗，估出：<b style="color:#9c5b3f;">用 95% 這條線時，看似成功的改動大約每五個有一個，正式推出後沒有效果。</b>他們找到的原因是，這些實驗測的改動裡，大約七成本來就沒有效果。微軟的實驗團隊也報告過相近的情況：測過的想法裡，只有大約三分之一改善了它原本要改善的數字。</p>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">用 100 個想法算一次</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:14px;">假設一個團隊一季測了 100 個想法。下面的數字是我為了說明自編的，沒效果的比例取上面研究估的七成。</p>
+      <div style="border:1px solid #cec6b4;border-radius:4px;overflow:hidden;margin:14px 0 24px;background:#fbf9f4;">
+        <div style="display:grid;grid-template-columns:1fr 1.3fr;font-family:'Noto Serif TC',serif;font-size:13px;letter-spacing:1px;color:#9c5b3f;background:rgba(156,91,63,.05);border-bottom:1px solid #e3ddd0;">
+          <div style="padding:12px 16px;border-right:1px solid #e3ddd0;">100 個想法</div><div style="padding:12px 16px;">用 95% 這條線測</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1.3fr;border-bottom:1px solid #e3ddd0;font-size:14.5px;line-height:1.7;">
+          <div style="padding:13px 16px;border-right:1px solid #e3ddd0;color:#4d463b;">70 個本來就沒效果</div><div style="padding:13px 16px;color:#332f28;">大約四十分之一碰巧量出新版贏：70 的四十分之一約 1.75，即 1 到 2 個假勝出。</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1.3fr;border-bottom:1px solid #e3ddd0;font-size:14.5px;line-height:1.7;">
+          <div style="padding:13px 16px;border-right:1px solid #e3ddd0;color:#4d463b;">30 個真的會讓數字改變</div><div style="padding:13px 16px;color:#332f28;">這些改動有的讓數字變好、有的變壞。同一項研究的資料裡，過線的結果新版贏和舊版贏大約各半，量到的效果平均也接近零，我據此假設這 30 個也是各半：大約一半讓數字變好，另一半其實讓數字變差，變好的大約 15 個。效果可能太小、用戶不夠多，試驗結束時仍然分不出高下；研究估計用這條線大約六成量得出來：9 個真勝出。</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1.3fr;font-size:14.5px;line-height:1.7;">
+          <div style="padding:13px 16px;border-right:1px solid #e3ddd0;color:#4d463b;">勝出名單</div><div style="padding:13px 16px;color:#332f28;">約 10 到 11 個，其中 1 到 2 個是假的，<b style="color:#9c5b3f;">大約六分之一。</b>這是只用平均值的粗算；研究直接用兩千七百多個實驗的實際結果估算，得出大約五分之一。兩個數都遠高於二十分之一。</div>
+        </div>
+      </div>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">勝出名單裡假的比例遠高於二十分之一，主要因為沒效果的想法佔了七成：基數大，四十分之一乘下去也有一兩個。研究也發現：這個比例主要看沒效果的想法佔多少；有效果的改動量不量得出來，影響小得多。<b style="color:#9c5b3f;">沒效果的想法佔得越多，勝出名單裡假的比例越高。</b>同一個算法，如果 100 個想法裡只有 10 個會讓數字改變、變好的 5 個裡量得出 3 個，沒效果的 90 個會碰巧量出新版贏 2 個多，勝出名單裡四成多是假的。</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">作者建議，拿不定主意該用哪條線時就用 99%；研究的估計也顯示，線拉高之後假勝出會少很多。用 99%，沒效果的 70 個裡大約只有 0.35 個會碰巧量出新版贏；線拉高了，有效果的也比較難量出來，研究估計只剩大約四成量得出來，變好的 15 個裡即 6 個，勝出名單裡假的大約只剩百分之五。代價是每個試驗要更多用戶、跑更多天。作者另外規定，兩組打成平手時判舊版贏、維持不改，不要為了等出勝利而把試驗一直延長；一直延長到碰巧量出新版贏為止，假勝出就會變多。</p>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">做得快，假勝出的比例不會變小</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">上面的算法裡，勝出名單中假的比例主要看兩樣東西：沒效果的想法佔多少、線定在哪。做得快不會令這個比例下降。每週照同一條線測二三十個想法，勝出名單會變長，假勝出的個數也跟著試驗數一起增加。微軟的實驗團隊提醒過，每一步都很小的快速循環，會讓人以為一直在進步。我的理解是：每次只改一點，假勝出混在真勝出裡一起推出，每份試驗報告看起來都有進步，加起來整體數字卻未必有變化。</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">作者自己在第 3 章給了取捨：流量小的團隊，一個細小改動可能要跑上兩個多月才分得出結果，遇到時應該盡快放棄它，改做影響可能更大的試驗；小團隊不應該做大量細小改動的試驗。這條規則和慢慢起步的建議放在一起看，作者主張的『多做快做』帶著限制：先有足夠的流量，再談節奏。</p>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">排先後的分數，沒有人檢驗過</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">書用 ICE 打分排試驗先後（ICE 是影響 Impact、把握 Confidence、容易 Ease 三個英文字的字首）：每個想法按預期影響、有多大把握、做起來容易不容易各打一個分，再取平均。<b style="color:#9c5b3f;">照這個分數排，和隨便排相比，是不是比較快找到有效的想法，我查不到任何研究測過。</b></p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">相鄰的研究對『事先估得準』不利。2021 年 Milkman 等人做了一個大型實驗，比較幾十種鼓勵人上健身房的做法，並事先請人預測各做法的效果：<b style="color:#9c5b3f;">預測的效果平均比實際高了九倍多，而且預測的人幾乎分不出哪個做法最有效。</b>這項研究的情境是鼓勵人上健身房，預測的人也不是提出做法的人，套到產品試驗上是我的類推。微軟的實驗團隊從自己的經驗得出的結論也一樣：人很不擅長估一個想法值多少。</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">作者自己也說，這套分數並非萬無一失，應該當成重要參考，不應該當成排先後的唯一依據，分數低的想法不要輕易丟掉。照這個用法，分數可以逼團隊把每個想法的理由寫出來，篩掉明顯不值得做的；把它讀成『分數高的試驗比較會成功』就沒有依據。</p>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">怎麼做</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:14px;">下面三項是我依研究和書中作者自己加的限制整理的建議，書裡沒有寫成這樣的步驟。</p>
+      <ol style="font-size:17px;color:#332f28;line-height:1.9;margin:0 0 24px;padding-left:22px;">
+        <li style="margin-bottom:12px;padding-left:6px;"><b style="color:#9c5b3f;">要全面推出的勝出先重測一次。</b>把勝出的改動用新的一批用戶再跑一次，兩次都贏才算數。一個沒效果的改動，照上面的算法連贏兩次的機會大約是一千六百分之一（四十分之一乘四十分之一）。代價是真有效的改動也要再贏一次：照研究估的六成，連贏兩次大約剩三成六，有些真勝出會被擋下，所以重測只留給要全面推出、或要在上面再加改動的那些。</li>
+        <li style="margin-bottom:12px;padding-left:6px;"><b style="color:#9c5b3f;">開測之前，先看流量夠不夠、線定在哪。</b>按每天進來的用戶數，估一下要跑多少天才分得出結果；要等很久才分得出，就照作者第 3 章的取捨，改測影響可能更大的改動（作者的例子是一個小改動要跑兩個多月；本站工具以四個星期作提醒線）。線在開測前寫下來，不要看了結果再定。開測前拿不定主意，就照作者的建議定 99%；改動推出後難以收回的，我也建議用 99%。不要先用 95% 跑、結果模糊才改。</li>
+        <li style="padding-left:6px;"><b style="color:#9c5b3f;">用自己的紀錄估算假勝出的比例。</b>拿上一季的試驗紀錄，數測了幾個、贏了幾個。不知道有多少想法本來沒效果，就先用研究估的七成。算法是：測過的個數 × 七成 × 四十分之一（用 99% 的試驗改乘二百分之一），得出大約有幾個是碰巧贏的；再除以勝出個數。例如一季測了 40 個、贏了 8 個：40 × 0.7 ÷ 40 = 0.7，0.7 ÷ 8，約 8.8%；這一季贏的比例高，所以比研究的五分之一低。比例越高，越要先重測舊的勝出，再加新試驗。</li>
+      </ol>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">還不知道的事</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;"><b style="color:#9c5b3f;">重測和估算能不能讓團隊學到更多、增長更快，我查不到直接測過的研究。</b>五分之一來自一個測試平台上的實驗；換一家公司、換一類產品，沒效果的想法佔多少會不同，勝出名單裡假的比例也會跟著變，七成只是起點。採用測試工具後表現變好的那項研究，量的是網站造訪量，對象是新創公司；換成營收，或換成大公司，結果未必一樣。</p>
+
+      <div style="border:1px solid #cec6b4;border-radius:4px;padding:32px;text-align:center;margin:44px 0 10px;background:#fbf9f4;box-shadow:inset 0 0 0 4px #f3efe7,inset 0 0 0 5px #cec6b4;">
+        <div style="font-family:'Noto Serif TC',serif;font-size:20px;color:#9c5b3f;margin-bottom:8px;">❦</div>
+        <div style="font-family:'Noto Serif TC',serif;font-size:18px;font-weight:600;margin-bottom:6px;">把試驗排成一張清單</div>
+        <p style="font-size:15px;color:#554d40;line-height:1.85;margin-bottom:20px;font-family:'EB Garamond','Noto Serif TC',serif;">本站的『試驗清單』讓你把每個想法寫成一列：為什麼值得測、預計要跑幾天、線用 95% 還是 99%、勝出之後有沒有重測；一季結束時，它照各試驗用的線估算勝出名單裡大約有幾個是碰巧贏的。清單存在你自己的瀏覽器裡，排先後的分數只當參考，分數低的想法也留在清單上。</p>
+        <a href="tool-test-backlog.html" style="display:inline-block;background:#9c5b3f;color:#fbf9f4;padding:14px 30px;border-radius:2px;font-size:15px;letter-spacing:2px;">開始寫試驗清單 →</a>
+      </div>
+
+      <div style="font-size:13px;color:#938a78;line-height:1.85;border-top:1px solid #e3ddd0;padding-top:22px;margin-top:38px;">
+        <b style="font-family:'Noto Serif TC',serif;color:#5a5344;font-size:13px;display:block;margin-bottom:9px;">本文查證的方法與來源</b>
+        <p style="margin-bottom:12px;">這一篇做了兩件事：一是<b style="color:#5a5344;">回查原書</b>，確認作者對試驗節奏、95% 與 99% 兩條線、ICE 打分實際說了什麼、加了哪些限制；二是<b style="color:#5a5344;">查研究</b>，看採用 A/B 測試、勝出名單裡假的比例、事先預測準不準有什麼依據。下列各篇查證時都讀了全文。</p>
+        <ul style="margin-left:18px;margin-bottom:12px;">
+          <li style="margin-bottom:5px;">Koning, R., Hasan, S. &amp; Chatterji, A. (2022). Experimentation and start-up performance: Evidence from A/B testing. <i>Management Science</i>, 68(9).（35,262 家新創；採用一年後造訪量提升 30%–100%；研究者看不到各公司實際做了幾次試驗，並寫明選擇問題可能令估計偏高。）</li>
+          <li style="margin-bottom:5px;">Berman, R. &amp; Van den Bulte, C. (2022). False discovery in A/B testing. <i>Management Science</i>, 68(9).（一個測試平台的 2,766 個實驗；用 95% 這條線時，看似成功的改動約五分之一推出後沒有效果，估計範圍 18%–25%；本來就沒效果的改動約七成。）</li>
+          <li style="margin-bottom:5px;">Kohavi, R. 等 (2013). Online controlled experiments at large scale. <i>KDD 2013</i>.（微軟測過的想法約三分之一改善了目標數字；人不擅長估想法的價值；每一步很小的快速循環會讓人以為一直在進步。）</li>
+          <li style="margin-bottom:5px;">Milkman, K. L. 等 (2021). Megastudies improve the impact of applied behavioural science. <i>Nature</i>, 600, 478–483.（鼓勵上健身房的大型實驗，61,293 人；事先預測的效果平均高估 9.1 倍，預測與實際結果幾乎無關。）</li>
+        </ul>
+        <p style="margin-bottom:12px;">『100 個想法』的算例照 Berman 和 Van den Bulte 論文裡的算法：沒效果的改動按二十分之一算碰巧過線，其中新版贏、舊版贏各一半；論文的資料裡過線的結果新版贏、舊版贏大約各半，量到的效果平均接近零，我據此假設有效果的改動也是各半；有效果的改動量得出來的比例，95% 時取大約六成、99% 時取大約四成，是他們從資料估出的平均值（論文表 8）。算例只用平均值做一次粗算，所以和研究的估計不完全一樣。它只用來說明比例怎樣來，五分之一這個估計以 Berman 和 Van den Bulte 的研究為準。</p>
+        <div style="line-height:1.8;padding-top:18px;margin-top:6px;border-top:1px solid #e3ddd0;">『勝出的試驗要重測，開測前先看流量夠不夠、線定在哪，並自己估算假勝出比例』是我讀完研究之後的判斷，你完全可以有不同的判斷。本文是我讀完《Hacking Growth 增長黑客》全書、並逐處回查原書之後的取捨，不代表原書立場，未引用書中原文，也未轉述書中的案例故事與人物；文中『100 個想法』和『一季測了 40 個』都是我假設的例子。文中『怎麼做』的三項是我的整理，原書沒有寫成這樣的步驟。書中方法是否適合你，請自行判斷。</div>
+      </div>
+
+      <div style="border-top:1px solid #e3ddd0;margin-top:38px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <a href="founders.html" style="font-size:13px;letter-spacing:1px;color:#938a78;">← 回創業卷</a>
+      </div>
+    </article>
+
+    <footer style="color:#938a78;font-size:12px;text-align:center;padding:44px 0 48px;letter-spacing:.5px;">
+      <span style="font-family:'Noto Serif TC',serif;">TOOLBOOK<span style="color:#9c5b3f;">.</span> EDITIONS</span> · 把好書變成工具
+          <div style="margin-top:8px;font-size:11px;color:#a89f8c;letter-spacing:.5px;">© 2026 Toolbook · 內容著作權所有，轉載請註明出處</div>
+    </footer>
+
+  </div>
+</div>
+</body>
+</html>
