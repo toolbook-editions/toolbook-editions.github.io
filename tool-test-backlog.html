@@ -438,7 +438,8 @@ class Component extends DCLogic {
   uid(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
   num(x) { const v = parseFloat(String(x == null ? "" : x).trim()); return isFinite(v) ? v : NaN; }
   fmt1(x) { return String(Math.round(x * 10) / 10); }
-  fmt2(x) { return String(Math.round(x * 100) / 100); }
+  fmt2(x) { return x > 0 && x < 0.01 ? String(Number(x.toPrecision(2))) : String(Math.round(x * 100) / 100); }
+  fmtPct(x) { return x > 0 && x < 0.1 ? String(Number(x.toPrecision(1))) : this.fmt1(x); }
   fmtScore(x) { return (Math.round(x * 10) / 10).toFixed(1); }
   fmtDate(iso) { return iso ? new Date(iso).toLocaleDateString("zh-HK", { year: "numeric", month: "2-digit", day: "2-digit" }) : "—"; }
   big(n) { return Math.round(n).toLocaleString("en-US"); }
@@ -532,7 +533,7 @@ class Component extends DCLogic {
     if (q.n95 && q.n99) out.push("加起來 = " + this.fmt2(q.expected));
     return out.join("\n");
   }
-  qHeadlineText(q) { return "大約 " + this.fmt2(q.expected) + " 個是碰巧贏的，約佔勝出名單 " + this.fmt1(q.ratio * 100) + "%（" + this.fmt2(q.expected) + " ÷ " + q.wins + "）"; }
+  qHeadlineText(q) { return "大約 " + this.fmt2(q.expected) + " 個是碰巧贏的，約佔勝出名單 " + this.fmtPct(q.ratio * 100) + "%（" + this.fmt2(q.expected) + " ÷ " + q.wins + "）"; }
   qExplainText(q) {
     if (q.kind === "none") return "還沒有記下結果的試驗，沒有東西可以估。";
     if (q.kind === "nowin") return "這張清單還沒有新版贏的試驗，沒有勝出名單可以估。";
