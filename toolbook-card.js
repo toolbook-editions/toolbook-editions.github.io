@@ -8,7 +8,16 @@ export function downloadCardPNG(o) {
     probe.font = font; const out = [];
     String(text == null || text === "" ? "—" : text).split("\n").forEach(part => {
       let ln = "";
-      for (const ch of Array.from(part || " ")) { const nx = ln + ch; if (ln && probe.measureText(nx).width > maxW) { out.push(ln); ln = ch; } else ln = nx; }
+      // 行首不放收尾標點（掛在上一行行尾），行尾不留開頭括號（移到下一行）
+      const NO_START = "，。、；：！？）」』》〉】,.;:!?)", NO_END = "（「『《〈【(";
+      for (const ch of Array.from(part || " ")) {
+        const nx = ln + ch;
+        if (!ln || probe.measureText(nx).width <= maxW) { ln = nx; continue; }
+        if (NO_START.includes(ch)) { ln = nx; continue; }
+        const last = Array.from(ln).pop();
+        if (NO_END.includes(last) && Array.from(ln).length > 1) { out.push(ln.slice(0, -last.length)); ln = last + ch; }
+        else { out.push(ln); ln = ch; }
+      }
       out.push(ln || " ");
     });
     return out;

@@ -396,7 +396,7 @@ class Component extends DCLogic {
     ["push", "pull", "habit", "anx"].forEach(k => blocks.push({ k: this.FORCES[k][0] + "（" + this.srcTag(k) + "）", v: s[k].trim() || "—" }));
     blocks.push({ k: "要測的假設", v: "如果我們" + this.trimEnd(s.act) + "，就會看到" + this.trimEnd(s.expect) + "。", big: true });
     blocks.push({ k: "現在能拿來做什麼", v: v[0] });
-    try { const m = await import("./toolbook-card.js"); const ok = await m.downloadCardPNG({ title: "換用四力盤點卡", sub: "FOUR FORCES INVENTORY · Nº 20", filename: "換用四力盤點卡-Toolbook", mantra: "寫具體的事，標清楚來源，假設要能被推翻。", edition: "Toolbook · MMXXVI", blocks }); this.toast(ok ? "卡片圖片已儲存" : "圖片產生失敗"); } catch (_) { this.toast("圖片產生失敗"); }
+    try { const m = await import("./toolbook-card.js"); const ok = await m.downloadCardPNG({ accent: "#9c5b3f", title: "換用四力盤點卡", sub: "FOUR FORCES INVENTORY · Nº 20", filename: "換用四力盤點卡-Toolbook", mantra: "寫具體的事，標清楚來源，假設要能被推翻。", edition: "Toolbook · MMXXVI", blocks }); this.toast(ok ? "卡片圖片已儲存" : "圖片產生失敗"); } catch (_) { this.toast("圖片產生失敗"); }
   }
 
   optStyle(on) { return { bd: on ? "#9c5b3f" : "#e3ddd0", bg: on ? "rgba(156,91,63,.06)" : "#fbf9f4", fg: on ? "#9c5b3f" : "#241f18" }; }

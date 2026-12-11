@@ -346,7 +346,7 @@ class Component extends DCLogic {
       { k: "不在路徑上 · 砍", v: L.cut.length ? L.cut.map(i => i.text).join("、") : "（無）", big: true },
     ];
     if (L.park.length) blocks.push({ k: "存疑", v: L.park.map(i => i.text).join("、") });
-    try { const m = await import("./toolbook-card.js"); const ok = await m.downloadCardPNG({ title: "關鍵路徑卡", sub: "CRITICAL PATH · Nº 10", filename: "關鍵路徑卡-Toolbook", mantra: "關鍵路徑決定的，是不做什麼。", edition: "Toolbook · MMXXVI", blocks }); this.toast(ok ? "卡片圖片已儲存" : "圖片產生失敗"); } catch (_) { this.toast("圖片產生失敗"); }
+    try { const m = await import("./toolbook-card.js"); const ok = await m.downloadCardPNG({ accent: "#9c5b3f", title: "關鍵路徑卡", sub: "CRITICAL PATH · Nº 10", filename: "關鍵路徑卡-Toolbook", mantra: "關鍵路徑決定的，是不做什麼。", edition: "Toolbook · MMXXVI", blocks }); this.toast(ok ? "卡片圖片已儲存" : "圖片產生失敗"); } catch (_) { this.toast("圖片產生失敗"); }
   }
 
   renderVals() {

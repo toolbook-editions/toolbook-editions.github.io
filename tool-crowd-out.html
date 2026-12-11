@@ -529,7 +529,7 @@ class Component extends DCLogic {
     blocks.push({ k: "大家會怎麼推", v: this.acts().join("　／　") || "—" });
     this.guards().forEach((g, i) => blocks.push({ k: "會被擠掉的第 " + (i + 1) + " 件", v: g.face + "　看：" + g.watch + "　警戒點：" + g.line }));
     blocks.push({ k: "誰看、多久看一次", v: this.ownerText(s.owner.trim(), s.cadence.trim()) });
-    try { const m = await import("./toolbook-card.js"); const ok = await m.downloadCardPNG({ title: "指標代價清單", sub: "CROWD-OUT LIST · Nº 19", filename: "指標代價清單-Toolbook", mantra: "照看線到了警戒點時，回頭讀「推它是為了」那一行。", edition: "Toolbook · MMXXVI", blocks }); this.toast(ok ? "卡片圖片已儲存" : "圖片產生失敗"); } catch (_) { this.toast("圖片產生失敗"); }
+    try { const m = await import("./toolbook-card.js"); const ok = await m.downloadCardPNG({ accent: "#9c5b3f", title: "指標代價清單", sub: "CROWD-OUT LIST · Nº 19", filename: "指標代價清單-Toolbook", mantra: "照看線到了警戒點時，回頭讀「推它是為了」那一行。", edition: "Toolbook · MMXXVI", blocks }); this.toast(ok ? "卡片圖片已儲存" : "圖片產生失敗"); } catch (_) { this.toast("圖片產生失敗"); }
   }
 
   renderVals() {

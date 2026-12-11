@@ -526,7 +526,7 @@ class Component extends DCLogic {
     blocks.push({ k: "兩條路", v: "過了：" + (s.ifPass.trim() || "—") + "　沒過：" + (s.ifFail.trim() || "—") });
     blocks.push({ k: "見證人", v: (s.witness.trim() || "—") + (this.stakeText(s.stake) ? "（" + this.stakeText(s.stake).replace("⚠ ", "") + "）" : "") });
     blocks.push({ k: "想改線時", v: "先寫下是哪一群使用者、他們實際上怎麼用，再請見證人確認。新的線從下一輪起算。" });
-    try { const m = await import("./toolbook-card.js"); const ok = await m.downloadCardPNG({ title: "門檻線見證", sub: "LINE WITNESS · Nº 17", filename: "門檻線見證卡-Toolbook", mantra: this.mantra(), edition: "Toolbook · MMXXVI", blocks }); this.toast(ok ? "卡片圖片已儲存" : "圖片產生失敗"); } catch (_) { this.toast("圖片產生失敗"); }
+    try { const m = await import("./toolbook-card.js"); const ok = await m.downloadCardPNG({ accent: "#9c5b3f", title: "門檻線見證", sub: "LINE WITNESS · Nº 17", filename: "門檻線見證卡-Toolbook", mantra: this.mantra(), edition: "Toolbook · MMXXVI", blocks }); this.toast(ok ? "卡片圖片已儲存" : "圖片產生失敗"); } catch (_) { this.toast("圖片產生失敗"); }
   }
 
   renderVals() {
