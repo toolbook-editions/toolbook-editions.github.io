@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 測試流量開關：?qa=1 起、?qa=0 還原 */(function(){try{var s=location.search,k="toolbook_qa";if(/[?&]qa=1(&|$)/.test(s))localStorage.setItem(k,"1");if(/[?&]qa=0(&|$)/.test(s))localStorage.removeItem(k);if(localStorage.getItem(k)==="1")window["ga-disable-G-CKM6MRRVBM"]=true;}catch(e){}})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CKM6MRRVBM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CKM6MRRVBM');</script>
+<title>Thiel 批評精實創業，批到哪一點 · Toolbook</title>
+<meta name="description" content="《Zero to One 從0到1》說精實是方法、不應當成目標，小步修改只能找到附近較好的做法。拿《The Lean Startup 精實創業》原書對照：兩人都要先有願景，也都反對沒有方向的修改。分歧在計畫：Thiel 要一份事先定好、憑信念推動的長期計畫，Ries 要把計畫拆成逐條驗證的假設。一項隨機試驗支持先寫下預測、再嚴格檢驗的做法。">
+<link rel="stylesheet" href="fonts.css?v=2">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:#f3efe7;color:#241f18;font-family:"Noto Serif TC",-apple-system,"PingFang TC",serif;line-height:1.95;-webkit-font-smoothing:antialiased;}
+  a{color:#9c5b3f;text-decoration:none;transition:.18s;}
+  a:hover{color:#7a4530;}
+  ::selection{background:rgba(156,91,63,.15);}
+  @media(max-width:600px){
+    nav{flex-direction:column !important;align-items:flex-start !important;gap:11px !important;padding:16px 0 14px !important;}
+    nav > a{letter-spacing:clamp(2px,1.4vw,4px) !important;font-size:clamp(17px,5vw,19px) !important;}
+    nav > a .ed{font-size:10px !important;letter-spacing:2px !important;margin-left:8px !important;display:inline !important;}
+    nav > div{gap:20px !important;}
+    nav > div a{font-size:12px !important;letter-spacing:1px !important;}
+    .two-col{grid-template-columns:1fr !important;}
+  }
+</style>
+<!-- toolbook-icons -->
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-f.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f3efe7">
+</head>
+<body>
+<div style="position:relative;min-height:100vh;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E&quot;);">
+  <div style="max-width:660px;margin:0 auto;padding:0 26px;">
+
+    <nav style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;position:sticky;top:0;z-index:5;background:#f3efe7;border-bottom:1px solid #e3ddd0;">
+      <a href="index.html" style="font-family:'Noto Serif TC',serif;font-size:clamp(15px,4.2vw,17px);letter-spacing:clamp(1px,1.2vw,4px);font-weight:600;color:#241f18;white-space:nowrap;">TOOLBOOK<span style="color:#9c5b3f;">.</span><span class="ed" style="font-size:10px;letter-spacing:clamp(1px,0.8vw,3px);color:#9c5b3f;text-transform:uppercase;font-weight:400;margin-left:clamp(4px,1.5vw,7px);">Editions</span></a>
+      <div style="display:flex;gap:clamp(14px,4.5vw,22px);flex-shrink:0;">
+        <a href="founders.html" style="color:#938a78;font-size:13px;letter-spacing:1px;">創業卷</a>
+        <a href="founders.html#tools" style="color:#938a78;font-size:13px;letter-spacing:1px;">工具</a>
+      </div>
+    </nav>
+
+    <article style="padding:44px 0 20px;">
+      <div style="color:#9c5b3f;font-size:11px;letter-spacing:5px;text-transform:uppercase;margin-bottom:20px;">創業卷 · 考據</div>
+      <h1 style="font-family:'Noto Serif TC',serif;font-size:clamp(27px,4.6vw,34px);font-weight:600;line-height:1.42;letter-spacing:.5px;margin-bottom:18px;text-wrap:balance;">Thiel 批評精實創業，批到哪一點</h1>
+      <div style="font-family:'EB Garamond','Noto Serif TC',serif;font-size:19px;color:#554d40;line-height:1.7;margin-bottom:20px;">Thiel 批評的精實創業，是他轉述的流行說法。拿 Ries 原書對照，流行說法的四點裡，有兩點正是 Ries 反對的：『聽顧客的』，Ries 不照顧客說的做；『反覆修改就會成功』，Ries 說方向錯了，再怎樣優化都沒有用。兩人真正的分歧在計畫：Thiel 要一份事先定好、憑信念推動的計畫；Ries 要把計畫拆成假設，邊測邊改。</div>
+      <div style="color:#938a78;font-size:13px;letter-spacing:1px;border-bottom:1px solid #e3ddd0;padding-bottom:24px;margin-bottom:34px;">啟發自《Zero to One 從0到1》×《The Lean Startup 精實創業》· 回查兩書＋查研究 · 約 8 分鐘</div>
+
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">《Zero to One 從0到1》第 6 章談精實創業只有一段，但語氣很重。Thiel 先描述當時矽谷的流行說法：創業的一切都無法預料，所以要聽顧客的需要，先做一個最基本的產品，然後反覆修改，最後就會成功。他的回應是：<b style="color:#9c5b3f;">精實是一種方法，不應當成目標；做實驗、改產品是手段，要先知道想去哪裡。只在現有的東西上做小修改，只能找到附近較好的做法，找不到整體上最好的那一個；沒有大膽計畫的修改，做不出從零到一的突破。</b>附近與整體的分別，舉一個例子：把網站的結帳按鈕改了十次，每次都比上一次好一點，但產品本身沒有換，按鈕改得再好，也只是同一個產品裡的較好版本。</p>
+      <div style="border:1px solid #cec6b4;background:#fbf9f4;border-radius:4px;padding:20px 22px;margin:8px 0 30px;font-family:'Noto Serif TC',serif;font-size:17px;line-height:1.85;color:#9c5b3f;">下文逐條對照之後，結論是：兩人都要先有方向，也都反對沒有方向的小修改。<b>分歧在方向之下的那份計畫：Thiel 要事先定好、憑信念推動，書裡沒有談計畫遇到反證時怎麼辦；Ries 把計畫拆成待驗證的假設，整套方法講的就是遇到反證時怎麼改。</b>一項隨機試驗支持先寫下預測、再嚴格檢驗的做法，這和 Ries 的方法一致；它沒有測過 Thiel 那種大膽的長期計畫。</div>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">Ries 原書怎麼說</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">Thiel 在書裡沒有點名 Ries，也沒有提《The Lean Startup 精實創業》這本書。中譯本沒有點名，我再對照英文原著，確認不是翻譯時漏掉。他批評的是他自己轉述的版本；這個版本和 Ries 原書差多遠，我拿 Ries 的英文原書逐條對照 Thiel 描述的四點：</p>
+      <ol style="font-size:17px;color:#332f28;line-height:1.9;margin:0 0 24px;padding-left:22px;">
+        <li style="margin-bottom:12px;padding-left:6px;"><b style="color:#9c5b3f;">一切都無法預料。</b>Ries 同意新創很難預測：沒有長期而穩定的營運紀錄，計畫和預測就不準。但他仍然要求先有願景。他把創業分成三層：最上面是願景，中間是策略，最下面是產品。產品經常改，策略偶爾要轉向，願景很少改變。</li>
+        <li style="margin-bottom:12px;padding-left:6px;"><b style="color:#9c5b3f;">聽顧客的需要。</b>Ries 反對。他說早期要常和顧客談，但不照顧客說的去做；顧客的意見只是資訊來源之一。</li>
+        <li style="margin-bottom:12px;padding-left:6px;"><b style="color:#9c5b3f;">先做一個最基本的產品。</b>這是 Ries 的做法，但用途不同：最基本的產品是用來驗證某一個假設的試驗，每次試驗前要寫明預期看到什麼結果。</li>
+        <li style="padding-left:6px;"><b style="color:#9c5b3f;">反覆修改，最後就會成功。</b>Ries 反對。他把『先把產品推出去，看看會怎樣』當成一個要糾正的派別；他也說，如果做的是錯的東西，再優化產品或行銷都不會有大成果。這一點和 Thiel 對小修改的批評方向相同。</li>
+      </ol>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">分歧在計畫</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">Thiel 在第 6 章把人對未來的態度分成明確和不明確兩種。<b style="color:#9c5b3f;">明確的樂觀，是相信未來會更好，並訂出具體計畫去做；不明確的樂觀，是相信未來會更好，卻不做具體計畫。</b>他認為後者撐不久：沒有計畫，就沒有理由期待自己的生意會成功。他也認為新創應該事先設計好，不應靠一次次試錯慢慢摸出方向；明確的願景能讓人信念堅定。至於計畫推行後遇到反證要怎麼辦，他沒有談。</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">Ries 不要一份照著做的詳細計畫，要把計畫拆成假設來測。他反對的是建立在大量假設上的詳細計畫和預測。他的意思是：計畫建立在錯的假設上，執行得越嚴謹，失敗得越徹底。他的做法是從最沒把握的那一條假設先測。</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">兩人都要有方向，分別在於方向之下那份計畫怎麼對待。第 6 章是從『成功靠運氣還是靠能力和計畫』這個問題開始的；<b style="color:#9c5b3f;">Thiel 自己也承認，這場爭論沒有辦法客觀地解決。</b></p>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">研究怎麼說</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">2020 年，Camuffo 等四位學者在意大利做了一個隨機試驗：116 家新創分成兩組，兩組都上十堂課，學怎樣向市場取得回饋。其中一組另外學習先寫下自己的點子要成立需要哪些條件、預期市場會有什麼反應，再設計試驗嚴格測試；另一組照自己的直覺評估點子。<b style="color:#9c5b3f;">先寫預測再檢驗的一組，表現較好。</b>這裡的表現指什麼，摘要沒有寫明；其他文獻轉述是營收，而樣本裡有營收的公司不多，這一點我沒有核到論文原文。這一組也比較常在證據顯示點子不行時換到另一個點子，而且沒有因此比較多人放棄創業。研究者的解釋是，這樣做讓人少追不會成功的點子，也少放棄其實會成功的點子。</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">2024 年，同一批研究者把試驗擴大到 759 家公司重做。摘要報告兩個結果：學了這套方法的公司較常終止不行的點子；策略會改，但只改幾次：完全不改和改個不停的都比較少。研究者的解釋是，這套方法讓人找可行點子時更有效率，選點子時也更謹慎。這份摘要沒有報告營收是否也較高；其他轉述說也較高，我沒有核到原文。</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">2022 年，Koning、Hasan 和 Chatterji 追蹤大批科技新創，看它們開始用 A/B 測試（把用戶隨機分成兩組，各看一個版本，比較兩組的結果）之後有什麼變化。<b style="color:#9c5b3f;">採用一年後，網站造訪量提升三成到一倍</b>（研究報告的估計介於這兩個數之間）。研究者的解釋是：這些新創除了測一次性的小修改，也把測試當成更大的試驗策略的一部分，因此推出了更多新產品，也更快放棄沒有前途的點子。</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">這項研究顯示，測試不一定只停在小修改：新創用測試帶出了新產品。這和 Thiel 的批評沒有衝突，因為 Thiel 批的是沒有大膽計畫的修改，而這些新創是在一個更大的策略下做測試。所以這項研究不反駁 Thiel。它也沒有比較有策略和沒有策略的測試，所以不能說它支持 Thiel，也不能說它支持流行說法裡『反覆修改就會成功』那一句。對你有用的是：測試不必只用來修小地方，也可以用來試新產品，前提是先有策略。</p>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">怎麼做</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:14px;">下面三項是我依兩本書和研究整理的建議，兩本書都沒有寫成這樣的步驟。</p>
+      <ol style="font-size:17px;color:#332f28;line-height:1.9;margin:0 0 24px;padding-left:22px;">
+        <li style="margin-bottom:12px;padding-left:6px;"><b style="color:#9c5b3f;">把長期方向寫成一句話。</b>例如五年後你要讓哪一群人用上什麼。這一句不常改。</li>
+        <li style="margin-bottom:12px;padding-left:6px;"><b style="color:#9c5b3f;">把計畫寫成一串假設。</b>計畫裡每一步依賴的條件，各寫成一句可以被證明錯的話，並寫下：看到什麼結果，你會承認它錯了。</li>
+        <li style="padding-left:6px;"><b style="color:#9c5b3f;">最沒把握的假設先測，並事先定好什麼時候檢討方向。</b>測的方法按假設而定，例如找目標顧客訪談、做一個簡單版本給人試用、小規模試賣或先收訂金。測錯了就改策略，方向照舊。開始前寫下一個上限，例如換了三個策略、或過了十八個月仍然行不通，就回頭檢討方向；上限的數字由你按資金和時間定，我舉的只是例子。</li>
+      </ol>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">還不知道的事</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;"><b style="color:#9c5b3f;">明確的樂觀是不是勝過不明確的樂觀，我查不到研究直接測過，Thiel 自己也說無法客觀判定。</b>Camuffo 的第一個試驗是 116 家意大利新創，追蹤大約一年；2024 年擴大到 759 家重做的試驗，我只核到摘要，摘要沒有談營收；Koning 的研究量的是網站造訪量，沒有量營收；研究者也寫明，表現好的公司可能本來就比較會採用測試工具。換成別的國家、別的行業、更長的時間，結果要另外驗證。</p>
+
+      <div style="border:1px solid #cec6b4;border-radius:4px;padding:32px;text-align:center;margin:44px 0 10px;background:#fbf9f4;box-shadow:inset 0 0 0 4px #f3efe7,inset 0 0 0 5px #cec6b4;">
+        <div style="font-family:'Noto Serif TC',serif;font-size:20px;color:#9c5b3f;margin-bottom:8px;">❦</div>
+        <div style="font-family:'Noto Serif TC',serif;font-size:18px;font-weight:600;margin-bottom:6px;">找出計畫裡最沒把握的一環</div>
+        <p style="font-size:15px;color:#554d40;line-height:1.85;margin-bottom:20px;font-family:'EB Garamond','Noto Serif TC',serif;">本站的『七問自評卡』用《Zero to One 從0到1》的七個問題，逐題檢查你的生意：產品比替代品好多少、時機、在小範圍裡佔多少、團隊、怎樣找到顧客、能撐多久、你看到而別人沒看到的事。七題都附上證據和它的來源之後，卡片請你挑出最沒把握的一題，寫下一個做得到的檢驗，和看到什麼結果就承認答錯，對應這篇說的先測最沒把握的假設。卡片沒有及格分；填的內容只留在這部裝置上。</p>
+        <a href="tool-seven-questions.html" style="display:inline-block;background:#9c5b3f;color:#fbf9f4;padding:14px 30px;border-radius:2px;font-size:15px;letter-spacing:2px;">開始寫七問自評卡 →</a>
+      </div>
+
+      <div style="font-size:13px;color:#938a78;line-height:1.85;border-top:1px solid #e3ddd0;padding-top:22px;margin-top:38px;">
+        <b style="font-family:'Noto Serif TC',serif;color:#5a5344;font-size:13px;display:block;margin-bottom:9px;">本文查證的方法與來源</b>
+        <p style="margin-bottom:12px;">這一篇做了兩件事：一是<b style="color:#5a5344;">回查兩本書</b>，確認 Thiel 在第 6 章批評精實的那一段說了什麼、英文原著有沒有點名 Ries，再拿《The Lean Startup 精實創業》英文原書逐條對照；二是<b style="color:#5a5344;">查研究</b>，看先寫預測再檢驗、以及採用 A/B 測試，對新創表現有什麼影響。兩篇論文我核對過出版社公開的摘要。</p>
+        <ul style="margin-left:18px;margin-bottom:12px;">
+          <li style="margin-bottom:5px;">Thiel, P. &amp; Masters, B. (2014). <i>Zero to One: Notes on Startups, or How to Build the Future</i>. Crown Business.（依簡體中譯本回查第 6 章，並對照英文原著確認沒有點名 Ries。）</li>
+          <li style="margin-bottom:5px;">Ries, E. (2011). <i>The Lean Startup</i>. Crown Business.（對照導論與第 1、4、5、7 章。）</li>
+          <li style="margin-bottom:5px;">Camuffo, A., Cordova, A., Gambardella, A. &amp; Spina, C. (2020). A scientific approach to entrepreneurial decision making: Evidence from a randomized control trial. <i>Management Science</i>, 66(2).（116 家意大利新創；學習先寫預測再嚴格檢驗的一組表現較好、較常轉換點子、放棄比例沒有較高。）</li>
+          <li style="margin-bottom:5px;">Camuffo, A. 等 (2024). A scientific approach to entrepreneurial decision-making: Large-scale replication and extension. <i>Strategic Management Journal</i>.（四個隨機試驗共 759 家；學了這套方法的公司較常終止點子，策略轉向幾次的情況較多。）</li>
+          <li style="margin-bottom:5px;">Koning, R., Hasan, S. &amp; Chatterji, A. (2022). Experimentation and start-up performance: Evidence from A/B testing. <i>Management Science</i>, 68(9).（採用 A/B 測試一年後表現提升 30%–100%，正文所說的表現指網站造訪量；新創把測試當成更大試驗策略的一部分，推出更多新產品。）</li>
+        </ul>
+        <div style="line-height:1.8;padding-top:18px;margin-top:6px;border-top:1px solid #e3ddd0;">『兩人的分歧在計畫怎麼對待』是我讀完兩本書之後的判斷，你完全可以有不同的判斷。本文是我讀完《Zero to One 從0到1》全書並逐處回查、再對照《The Lean Startup 精實創業》英文原書相關章節之後的取捨，不代表兩本原書的立場，未引用書中原文，也未轉述書中的案例故事與人物；結帳按鈕的例子是我自己的說明。文中『怎麼做』的三項是我的整理，兩本書都沒有寫成這樣的步驟。書中方法是否適合你，請自行判斷。</div>
+      </div>
+
+      <div style="border-top:1px solid #e3ddd0;margin-top:38px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <a href="founders.html" style="font-size:13px;letter-spacing:1px;color:#938a78;">← 回創業卷</a>
+      </div>
+    </article>
+
+    <footer style="color:#938a78;font-size:12px;text-align:center;padding:44px 0 48px;letter-spacing:.5px;">
+      <span style="font-family:'Noto Serif TC',serif;">TOOLBOOK<span style="color:#9c5b3f;">.</span> EDITIONS</span> · 把好書變成工具
+          <div style="margin-top:8px;font-size:11px;color:#a89f8c;letter-spacing:.5px;">© 2026 Toolbook · 內容著作權所有，轉載請註明出處</div>
+    </footer>
+
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<!-- 七問自評卡（創業卷，來源書《Zero to One 從0到1》第 13 章）。工具編號 F-25（2026-12-11 上線時定，records.html、founders.html、book-zero-to-one.html 同步）。規格：book notes/從0到1/20_回收到產品.md 第二節與第三節〈工具 A〉。 -->
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 測試流量開關：?qa=1 起、?qa=0 還原 */(function(){try{var s=location.search,k="toolbook_qa";if(/[?&]qa=1(&|$)/.test(s))localStorage.setItem(k,"1");if(/[?&]qa=0(&|$)/.test(s))localStorage.removeItem(k);if(localStorage.getItem(k)==="1")window["ga-disable-G-CKM6MRRVBM"]=true;}catch(e){}})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CKM6MRRVBM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CKM6MRRVBM');</script>
+<script src="./support.js"></script>
+<!-- toolbook-icons -->
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-f.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f3efe7">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="fonts.css?v=2">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#e9e3d6;color:#241f18;font-family:-apple-system,"PingFang TC","PingFang SC",sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;}
+  a{color:#9c5b3f;text-decoration:none;transition:.18s;}
+  a:hover{color:#7a4530;}
+  input,textarea,button{font-family:inherit;}
+  input::placeholder,textarea::placeholder{color:#b9b09a;}
+  textarea:focus,input:focus{outline:none;border-color:#9c5b3f!important;box-shadow:0 0 0 2px rgba(156,91,63,.08);}
+  .stage::-webkit-scrollbar{width:0;}
+  ::selection{background:rgba(156,91,63,.15);}
+</style>
+</helmet>
+<div style="position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:26px 18px;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E&quot;);background-color:#e9e3d6;">
+
+  <div style="width:min(440px,100%);height:min(860px,94vh);display:flex;flex-direction:column;background:#fbf9f4;border:1px solid #cec6b4;border-radius:8px;box-shadow:0 20px 60px rgba(36,31,24,.16);overflow:hidden;position:relative;">
+
+    <div style="flex:none;height:52px;display:flex;align-items:center;padding:0 20px;position:relative;border-bottom:1px solid #efe9dd;">
+      <span onClick="{{ onBack }}" style="font-size:24px;line-height:1;width:24px;cursor:pointer;color:{{ backColor }};">‹</span>
+      <div style="position:absolute;left:0;right:0;display:flex;gap:5px;justify-content:center;pointer-events:none;">
+        <sc-for list="{{ dots }}" as="d" hint-placeholder-count="9">
+          <span style="height:5px;border-radius:3px;transition:.3s;width:{{ d.w }};background:{{ d.bg }};"></span>
+        </sc-for>
+      </div>
+      <a href="founders.html" style="margin-left:auto;color:#938a78;font-size:16px;line-height:1;" title="回創業卷">✕</a>
+    </div>
+
+    <div class="stage" style="flex:1;overflow-y:auto;padding:22px 26px 8px;">
+
+      <sc-if value="{{ s0 }}">
+        <div style="display:flex;flex-direction:column;justify-content:center;min-height:100%;text-align:center;padding:20px 0;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:30px;color:#9c5b3f;margin-bottom:20px;">❦</div>
+          <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">工具 Nº 25 · 七問自評卡</div>
+          <h1 style="font-family:'Noto Serif TC',serif;font-size:27px;font-weight:600;line-height:1.7;letter-spacing:.5px;">七道題看一遍，<br />找出生意最弱的一環</h1>
+          <p style="color:#938a78;font-size:13.5px;line-height:1.9;margin-top:18px;">要開始一門生意、要募資，或要決定再投入之前，用這七題把整盤生意看一遍。七題取自《Zero to One 從0到1》：</p>
+          <div style="display:inline-block;text-align:left;color:#554d40;font-size:13.5px;line-height:1.9;margin:10px auto 0;"><b style="color:#9c5b3f;">工程</b>：產品比替代品好多少<br /><b style="color:#9c5b3f;">時機</b>：為什麼選在現在<br /><b style="color:#9c5b3f;">壟斷</b>：在你和對手搶的那群顧客裡，你佔多少<br /><b style="color:#9c5b3f;">人員</b>：誰在做、為什麼願意做<br /><b style="color:#9c5b3f;">推廣</b>：怎樣找到顧客、把產品賣出去<br /><b style="color:#9c5b3f;">持久</b>：有什麼會隨時間變強<br /><b style="color:#9c5b3f;">秘密</b>：你看到、同行還沒看到的事</div>
+          <p style="color:#938a78;font-size:13.5px;line-height:1.9;margin-top:10px;">每題寫一句答案、一句證據，標明證據是量過的、聽來的還是猜的。<br />最後挑最弱的一題，寫下一個查得出對錯的動作。<br />這張卡不算總分。答案只存在這部裝置。</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ s1 }}">
+        <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">開始之前 · 寫哪一門生意</div>
+        <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;">這張卡要檢查<br />哪一門生意？</h2>
+        <p style="color:#938a78;font-size:13px;margin-bottom:8px;">寫你自己正在做、或打算做的那一門。每題先用你手上已有的證據填；之後再親自去找更多證據、回來改答案，所以要選一門你接觸得到顧客和數字的生意。</p>
+        <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:16px 0 7px;">用一句話說這門生意賣什麼、給誰</label>
+        <input value="{{ biz }}" onInput="{{ onBiz }}" maxlength="80" placeholder="例如：替二十人以下的診所做網上預約和提醒" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
+        <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:16px 0 7px;">這是誰的事業？</label>
+        <sc-for list="{{ ownerOpts }}" as="t" hint-placeholder-count="2">
+          <div onClick="{{ t.onClick }}" style="border:1px solid {{ t.bd }};background:{{ t.bg }};border-radius:4px;padding:12px 15px;margin-bottom:8px;cursor:pointer;">
+            <div style="font-family:'Noto Serif TC',serif;font-size:15px;margin-bottom:1px;color:{{ t.fg }};">{{ t.label }}</div>
+            <div style="font-size:12px;color:#938a78;line-height:1.55;">{{ t.desc }}</div>
+          </div>
+        </sc-for>
+        <sc-if value="{{ ownerOther }}">
+          <div style="border-left:2px solid #a6552f;background:rgba(166,85,47,.06);padding:12px 15px;margin-top:10px;border-radius:0 3px 3px 0;color:#554d40;font-size:13.5px;line-height:1.85;">
+            <b style="color:#a6552f;">這張卡不替別人的公司打分。</b>你已經知道那家公司後來成功或失敗。知道結局之後再寫答案，會不自覺往結局去湊，寫出來的也沒有辦法驗證。想從那家公司學東西，就把它的做法拿來對照你自己的生意，再回來選『我自己的事業』。
+          </div>
+        </sc-if>
+      </sc-if>
+
+      <sc-if value="{{ sQ }}">
+        <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">{{ qEyebrow }}</div>
+        <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;white-space:pre-wrap;">{{ qTitle }}</h2>
+        <p style="color:#938a78;font-size:13px;margin-bottom:8px;">{{ qHint }}</p>
+
+        <sc-if value="{{ isEng }}">
+          <div style="border-left:2px solid #9c5b3f;background:rgba(156,91,63,.05);padding:12px 15px;margin:6px 0 10px;border-radius:0 3px 3px 0;color:#554d40;font-size:13px;line-height:1.8;">
+            <b style="color:#9c5b3f;">好多少：</b>這本書的作者有一條經驗法則：要比最接近的替代品好十倍。這個數字沒有研究檢驗過，只當參考。這一題不設及格線，寫你量到或估到的實數就好。
+          </div>
+        </sc-if>
+        <sc-if value="{{ isMono }}">
+          <div style="border-left:2px solid #9c5b3f;background:rgba(156,91,63,.05);padding:12px 15px;margin:6px 0 10px;border-radius:0 3px 3px 0;color:#554d40;font-size:13px;line-height:1.8;">
+            這一題要看出你在和對手搶的那群顧客裡佔多少。把顧客真的會轉去的那些對手都算進來，數一數這群顧客一共有多少、其中有多少在用你；份額越大，這一題越強。範圍畫得太大，份額會被低估；畫得太小，份額會被高估。
+          </div>
+        </sc-if>
+        <sc-if value="{{ isDist }}">
+          <div style="border-left:2px solid #9c5b3f;background:rgba(156,91,63,.05);padding:12px 15px;margin:6px 0 10px;border-radius:0 3px 3px 0;color:#554d40;font-size:13px;line-height:1.8;">
+            成本可以用錢算，也可以用時間算，例如每談成一間客戶要上門兩次、每次半天。還沒試過的方法，來源標『猜的』。
+          </div>
+        </sc-if>
+
+        <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:16px 0 7px;">一句答案</label>
+        <textarea value="{{ qAns }}" onInput="{{ onQAns }}" maxlength="140" placeholder="{{ qAnsPh }}" style="width:100%;min-height:62px;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:12px 15px;font-size:14px;color:#241f18;line-height:1.7;resize:vertical;"></textarea>
+        <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:14px 0 7px;">一句證據：你憑什麼這樣答</label>
+        <textarea value="{{ qEv }}" onInput="{{ onQEv }}" maxlength="140" placeholder="{{ qEvPh }}" style="width:100%;min-height:62px;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:12px 15px;font-size:14px;color:#241f18;line-height:1.7;resize:vertical;"></textarea>
+        <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:14px 0 7px;">這句證據是怎麼來的</label>
+        <div style="display:flex;gap:8px;">
+          <sc-for list="{{ srcOpts }}" as="o" hint-placeholder-count="3">
+            <div onClick="{{ o.onClick }}" style="flex:1;text-align:center;border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};border-radius:3px;padding:9px 4px;font-size:13px;cursor:pointer;">{{ o.label }}</div>
+          </sc-for>
+        </div>
+        <div style="font-size:11.5px;color:#938a78;line-height:1.6;margin-top:6px;">量過的：自己算過、數過、有紀錄。聽來的：別人說的或寫的，例如顧客、同行、報告、新聞。猜的：自己推想，還沒問過也沒量過。</div>
+
+        <sc-if value="{{ isPeople }}">
+          <div style="border-top:1px solid #e3ddd0;margin-top:18px;padding-top:12px;">
+            <div style="font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin-bottom:10px;">{{ subHead }}</div>
+            <div style="font-size:13px;color:#554d40;line-height:1.7;margin-bottom:6px;">合夥人之間，開始這門生意之前已經一起做過事嗎？</div>
+            <div style="display:flex;gap:6px;margin-bottom:14px;">
+              <sc-for list="{{ sub1Opts }}" as="o" hint-placeholder-count="3">
+                <div onClick="{{ o.onClick }}" style="flex:1;text-align:center;border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};border-radius:3px;padding:8px 3px;font-size:12.5px;cursor:pointer;">{{ o.label }}</div>
+              </sc-for>
+            </div>
+            <div style="font-size:13px;color:#554d40;line-height:1.7;margin-bottom:6px;">核心成員都是全職做這件事嗎？</div>
+            <div style="display:flex;gap:6px;margin-bottom:14px;">
+              <sc-for list="{{ sub2Opts }}" as="o" hint-placeholder-count="2">
+                <div onClick="{{ o.onClick }}" style="flex:1;text-align:center;border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};border-radius:3px;padding:8px 3px;font-size:12.5px;cursor:pointer;">{{ o.label }}</div>
+              </sc-for>
+            </div>
+            <sc-if value="{{ showSub3 }}">
+            <div style="font-size:13px;color:#554d40;line-height:1.7;margin-bottom:6px;">意見不合時由誰拍板，這條規則已經寫成文字、各人確認過嗎？</div>
+            <div style="display:flex;gap:6px;">
+              <sc-for list="{{ sub3Opts }}" as="o" hint-placeholder-count="2">
+                <div onClick="{{ o.onClick }}" style="flex:1;text-align:center;border:1px solid {{ o.bd }};background:{{ o.bg }};color:{{ o.fg }};border-radius:3px;padding:8px 3px;font-size:12.5px;cursor:pointer;">{{ o.label }}</div>
+              </sc-for>
+            </div>
+            </sc-if>
+            <sc-if value="{{ soloSub3 }}">
+            <div style="font-size:12px;color:#938a78;line-height:1.7;">只有你一個人，最後決定權這一小題不適用。</div>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ isEng }}">
+          <div style="margin-top:16px;font-size:12.5px;color:#938a78;line-height:1.75;">完成卡上有連到『第三方證明盤點器』，用來逐項列出第三方證明，並查清楚對手有沒有同樣的能力。第三方證明是指你以外的人可以核對的證據，例如顧客的使用紀錄、外人做的測試。</div>
+        </sc-if>
+        <sc-if value="{{ isMono }}">
+          <div style="margin-top:16px;font-size:12.5px;color:#938a78;line-height:1.75;">完成卡上有連到兩支工具：『替代方案盤點器』把顧客的去處逐一列出來；『市場打法判定器』算壟斷題圈出的那群顧客夠不夠多，再決定先從小群顧客做起還是直接做大市場。</div>
+        </sc-if>
+        <sc-if value="{{ isDist }}">
+          <div style="margin-top:16px;font-size:12.5px;color:#938a78;line-height:1.75;">完成卡上有連到『管道偏見盤點器』，用來比較幾種找顧客的方法，看自己是不是只挑了熟悉的那種。</div>
+        </sc-if>
+        <sc-if value="{{ isSecret }}">
+          <div style="margin-top:16px;font-size:12.5px;color:#938a78;line-height:1.75;">完成卡上有連到『秘密候選卡』，想多列幾個判斷、再從中挑一個時用。</div>
+        </sc-if>
+      </sc-if>
+
+      <sc-if value="{{ sPick }}">
+        <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">最後一步 · {{ pickEyebrow }}</div>
+        <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;white-space:pre-wrap;">{{ pickTitle }}</h2>
+        <p style="color:#938a78;font-size:13px;margin-bottom:10px;">{{ pickHint }}</p>
+        <sc-for list="{{ pickOpts }}" as="t" hint-placeholder-count="7">
+          <div onClick="{{ t.onClick }}" style="border:1px solid {{ t.bd }};background:{{ t.bg }};border-radius:4px;padding:10px 14px;margin-bottom:7px;cursor:pointer;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;"><span style="font-family:'Noto Serif TC',serif;font-size:15px;color:{{ t.fg }};">{{ t.label }}</span><span style="font-size:11px;color:{{ t.tagColor }};">{{ t.tag }}</span></div>
+            <div style="font-size:12px;color:#938a78;line-height:1.55;white-space:pre-wrap;">{{ t.desc }}</div>
+          </div>
+        </sc-for>
+        <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:16px 0 7px;">{{ actLabel }}</label>
+        <input value="{{ act }}" onInput="{{ onAct }}" maxlength="100" placeholder="{{ actPh }}" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
+        <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:16px 0 7px;">{{ wrongLabel }}</label>
+        <input value="{{ wrong }}" onInput="{{ onWrong }}" maxlength="100" placeholder="{{ wrongPh }}" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
+        <div style="font-size:11.5px;color:#938a78;line-height:1.6;margin-top:6px;">寫一個做完就看得到的結果。『顧客反應會不錯』查不出對錯，『二十間裡少於三間說會轉用』查得出。</div>
+      </sc-if>
+
+      <sc-if value="{{ sDone }}">
+        <div style="text-align:center;font-family:'Noto Serif TC',serif;font-size:10px;letter-spacing:5px;text-transform:uppercase;color:#938a78;margin:4px 0 14px;">你的七問自評卡</div>
+
+        <div style="position:relative;border:1px solid {{ cardBd }};border-radius:3px;padding:28px 22px 22px;background:{{ cardBg }};box-shadow:inset 0 0 0 5px #fbf9f4,inset 0 0 0 6px {{ cardBd }};">
+          <div style="text-align:center;font-family:'Noto Serif TC',serif;font-size:22px;color:{{ cardAccent }};">❦</div>
+          <div style="text-align:center;font-family:'Noto Serif TC',serif;font-size:15px;letter-spacing:5px;padding-left:5px;margin-top:4px;">七 問 自 評 卡</div>
+          <div style="text-align:center;font-size:8.5px;letter-spacing:3px;color:#938a78;text-transform:uppercase;margin-top:5px;">Seven Questions · 創業卷</div>
+          <div style="width:30px;height:1px;background:{{ cardAccent }};opacity:.6;margin:16px auto 18px;"></div>
+          <div style="font-size:9px;letter-spacing:2.3px;text-transform:uppercase;color:#938a78;margin-bottom:5px;">這門生意</div>
+          <div style="font-size:14px;line-height:1.7;margin-bottom:12px;white-space:pre-wrap;">{{ cardBiz }}</div>
+          <sc-for list="{{ cardRows }}" as="r" hint-placeholder-count="7">
+            <div style="border-top:1px solid #e3ddd0;padding:10px 0 8px;">
+              <div style="display:flex;justify-content:space-between;font-size:9px;letter-spacing:2px;color:#938a78;margin-bottom:4px;"><span style="color:{{ r.labelColor }};">{{ r.label }}</span><span style="color:{{ r.tagColor }};">{{ r.tag }}</span></div>
+              <div style="font-size:13.5px;line-height:1.7;white-space:pre-wrap;">{{ r.ans }}</div>
+              <div style="font-size:12px;line-height:1.65;color:#554d40;white-space:pre-wrap;margin-top:2px;">證據：{{ r.ev }}</div>
+              <sc-if value="{{ r.hasSubs }}">
+                <div style="font-size:12px;line-height:1.65;color:#554d40;white-space:pre-wrap;margin-top:4px;">{{ r.subs }}</div>
+              </sc-if>
+            </div>
+          </sc-for>
+          <div style="border:1px solid {{ cardBd }};border-radius:2px;padding:14px 14px;margin-top:10px;">
+            <div style="font-size:9px;letter-spacing:2.3px;text-transform:uppercase;color:#938a78;margin-bottom:6px;">{{ cardPickHead }}</div>
+            <div style="font-family:'Noto Serif TC',serif;font-size:15px;color:{{ cardAccent }};line-height:1.65;white-space:pre-wrap;">{{ cardAction }}</div>
+          </div>
+          <div style="text-align:center;font-family:'Noto Serif TC',serif;color:{{ cardAccent }};font-size:13.5px;letter-spacing:1.5px;margin-top:16px;">每題寫證據，標清楚來源，先補最弱的一題。</div>
+          <div style="text-align:center;font-size:8px;letter-spacing:2px;color:#938a78;text-transform:uppercase;margin-top:10px;">Toolbook · MMXXVI</div>
+        </div>
+
+        <div style="border:1px solid {{ cardBd }};border-radius:4px;background:#fbf9f4;padding:16px 18px;margin-top:16px;">
+          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#938a78;margin-bottom:8px;">這張卡現在能拿來做什麼</div>
+          <div style="font-family:'Noto Serif TC',serif;font-size:16px;color:{{ cardAccent }};font-weight:600;margin-bottom:6px;">{{ verdictTitle }}</div>
+          <p style="color:#554d40;font-size:13px;line-height:1.8;margin:0;">{{ verdictBody }}</p>
+          <p style="color:#554d40;font-size:13px;line-height:1.8;margin:10px 0 0;padding-top:10px;border-top:1px solid #e3ddd0;">這張卡只用在你自己的事業。拿它事後替別人的成功或失敗打分，答案都是知道結果之後才寫的，查不出對錯。</p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px;">
+          <button onClick="{{ onSaveImage }}" style="border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:12px;font-size:13px;cursor:pointer;">儲存為圖片</button>
+          <button onClick="{{ onCopy }}" style="border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:12px;font-size:13px;cursor:pointer;">複製文字</button>
+          <button onClick="{{ onShare }}" style="border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:12px;font-size:13px;cursor:pointer;">分享這張</button>
+        </div>
+
+        <div style="border:1px solid #cec6b4;border-radius:4px;background:#fff;padding:20px;margin-top:24px;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#938a78;margin-bottom:8px;">有四題可以再深入</div>
+          <p style="color:#554d40;font-size:13.5px;line-height:1.85;font-family:'EB Garamond','Noto Serif TC',serif;">工程題接『<a href="tool-proof-check.html">第三方證明盤點器</a>』（逐項列出外人可以核對的證據）；壟斷題接『<a href="tool-alternatives.html">替代方案盤點器</a>』（列出顧客的去處）和『<a href="tool-market-play.html">市場打法判定器</a>』（算壟斷題圈出的那群顧客夠不夠多，再決定先從小群顧客做起還是直接做大市場）；推廣題接『<a href="tool-channel-bias.html">管道偏見盤點器</a>』（比較幾種找顧客的方法）。秘密題接『<a href="tool-secret-candidates.html">秘密候選卡</a>』。</p>
+        </div>
+
+        <div style="border-top:1px solid #e3ddd0;margin-top:24px;padding-top:22px;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:16px;font-weight:600;margin-bottom:10px;">這個工具對你有用嗎？</div>
+          <div style="display:flex;gap:8px;">
+            <button onClick="{{ onRateYes }}" style="flex:1;border:1px solid #cec6b4;background:#fff;color:#9c5b3f;border-radius:2px;padding:11px 0;font-size:14px;cursor:pointer;">有用</button>
+            <button onClick="{{ onRateMid }}" style="flex:1;border:1px solid #cec6b4;background:#fff;color:#9c5b3f;border-radius:2px;padding:11px 0;font-size:14px;cursor:pointer;">還好</button>
+            <button onClick="{{ onRateNo }}" style="flex:1;border:1px solid #cec6b4;background:#fff;color:#9c5b3f;border-radius:2px;padding:11px 0;font-size:14px;cursor:pointer;">沒用</button>
+          </div>
+          <div style="min-height:16px;text-align:center;color:#9c5b3f;font-size:11px;margin:8px 0 16px;">{{ subStatus }}</div>
+          <p style="font-size:12px;color:#b9b09a;margin-bottom:8px;line-height:1.7;">想多說一句，或留 Email 收新工具上線通知？以下都可留空。</p>
+          <form onSubmit="{{ onSubmitFeedback }}">
+            <textarea value="{{ feedbackText }}" onInput="{{ onFeedbackText }}" maxlength="500" placeholder="你希望下一個工具處理什麼？" style="width:100%;min-height:64px;border:1px solid #cec6b4;background:#fff;border-radius:2px;padding:12px 14px;font-size:14px;color:#241f18;line-height:1.7;resize:vertical;outline:none;margin-bottom:8px;"></textarea>
+            <div style="display:flex;gap:8px;">
+              <input value="{{ email }}" onInput="{{ onEmail }}" type="email" placeholder="你的 Email（可留空）" style="flex:1;border:1px solid #cec6b4;background:#fff;border-radius:2px;padding:12px 14px;font-size:14px;color:#241f18;outline:none;" />
+              <button type="submit" style="border:none;background:#9c5b3f;color:#fbf9f4;border-radius:2px;padding:0 20px;font-size:13px;letter-spacing:1px;cursor:pointer;white-space:nowrap;">{{ subLabel }}</button>
+            </div>
+          </form>
+          <p style="font-size:11px;color:#b9b09a;line-height:1.7;margin-top:10px;">這張卡啟發自《Zero to One 從0到1》第 13 章的七個問題。題目說明、證據欄、證據來源三選一、人員題的三個小題，以及挑出最弱一題的做法，是本站的整理，不代表原書立場。卡上不算總分的理由，見上面的結論；十倍也不當及格線，因為查不到研究支持這個數字。方法是否適合你，請自行判斷。</p>
+        </div>
+      </sc-if>
+
+    </div>
+
+    <div style="flex:none;padding:12px 26px 22px;background:linear-gradient(transparent,#fbf9f4 30%);">
+      <sc-if value="{{ showGate }}">
+        <div style="text-align:center;font-size:11px;color:#938a78;margin-bottom:8px;height:15px;letter-spacing:.5px;">{{ gateMsg }}</div>
+      </sc-if>
+      <button onClick="{{ onNext }}" disabled="{{ nextDisabled }}" style="display:block;width:100%;border:none;background:{{ nextBg }};color:#fbf9f4;border-radius:2px;padding:15px;font-size:15px;font-weight:600;letter-spacing:1px;cursor:pointer;opacity:{{ nextOp }};">{{ nextLabel }}</button>
+      <sc-if value="{{ sDone }}">
+        <button onClick="{{ onHome }}" style="display:block;width:100%;border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:12px;font-size:13px;letter-spacing:1px;cursor:pointer;margin-top:8px;">返回主頁</button>
+      </sc-if>
+      <sc-if value="{{ showRecordsBtn }}">
+        <button onClick="{{ onOpenRecords }}" style="display:block;width:100%;border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:12px;font-size:13px;letter-spacing:1px;cursor:pointer;margin-top:8px;">查看七問自評卡紀錄簿（{{ recordsCount }}）</button>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{ toastOn }}">
+      <div style="position:absolute;bottom:96px;left:50%;transform:translateX(-50%);background:#241f18;color:#fbf9f4;padding:10px 18px;border-radius:3px;font-size:12px;letter-spacing:.5px;white-space:nowrap;">{{ toastMsg }}</div>
+    </sc-if>
+
+  </div>
+
+  <sc-if value="{{ recordsOpen }}">
+    <div onClick="{{ onCloseRecords }}" style="position:fixed;inset:0;z-index:30;background:rgba(36,31,24,.4);display:flex;justify-content:center;">
+      <div onClick="{{ stop }}" style="width:min(440px,100%);height:100%;background:#f3efe7;padding:22px 24px 34px;overflow-y:auto;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;white-space:nowrap;">七問自評卡紀錄簿</div>
+          <span onClick="{{ onCloseRecords }}" style="color:#938a78;font-size:22px;cursor:pointer;">✕</span>
+        </div>
+        <p style="font-size:12px;color:#938a78;margin-bottom:18px;">紀錄只保存在這部裝置的目前瀏覽器。</p>
+        <sc-if value="{{ hasCards }}">
+          <sc-for list="{{ cards }}" as="c" hint-placeholder-count="0">
+            <div style="background:#fbf9f4;border:1px solid #e3ddd0;border-radius:4px;padding:18px;margin-bottom:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;color:#938a78;font-size:11px;margin-bottom:12px;"><span style="white-space:nowrap;">第 {{ c.idx }} 張 · {{ c.date }}</span><span onClick="{{ c.onDel }}" style="cursor:pointer;">刪除</span></div>
+              <div style="font-size:9px;letter-spacing:2px;color:#938a78;">這門生意</div><div style="font-family:'Noto Serif TC',serif;font-size:15px;margin-top:3px;white-space:pre-wrap;">{{ c.biz }}</div>
+              <div style="font-size:9px;letter-spacing:2px;color:#938a78;margin-top:10px;">{{ c.head }}</div><div style="font-family:'Noto Serif TC',serif;font-size:14.5px;color:#9c5b3f;font-weight:600;margin-top:3px;white-space:pre-wrap;">{{ c.action }}</div>
+            </div>
+          </sc-for>
+        </sc-if>
+        <sc-if value="{{ noCards }}">
+          <div style="text-align:center;color:#938a78;font-size:13px;padding:60px 10px;">還沒有卡片。<br />完成第一張後，會保存在這裡。</div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:480,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = {
+    step: 0, biz: "", owner: "",
+    ans: {}, ev: {}, src: {},
+    sub1: "", sub2: "", sub3: "",
+    pick: "", act: "", wrong: "",
+    toastOn: false, toastMsg: "", feedbackText: "", email: "", subLabel: "傳給創作者", subStatus: "",
+    cards: [], recordsOpen: false, started: false,
+  };
+  HKEY = "toolbook_seven_questions_history_v1";
+  TOOL = "七問自評卡";
+  KEYS = ["eng", "timing", "mono", "people", "dist", "dur", "secret"];
+  // [題名, 標題, 說明, 答案示例, 證據示例, 白話副題]
+  Q = {
+    eng: ["工程", "你做的東西，比顧客\n現在用的好在哪裡？",
+      "找出顧客現在最接近的替代品：可能是對手的產品，也可能是一張試算表或一個人手做法。答案寫你好在哪一點、好多少；證據寫你怎樣量出來。",
+      "例如：同一份預約表，我們兩分鐘排好，診所原本用電話和簿子要二十分鐘。",
+      "例如：上月坐在三間診所的櫃檯旁，逐個記錄排一個預約要多久。", "產品比替代品好多少"],
+    timing: ["時機", "為什麼選在現在開始？",
+      "寫一個現在已經具備、幾年前還沒有的條件，例如某樣成本降了、規例改了、顧客的習慣變了。如果有人早三年做同一件事會卡在哪裡，也可以寫進答案。",
+      "例如：診所前台大多換了平板，去年起病人也習慣在手機收提醒。",
+      "例如：問過的十二間診所裡，九間前台已經用平板。", "為什麼選在現在"],
+    mono: ["壟斷", "如果沒有你這家，\n顧客會改用什麼？",
+      "把顧客會改用的那些對手都算進來，估這群顧客一共有多少、其中大約有多少在用你。寫範圍和份額兩樣。",
+      "例如：會轉回電話預約或另外兩家預約平台；在本區小診所裡，我們大約佔一成。",
+      "例如：本區約八十間小診所，用我們的有八間，數字來自我們的客戶名單。", "在你和對手搶的那群顧客裡，你佔多少"],
+    people: ["人員", "誰在做這件事，\n他們為什麼願意做？",
+      "寫核心成員是誰、各自負責什麼，以及他們願意做這件事的理由。生意還沒開始，也照現在打算一起做的人寫。",
+      "例如：我管產品和銷售，另一位合夥人寫程式，我們都想把小診所的雜務減下來。",
+      "例如：我們兩人在上一份工作一起做過診所的系統，合作了三年。", "誰在做、為什麼願意做"],
+    dist: ["推廣", "有沒有一種方法，\n找到顧客、把產品賣出去？",
+      "寫一種你現在在用、試過或打算用的找顧客方法，以及每爭取到一個顧客大約要花多少成本。",
+      "例如：上門示範給診所經理看；每簽一間大約要上門兩次、每次半天，另加八百元車費和印刷。",
+      "例如：過去兩個月上門十四次，簽了五間，時間和開支都有記帳。", "怎樣找到顧客、把產品賣出去"],
+    dur: ["持久", "這門生意有什麼\n會隨時間變強？",
+      "寫一樣你手上已有、會隨時間變強的東西，例如用的人越多越好用，或顧客用得越久，換走時要重新搬的資料越多。",
+      "例如：診所用得越久，病人的預約紀錄都在我們這裡，換平台要重新輸入。",
+      "例如：已經用滿一年的四間診所，沒有一間停用。", "有什麼會隨時間變強"],
+    secret: ["秘密", "你看到了什麼，\n多數同行還沒看到？",
+      "寫一個你相信、但多數人不同意或沒注意到的判斷，以及你憑什麼這樣相信。暫時想不到，就寫你目前最接近的一個想法，來源選『猜的』。",
+      "例如：小診所最怕的是病人臨時不來，比起多接新症，他們更願意為減少缺席付錢。",
+      "例如：訪問過的十二位診所經理裡，有十位先講缺席的事。", "你看到、同行還沒看到的事"],
+  };
+  // 最後一步的例子：[動作, 會證明答錯的結果]
+  EX = {
+    eng: ["這兩週請五間診所用我們和原本的方法各排十個預約，逐個計時", "用我們的方法，平均排一個預約仍要十分鐘以上（原本約二十分鐘）"],
+    timing: ["這個月問二十間診所的前台，現在用什麼處理預約", "二十間裡少於一半用平板或電腦"],
+    mono: ["這兩週帶示範版上門見二十間沒用過我們的診所", "二十間裡少於三間說會轉用我們"],
+    people: ["這個月和合夥人把分工和最後決定權寫成一頁紙，兩人簽名", "寫到一半就有一項分工談不攏"],
+    dist: ["下個月只用上門示範，逐筆記下每簽一間花的時間和錢", "每簽一間的成本，高過一間診所頭三個月付的錢"],
+    dur: ["查一查已用滿一年的診所，今年有幾間續約", "四間裡有兩間或以上沒有續約"],
+    secret: ["這兩週問十位沒見過的診所經理，最想解決哪一件雜務", "十位裡少於一半先講病人缺席的事"],
+  };
+  SRC = { measured: "量過的", heard: "聽來的", guess: "猜的" };
+  SUB1 = { yes: "是", no: "否", solo: "沒有合夥人" };
+  SUB2 = { yes: "是", no: "否" };
+  SUB3 = { yes: "已寫清楚", no: "還沒有" };
+
+  componentDidMount() {
+    try { const raw = localStorage.getItem(this.HKEY); if (raw) { const a = JSON.parse(raw); if (Array.isArray(a)) this.setState({ cards: a.slice(0, 50) }); } } catch (_) {}
+  }
+  set(k, v) { this.setState({ [k]: v }); }
+  setIn(map, k, v) { this.setState({ [map]: Object.assign({}, this.state[map], { [k]: v }) }); }
+  // 步驟：0 開場；1 生意；2–8 七題；9 最弱一題；10 結果
+  qKeyAt(step) { return step >= 2 && step <= 8 ? this.KEYS[step - 2] : ""; }
+  val(map, k) { return ((this.state[map] || {})[k] || "").trim(); }
+  allGuess() { return this.KEYS.every(k => this.state.src[k] === "guess"); }
+  gateOk(step) {
+    const s = this.state;
+    if (step === 1) return !!s.biz.trim() && s.owner === "self";
+    const k = this.qKeyAt(step);
+    if (k) {
+      const base = !!this.val("ans", k) && !!this.val("ev", k) && !!s.src[k];
+      if (k === "people") return base && !!s.sub1 && !!s.sub2 && (s.sub1 === "solo" || !!s.sub3);
+      return base;
+    }
+    if (step === 9) return !!s.pick && !!s.act.trim() && !!s.wrong.trim();
+    return true;
+  }
+  gateText(step) {
+    const s = this.state;
+    if (step === 1) { if (s.owner === "other") return "這張卡只用在你自己的事業"; return "寫下這門生意，並選『我自己的事業』"; }
+    const k = this.qKeyAt(step);
+    if (k) { if (k === "people" && this.val("ans", k) && this.val("ev", k) && s.src[k]) return s.sub1 === "solo" ? "兩個小題都要選一個" : "三個小題都要選一個"; return "寫一句答案、一句證據，再選證據是怎麼來的"; }
+    if (step === 9) return this.allGuess() ? "選一題，寫下你要去找的證據和會改答案的結果" : "選最弱的一題，寫下動作和會證明你錯的結果";
+    return "";
+  }
+  scrollTop() { const st = document.querySelector(".stage"); if (st) st.scrollTop = 0; }
+  next() {
+    const s = this.state;
+    if (!this.gateOk(s.step)) return;
+    if (s.step === 0 && !s.started) { this.setState({ started: true }); if (typeof gtag === "function") gtag("event", "tool_start", { tool_name: this.TOOL }); }
+    const n = Math.min(10, s.step + 1);
+    if (n === 10) this.archive();
+    this.setState({ step: n });
+    this.scrollTop();
+  }
+  prev() { this.setState({ step: Math.max(0, this.state.step - 1) }); this.scrollTop(); }
+  trimEnd(t) { return (t || "").trim().replace(/[。．.]+$/, ""); }
+  actionText(allG, act, wrong, pickLabel) {
+    if (allG) return "先去找『" + pickLabel + "』的證據：我會" + this.trimEnd(act) + "；如果找到的是" + this.trimEnd(wrong) + "，這一題的答案就要改。";
+    return "我會" + this.trimEnd(act) + "；如果看到" + this.trimEnd(wrong) + "，就表示『" + pickLabel + "』這一題我答錯了。";
+  }
+  pickHead(allG, pickLabel) { return allG ? "七題都是猜的 · 先去找『" + pickLabel + "』的證據" : "最弱一題 · " + pickLabel; }
+  subsText() {
+    const s = this.state;
+    return "合夥人早已一起做過事：" + (this.SUB1[s.sub1] || "—") + "\n核心成員全職：" + (this.SUB2[s.sub2] || "—") + "\n最後決定權寫成文字：" + (s.sub1 === "solo" ? "不適用（只有一個人）" : (this.SUB3[s.sub3] || "—"));
+  }
+  verdict() {
+    const s = this.state; const p = this.Q[s.pick] ? this.Q[s.pick][0] : "—";
+    if (this.allGuess()) return ["還沒有結論：七題都是猜的", "七題的證據都還是推想，這張卡現在說不出哪一題最弱。先照你寫的去找『" + p + "』的第一份證據；有一題變成量過的或聽來的，再做一張新卡，那時候挑出的最弱一題才有根據。", true];
+    return ["先補『" + p + "』這一題", "照你寫的動作去做。看到你寫的那個答錯結果，就改這一題的答案；沒有看到，就把這一題的證據換成這次做的事，來源改成量過的（問回來的就標聽來的）。卡片存下後不能修改，要改就再做一張新卡，七題照新的情況重新填一次。做完這次動作、拿到新的證據，這一題就算補好，再從其餘六題裡挑下一題最弱的。這張卡不算總分：作者說一個嚴重的錯誤就足以令公司失敗，同一段又說只答好五六題或許也行，書裡沒有說幾題答錯可以接受，所以這張卡不設及格線，改成先補最弱的一題。", false];
+  }
+  archive() {
+    const s = this.state; const allG = this.allGuess();
+    const items = {};
+    this.KEYS.forEach(k => { items[k] = { ans: this.val("ans", k), ev: this.val("ev", k), src: s.src[k] || "" }; });
+    const pickLabel = this.Q[s.pick] ? this.Q[s.pick][0] : "";
+    const card = { id: "sq_" + Date.now().toString(36), createdAt: new Date().toISOString(),
+      biz: s.biz.trim(), items, sub1: s.sub1, sub2: s.sub2, sub3: s.sub1 === "solo" ? "" : s.sub3,
+      allGuess: allG, pick: s.pick, pickLabel, act: s.act.trim(), wrong: s.wrong.trim() };
+    const cards = [card, ...s.cards].slice(0, 50);
+    this.setState({ cards });
+    try { localStorage.setItem(this.HKEY, JSON.stringify(cards)); } catch (_) {}
+    if (typeof gtag === "function") gtag("event", "tool_complete", { tool_name: this.TOOL });
+  }
+  deleteCard(id) { const cards = this.state.cards.filter(c => c.id !== id); this.setState({ cards }); try { localStorage.setItem(this.HKEY, JSON.stringify(cards)); } catch (_) {} }
+  newCard() {
+    if (!window.confirm("開始一張新的卡片？這一張已存進紀錄簿，畫面上的內容會清掉。")) return;
+    this.setState({ step: 1, biz: "", owner: "", ans: {}, ev: {}, src: {}, sub1: "", sub2: "", sub3: "", pick: "", act: "", wrong: "" });
+    this.scrollTop();
+  }
+
+  cardText() {
+    const s = this.state; const v = this.verdict(); const allG = this.allGuess();
+    const p = this.Q[s.pick] ? this.Q[s.pick][0] : "—";
+    const lines = this.KEYS.map(k => this.Q[k][0] + "（" + (this.SRC[s.src[k]] || "—") + "）\n答案：" + (this.val("ans", k) || "—") + "\n證據：" + (this.val("ev", k) || "—") + (k === "people" ? "\n" + this.subsText() : ""));
+    return "七問自評卡\n\n這門生意：" + s.biz.trim() + "\n\n" + lines.join("\n\n") + "\n\n" + this.pickHead(allG, p) + "\n" + this.actionText(allG, s.act, s.wrong, p) + "\n\n" + v[0] + "\n" + v[1] + "\n\n這張卡只用在自己的事業，不用來事後替別人的成功或失敗打分。";
+  }
+  toast(msg) { this.setState({ toastOn: true, toastMsg: msg }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toastOn: false }), 1700); }
+  async copy() { try { await navigator.clipboard.writeText(this.cardText()); this.toast("已複製卡片文字"); } catch (_) { this.toast("瀏覽器未允許複製"); } }
+  async share() { try { if (navigator.share) await navigator.share({ title: "我的七問自評卡", text: this.cardText() }); else { await navigator.clipboard.writeText(this.cardText()); this.toast("已複製，可貼到其他地方"); } } catch (_) {} }
+  rate(v) { if (typeof gtag === "function") gtag("event", "tool_feedback", { tool_name: this.TOOL, helped: v }); this.setState({ subStatus: "已收到你的回饋，謝謝 ✓" }); }
+  onSubmitFeedback(e) { e.preventDefault(); var self = this; var fd = new FormData(); fd.append("email", this.state.email || ""); fd.append("message", this.state.feedbackText || ""); fd.append("tool", this.TOOL); fd.append("_subject", "Toolbook 工具回饋 · " + this.TOOL); fd.append("submission_type", "工具完成後回饋"); this.setState({ subLabel: "傳送中…", subStatus: "" }); fetch("https://formspree.io/f/mlgkgveq", { method: "POST", body: fd, headers: { Accept: "application/json" } }).then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function () { self.setState({ subLabel: "已送出", subStatus: "已傳給創作者 ✓" }); }).catch(function () { self.setState({ subLabel: "傳給創作者", subStatus: "送出失敗，請稍後再試" }); }); }
+  async saveImage() {
+    const s = this.state; const v = this.verdict(); const allG = this.allGuess();
+    const p = this.Q[s.pick] ? this.Q[s.pick][0] : "—";
+    const blocks = [{ k: "這門生意", v: s.biz.trim() || "—", serif: true }];
+    this.KEYS.forEach(k => blocks.push({ k: this.Q[k][0] + "（" + (this.SRC[s.src[k]] || "—") + "）", v: (this.val("ans", k) || "—") + "\n證據：" + (this.val("ev", k) || "—") + (k === "people" ? "\n" + this.subsText() : "") }));
+    blocks.push({ k: this.pickHead(allG, p), v: this.actionText(allG, s.act, s.wrong, p), big: true });
+    blocks.push({ k: "現在能拿來做什麼", v: v[0] });
+    try { const m = await import("./toolbook-card.js"); const ok = await m.downloadCardPNG({ title: "七問自評卡", sub: "SEVEN QUESTIONS · Nº 25", filename: "七問自評卡-Toolbook", mantra: "每題寫證據，標清楚來源，先補最弱的一題。", edition: "Toolbook · MMXXVI", blocks }); this.toast(ok ? "卡片圖片已儲存" : "圖片產生失敗"); } catch (_) { this.toast("圖片產生失敗"); }
+  }
+
+  optStyle(on) { return { bd: on ? "#9c5b3f" : "#e3ddd0", bg: on ? "rgba(156,91,63,.06)" : "#fbf9f4", fg: on ? "#9c5b3f" : "#241f18" }; }
+  opts(map, cur, onPick) { return Object.keys(map).map(k => Object.assign({ label: map[k], onClick: () => onPick(k) }, this.optStyle(cur === k))); }
+  tagColor(src) { return src === "guess" ? "#a6552f" : src ? "#5f7a52" : "#938a78"; }
+  renderVals() {
+    const s = this.state, step = s.step;
+    const dots = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => ({ w: n === step ? "14px" : "5px", bg: n === step ? "#9c5b3f" : "#e3ddd0" }));
+    const showGate = step >= 1 && step <= 9;
+    const gateBad = showGate && !this.gateOk(step);
+    const allG = this.allGuess();
+    const k = this.qKeyAt(step); const q = k ? this.Q[k] : null;
+    const ownerOpts = [["self", "我自己的事業", "正在做，或打算開始做的生意。"], ["other", "別人的公司", "已經成功或失敗、想拿來分析的公司。選這一項，下面會說明這張卡為什麼不適用。"]].map(([key, l, d]) => Object.assign({ label: l, desc: d, onClick: () => this.set("owner", key) }, this.optStyle(s.owner === key)));
+    const srcOpts = k ? this.opts(this.SRC, s.src[k], v => this.setIn("src", k, v)) : [];
+    const pickOpts = this.KEYS.map(key => Object.assign({ label: this.Q[key][0], tag: this.SRC[s.src[key]] || "", tagColor: this.tagColor(s.src[key]), desc: this.val("ans", key) || "（沒有填）", onClick: () => this.set("pick", key) }, this.optStyle(s.pick === key)));
+    const pLabel = this.Q[s.pick] ? this.Q[s.pick][0] : "—";
+    const cardRows = this.KEYS.map(key => ({ label: this.Q[key][0], labelColor: s.pick === key && !allG ? "#9c5b3f" : "#938a78", tag: this.SRC[s.src[key]] || "—", tagColor: this.tagColor(s.src[key]),
+      ans: this.val("ans", key) || "—", ev: this.val("ev", key) || "—", hasSubs: key === "people", subs: key === "people" ? this.subsText() : "" }));
+    const cards = s.cards.map((c, n) => ({
+      idx: s.cards.length - n, date: new Date(c.createdAt).toLocaleDateString("zh-HK", { year: "numeric", month: "2-digit", day: "2-digit" }),
+      biz: c.biz || "—", head: this.pickHead(!!c.allGuess, c.pickLabel || "—"), action: this.actionText(!!c.allGuess, c.act, c.wrong, c.pickLabel || "—"),
+      onDel: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.deleteCard(c.id); },
+    }));
+    const v = this.verdict(); const warn = v[2];
+    return {
+      dots, backColor: step === 0 ? "transparent" : "#938a78", onBack: () => this.prev(),
+      s0: step === 0, s1: step === 1, sQ: !!k, sPick: step === 9, sDone: step === 10,
+      biz: s.biz, onBiz: e => this.set("biz", e.target.value), ownerOpts, ownerOther: s.owner === "other",
+      qEyebrow: k ? "第 " + (step - 1) + " 題，共 7 題 · " + q[0] : "",
+      qTitle: q ? q[1] : "", qHint: q ? q[2] : "", qAnsPh: q ? q[3] : "", qEvPh: q ? q[4] : "",
+      qAns: k ? (s.ans[k] || "") : "", onQAns: e => this.setIn("ans", k, e.target.value),
+      qEv: k ? (s.ev[k] || "") : "", onQEv: e => this.setIn("ev", k, e.target.value),
+      srcOpts, isEng: k === "eng", isMono: k === "mono", isPeople: k === "people", isDist: k === "dist", isSecret: k === "secret",
+      sub1Opts: this.opts(this.SUB1, s.sub1, v2 => this.set("sub1", v2)), sub2Opts: this.opts(this.SUB2, s.sub2, v2 => this.set("sub2", v2)), sub3Opts: this.opts(this.SUB3, s.sub3, v2 => this.set("sub3", v2)), showSub3: s.sub1 !== "solo", subHead: s.sub1 === "solo" ? "再答兩個小題" : "再答三個小題", soloSub3: s.sub1 === "solo",
+      pickEyebrow: allG ? "先去找證據" : "最弱一題",
+      pickTitle: allG ? "七題都標了『猜的』，\n先去找哪一題的證據？" : "哪一題最弱？",
+      pickHint: allG ? "每一題都還沒有證據，現在挑最弱一題沒有根據。選一題，寫下你要怎樣找到第一份證據。" : "選你最沒把握的一題。標著『猜的』、或證據只有一個人說過的，通常就是最弱的一題。只挑一題先處理。",
+      pickOpts, wrongLabel: allG ? "找到什麼，就表示這一題的答案要改" : "如果看到……，就表示這一題我答錯了", actLabel: allG ? "我會這樣找證據……（寫一個具體動作，有時間和對象）" : "我會……（寫一個具體動作，有時間和對象）",
+      actPh: this.EX[s.pick] ? "例如：" + this.EX[s.pick][0] : "先選一題，這裡會出現對應的例子", wrongPh: this.EX[s.pick] ? "例如：" + this.EX[s.pick][1] : "先選一題，這裡會出現對應的例子",
+      act: s.act, onAct: e => this.set("act", e.target.value), wrong: s.wrong, onWrong: e => this.set("wrong", e.target.value),
+      cardBiz: s.biz.trim() || "—", cardRows, cardPickHead: this.pickHead(allG, pLabel), cardAction: this.actionText(allG, s.act, s.wrong, pLabel),
+      verdictTitle: v[0], verdictBody: v[1],
+      cardBd: warn ? "#cd9a86" : "#cec6b4", cardBg: warn ? "#f6efe9" : "#f3efe7", cardAccent: warn ? "#a6552f" : "#9c5b3f",
+      onCopy: () => this.copy(), onShare: () => this.share(), onSaveImage: () => this.saveImage(), onHome: () => { window.location.href = "founders.html"; },
+      feedbackText: s.feedbackText, email: s.email, subLabel: s.subLabel, subStatus: s.subStatus,
+      onFeedbackText: e => this.set("feedbackText", e.target.value), onEmail: e => this.set("email", e.target.value), onSubmitFeedback: e => this.onSubmitFeedback(e), onRateYes: () => this.rate("yes"), onRateMid: () => this.rate("half"), onRateNo: () => this.rate("no"),
+      showGate, gateMsg: gateBad ? this.gateText(step) : "",
+      onNext: step === 10 ? () => this.newCard() : () => this.next(),
+      nextLabel: step === 0 ? "開始" : step === 9 ? "生成自評卡" : step === 10 ? "再做一張新的卡片" : "下一步",
+      nextDisabled: gateBad ? "disabled" : "", nextOp: gateBad ? ".5" : "1", nextBg: gateBad ? "#cbb9ac" : "#9c5b3f",
+      toastOn: s.toastOn, toastMsg: s.toastMsg,
+      cards, recordsCount: s.cards.length, hasCards: s.cards.length > 0, noCards: s.cards.length === 0,
+      showRecordsBtn: (step === 0 || step === 10) && s.cards.length > 0,
+      onOpenRecords: () => this.set("recordsOpen", true),
+      recordsOpen: s.recordsOpen, onCloseRecords: () => this.set("recordsOpen", false), stop: e => e.stopPropagation(),
+    };
+  }
+}
+</script>
+</body>
+</html>
