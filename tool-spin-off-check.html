@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 測試流量開關：?qa=1 起、?qa=0 還原 */(function(){try{var s=location.search,k="toolbook_qa";if(/[?&]qa=1(&|$)/.test(s))localStorage.setItem(k,"1");if(/[?&]qa=0(&|$)/.test(s))localStorage.removeItem(k);if(localStorage.getItem(k)==="1")window["ga-disable-G-CKM6MRRVBM"]=true;}catch(e){}})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CKM6MRRVBM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CKM6MRRVBM');</script>
+<script src="./support.js"></script>
+<!-- toolbook-icons -->
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-f.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f3efe7">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="fonts.css?v=2">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#e9e3d6;color:#241f18;font-family:-apple-system,"PingFang TC","PingFang SC",sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;}
+  a{color:#9c5b3f;text-decoration:none;transition:.18s;}
+  a:hover{color:#7a4530;}
+  input,textarea,button{font-family:inherit;}
+  input::placeholder,textarea::placeholder{color:#b9b09a;}
+  textarea:focus,input:focus{outline:none;border-color:#9c5b3f!important;box-shadow:0 0 0 2px rgba(156,91,63,.08);}
+  .stage::-webkit-scrollbar{width:0;}
+  ::selection{background:rgba(156,91,63,.15);}
+  .lb{display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:16px 0 7px;}
+  .in{width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:12px 15px;font-size:14.5px;color:#241f18;}
+  .ta{width:100%;min-height:70px;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:12px 15px;font-size:14.5px;color:#241f18;line-height:1.7;resize:vertical;}
+  .eyebrow{font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;}
+  .h2{font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;}
+  .sub{color:#938a78;font-size:13px;margin-bottom:8px;}
+  .note{border-left:2px solid #cec6b4;padding:12px 0 12px 16px;margin-top:16px;color:#554d40;font-family:'EB Garamond','Noto Serif TC',serif;font-size:14px;line-height:1.9;}
+  .intro{text-align:left;border-left:2px solid #cec6b4;padding:10px 0 10px 14px;margin-top:16px;color:#554d40;font-size:12.5px;line-height:1.85;}
+  .warn{border-left:2px solid #9c6b52;background:#f6efe9;padding:12px 15px;margin-top:12px;border-radius:0 3px 3px 0;color:#554d40;font-size:13px;line-height:1.8;}
+  .k{font-size:9px;letter-spacing:2.3px;text-transform:uppercase;color:#938a78;margin:14px 0 4px;}
+  .v{font-size:13.5px;line-height:1.75;color:#554d40;white-space:pre-wrap;}
+  .act{border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:12px;font-size:13px;cursor:pointer;}
+</style>
+</helmet>
+<div style="position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:26px 18px;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E&quot;);background-color:#e9e3d6;">
+
+  <div style="width:min(440px,100%);height:min(860px,94vh);display:flex;flex-direction:column;background:#fbf9f4;border:1px solid #cec6b4;border-radius:8px;box-shadow:0 20px 60px rgba(36,31,24,.16);overflow:hidden;position:relative;">
+
+    <div style="flex:none;height:52px;display:flex;align-items:center;padding:0 20px;position:relative;border-bottom:1px solid #efe9dd;">
+      <span onClick="{{ onBack }}" style="font-size:24px;line-height:1;width:24px;cursor:pointer;color:{{ backColor }};">‹</span>
+      <div style="position:absolute;left:0;right:0;display:flex;gap:6px;justify-content:center;pointer-events:none;">
+        <sc-for list="{{ dots }}" as="d" hint-placeholder-count="6">
+          <span style="height:5px;border-radius:3px;transition:.3s;width:{{ d.w }};background:{{ d.bg }};"></span>
+        </sc-for>
+      </div>
+      <a href="founders.html" style="margin-left:auto;color:#938a78;font-size:16px;line-height:1;" title="回創業卷">✕</a>
+    </div>
+
+    <div class="stage" style="flex:1;overflow-y:auto;padding:22px 26px 8px;">
+
+      <sc-if value="{{ s0 }}">
+        <div style="display:flex;flex-direction:column;justify-content:center;min-height:100%;text-align:center;padding:20px 0;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:30px;color:#9c5b3f;margin-bottom:20px;">❦</div>
+          <div class="eyebrow">工具 Nº 24 · 分拆檢查</div>
+          <h1 style="font-family:'Noto Serif TC',serif;font-size:27px;font-weight:600;line-height:1.7;letter-spacing:.5px;">要把新業務分出去做之前，<br />先看條件齊不齊</h1>
+          <p style="color:#938a78;font-size:13.5px;line-height:1.9;margin-top:18px;">公司裡有一項新業務，利潤比現有產品低，或者市場還小，大家在討論要不要另外成立小組、分出去做。這張卡先判斷該不該分，再問三件事：預算由誰批、哪位高層親自負責、最遲哪天學不到就停。<br />答案只存在這部裝置。</p>
+          <div class="intro"><b>前幾題就可能叫你別分。</b>新業務賣給現有客戶、直接替換現有產品，利潤也差不多的話，留在原部門做，結果不比分出去差。</div>
+          <div class="intro"><b>條件齊了也不保證成功。</b>這張卡檢查的是研究裡成功率較高的那種安排；技術本身進步得太慢的話，組織怎麼安排都救不回來。</div>
+          <div onClick="{{ onOpenExample }}" style="margin-top:20px;color:#9c5b3f;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;">看一個做完的例子 →</div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ s1 }}">
+        <div class="eyebrow">Step 01 · 適用對象</div>
+        <h2 class="h2">你的公司裡，<br />有現有業務和批錢的流程嗎？</h2>
+        <p class="sub">這張卡假設你的公司已經有：賣得好的現有產品、原本負責的部門、一套決定錢給誰的流程。</p>
+        <sc-for list="{{ ctxOpts }}" as="t" hint-placeholder-count="2">
+          <div onClick="{{ t.onClick }}" style="border:1px solid {{ t.bd }};background:{{ t.bg }};border-radius:4px;padding:12px 15px;margin-top:8px;cursor:pointer;">
+            <div style="font-size:14.5px;color:{{ t.fg }};margin-bottom:1px;">{{ t.label }}</div>
+            <div style="font-size:12px;color:#938a78;line-height:1.55;">{{ t.desc }}</div>
+          </div>
+        </sc-for>
+        <sc-if value="{{ isParent }}">
+          <label class="lb">這項新業務叫什麼</label>
+          <input class="in" value="{{ biz }}" onInput="{{ onBiz }}" maxlength="40" placeholder="例如：給小型診所用的簡易檢驗機" />
+        </sc-if>
+      </sc-if>
+
+      <sc-if value="{{ s2 }}">
+        <div class="eyebrow">Step 02 · 先看買家</div>
+        <h2 class="h2">誰會買它？<br />它會直接替換現有產品嗎？</h2>
+        <p class="sub">一項研究發現，新產品賣給同一群客戶、直接替換現有產品時，交給原部門做，結果和分出去一樣好。下一步再看利潤率和市場。</p>
+        <label class="lb">誰會買它</label>
+        <sc-for list="{{ buyerOpts }}" as="t" hint-placeholder-count="3">
+          <div onClick="{{ t.onClick }}" style="border:1px solid {{ t.bd }};background:{{ t.bg }};border-radius:4px;padding:11px 15px;margin-top:8px;cursor:pointer;font-size:14.5px;color:{{ t.fg }};">{{ t.label }}</div>
+        </sc-for>
+        <label class="lb">它會直接替換現有的某項產品嗎</label>
+        <sc-for list="{{ replaceOpts }}" as="t" hint-placeholder-count="3">
+          <div onClick="{{ t.onClick }}" style="border:1px solid {{ t.bd }};background:{{ t.bg }};border-radius:4px;padding:11px 15px;margin-top:8px;cursor:pointer;font-size:14.5px;color:{{ t.fg }};">{{ t.label }}</div>
+        </sc-for>
+      </sc-if>
+
+      <sc-if value="{{ s3 }}">
+        <div class="eyebrow">Step 03 · 利潤率與市場</div>
+        <h2 class="h2">按公司現在的標準，<br />它的利潤和市場過得了關嗎？</h2>
+        <p class="sub">書裡只在兩種情況主張另外成立組織：利潤率低得多，或市場小到公司不會花力氣。</p>
+        <label class="lb">它的利潤率，和現有產品比</label>
+        <sc-for list="{{ marginOpts }}" as="t" hint-placeholder-count="3">
+          <div onClick="{{ t.onClick }}" style="border:1px solid {{ t.bd }};background:{{ t.bg }};border-radius:4px;padding:11px 15px;margin-top:8px;cursor:pointer;font-size:14.5px;color:{{ t.fg }};">{{ t.label }}</div>
+        </sc-for>
+        <label class="lb">它的市場，公司幾年內會重視嗎</label>
+        <sc-for list="{{ marketOpts }}" as="t" hint-placeholder-count="3">
+          <div onClick="{{ t.onClick }}" style="border:1px solid {{ t.bd }};background:{{ t.bg }};border-radius:4px;padding:11px 15px;margin-top:8px;cursor:pointer;font-size:14.5px;color:{{ t.fg }};">{{ t.label }}</div>
+        </sc-for>
+        <sc-if value="{{ showStayHint }}">
+          <div class="warn">照你的答案，這項新業務留在原部門做就可以。按下一步會直接出結果。</div>
+        </sc-if>
+      </sc-if>
+
+      <sc-if value="{{ s4 }}">
+        <div class="eyebrow">Step 04 · 預算由誰批</div>
+        <h2 class="h2">它的預算，<br />由誰批、用什麼標準批？</h2>
+        <p class="sub">只要它還要和現有產品比利潤率和成長，分不分出去，預算多半會一年比一年少。這裡寫你打算分出去之後怎麼安排；還沒定的話，兩格空著，最下面選『還沒定』。</p>
+        <label class="lb">批預算的人（寫職位或名字）</label>
+        <input class="in" value="{{ approver }}" onInput="{{ onApprover }}" maxlength="60" placeholder="例如：集團營運長" />
+        <label class="lb">用什麼標準批</label>
+        <textarea class="ta" value="{{ criteria }}" onInput="{{ onCriteria }}" maxlength="200" placeholder="例如：頭兩年看有沒有找到願意付錢的客戶，不看毛利率"></textarea>
+        <label class="lb">審核的標準，和現有產品一樣嗎</label>
+        <sc-for list="{{ budgetOpts }}" as="t" hint-placeholder-count="3">
+          <div onClick="{{ t.onClick }}" style="border:1px solid {{ t.bd }};background:{{ t.bg }};border-radius:4px;padding:12px 15px;margin-top:8px;cursor:pointer;">
+            <div style="font-size:14.5px;color:{{ t.fg }};margin-bottom:1px;">{{ t.label }}</div>
+            <div style="font-size:12px;color:#938a78;line-height:1.55;">{{ t.desc }}</div>
+          </div>
+        </sc-for>
+      </sc-if>
+
+      <sc-if value="{{ s5 }}">
+        <div class="eyebrow">Step 05 · 哪一位高層</div>
+        <h2 class="h2">哪一位高層<br />親自負責它？</h2>
+        <p class="sub">要有權批錢、有權改規矩的人；不看職稱，部門主管有這兩項權力也算。只是掛名、把事情交給別人之後不再過問，不算。你自己就是這個人的話，寫自己。</p>
+        <label class="lb">名字或職位</label>
+        <input class="in" value="{{ exec }}" onInput="{{ onExec }}" maxlength="60" placeholder="例如：陳總經理" />
+        <label class="lb">這位高層會出席哪些檢討</label>
+        <textarea class="ta" value="{{ execMeet }}" onInput="{{ onExecMeet }}" maxlength="200" placeholder="例如：每月的新業務檢討會，每季的預算會"></textarea>
+        <label class="lb">這位高層有權改哪些規矩</label>
+        <textarea class="ta" value="{{ execPower }}" onInput="{{ onExecPower }}" maxlength="200" placeholder="例如：可以讓新業務不用公司的定價規則，可以自己招人"></textarea>
+        <div onClick="{{ onToggleNoExec }}" style="display:flex;gap:10px;align-items:flex-start;margin-top:14px;cursor:pointer;">
+          <span style="flex:none;width:18px;height:18px;border:1px solid {{ noExecBd }};background:{{ noExecBg }};border-radius:3px;color:#fbf9f4;font-size:12px;line-height:16px;text-align:center;">{{ noExecMark }}</span>
+          <span style="font-size:13px;color:#554d40;line-height:1.6;">還寫不出名字</span>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ s6 }}">
+        <div class="eyebrow">Step 06 · 學不到就停</div>
+        <h2 class="h2">最想先學到什麼，<br />最遲哪天學不到就停？</h2>
+        <p class="sub">到期還沒學到答案，或技術、成本進步明顯比預期慢，就停下來，重新決定要不要繼續投錢。</p>
+        <label class="lb">最想先學到的一件事</label>
+        <textarea class="ta" value="{{ learn }}" onInput="{{ onLearn }}" maxlength="200" placeholder="例如：小型診所願不願意為一台簡易檢驗機付三萬元"></textarea>
+        <label class="lb">最遲哪一天要知道</label>
+        <input class="in" type="date" value="{{ deadline }}" onInput="{{ onDeadline }}" />
+        <label class="lb">技術或成本進步的預期（每次檢討都更新）</label>
+        <p class="sub" style="margin-top:2px;">新產品不是新技術、只是精簡規格的話，寫成本或規格每年要改善多少。</p>
+        <textarea class="ta" value="{{ techExp }}" onInput="{{ onTechExp }}" maxlength="200" placeholder="例如：檢驗時間現在 30 分鐘，預計每年縮短 5 分鐘，依據是過去兩代樣機的測試；或每台成本每年降一成"></textarea>
+        <div class="note">這三格沒寫齊，結果不會出現『可以分』。分出去的業務，失敗常常不在組織，在技術或成本進步得不夠快；把預期寫下來，到期才有東西可以對照。</div>
+      </sc-if>
+
+      <sc-if value="{{ s7 }}">
+        <div style="text-align:center;font-family:'Noto Serif TC',serif;font-size:10px;letter-spacing:5px;text-transform:uppercase;color:#938a78;margin:4px 0 14px;">你的分拆檢查卡</div>
+
+        <div style="position:relative;border:1px solid #cec6b4;border-radius:3px;padding:28px 22px 22px;background:#f3efe7;box-shadow:inset 0 0 0 5px #fbf9f4,inset 0 0 0 6px #cec6b4;">
+          <div style="text-align:center;font-family:'Noto Serif TC',serif;font-size:22px;color:#9c5b3f;">❦</div>
+          <div style="text-align:center;font-family:'Noto Serif TC',serif;font-size:15px;letter-spacing:4px;padding-left:4px;margin-top:4px;">分 出 去 之 前 的 檢 查</div>
+          <div style="text-align:center;font-size:8.5px;letter-spacing:3px;color:#938a78;text-transform:uppercase;margin-top:5px;">Spin-off Check · 創業卷</div>
+          <div style="width:30px;height:1px;background:#9c5b3f;opacity:.6;margin:16px auto 18px;"></div>
+          <div style="font-family:'Noto Serif TC',serif;font-size:17px;line-height:1.5;white-space:pre-wrap;">{{ cBiz }}</div>
+          <div style="font-size:12.5px;color:#938a78;">{{ cDay }}</div>
+          <div style="font-family:'Noto Serif TC',serif;font-size:20px;color:{{ recColor }};margin-top:12px;">{{ recTitle }}</div>
+          <div class="v" style="font-size:13px;">{{ recBody }}</div>
+          <sc-if value="{{ hasMissing }}">
+            <div class="k">還缺的</div><div class="v" style="color:#a6552f;">{{ cMissing }}</div>
+          </sc-if>
+
+          <div class="k">買家與利潤</div><div class="v">{{ cBuyer }}</div>
+          <sc-if value="{{ notStay }}">
+            <div class="k">預算</div><div class="v">{{ cBudget }}</div>
+            <div class="k">親自負責的高層</div><div class="v">{{ cExec }}</div>
+            <div class="k">學不到就停</div><div class="v">{{ cStop }}</div>
+            <div style="text-align:center;font-size:11.5px;color:#938a78;line-height:1.7;margin-top:16px;">條件齊了能提高成功的機會，不保證成功。</div>
+          </sc-if>
+          <div style="text-align:center;font-size:8px;letter-spacing:2px;color:#938a78;text-transform:uppercase;margin-top:10px;">Toolbook · MMXXVI</div>
+        </div>
+
+        <sc-if value="{{ isGo }}">
+          <div class="warn" style="margin-top:14px;"><b style="color:#9c6b52;">負責的高層要當面確認這張卡。</b>名字寫得出來，不等於{{ execName }}真的會出席檢討、會動用權限改規矩。請對方看過卡上寫的檢討和權限，當面說好；負責的人是你自己的話，把要出席的檢討先排進行事曆。</div>
+          <div class="warn"><b style="color:#9c6b52;">{{ deadlineText }}到了，對照技術或成本進步的預期。</b>研究過的一家公司把微型燃氣渦輪業務設成獨立公司，幾年後賣掉；學者指出問題在技術的效率和成本改良得太慢。組織安排管的是錢和決策怎樣流動，技術或成本進步夠不夠快要另外追。</div>
+          <div class="warn"><b style="color:#9c6b52;">作者 2015 年自己的說法：</b>在高層保護下另設獨立部門去做，有時有效，有時無效。</div>
+        </sc-if>
+        <sc-if value="{{ isFix }}">
+          <div class="warn" style="margin-top:14px;"><b style="color:#9c6b52;">為什麼要先補。</b>一項追蹤 35 個突破性新產品的研究，把組織方式分成四類：交給原本各部門做的 7 個，論文寫達標的佔 25%（7 個的 25% 不是整數，論文沒有交代怎麼算；這裡只拿它看出這一類遠不如最後一類）；留在原組織、要跟原部門搶資源的跨部門小組 9 個，沒有一個達標；完全獨立、沒有高層支撐的小組 4 個，也沒有一個達標；結構分開、同時由高層統一管理的 15 個，九成以上達標。達標由研究者判斷，學到市場或技術知識也算，所以九成只能當趨勢看，不是精確的成功率。只有一種例外：新產品直接替換舊產品、賣給同一群客戶時，交給原部門做和分開管理一樣好；這張卡前幾題篩的就是這種情況。</div>
+        </sc-if>
+        <sc-if value="{{ isStay }}">
+          <div class="warn" style="margin-top:14px;"><b style="color:#9c6b52;">留在原部門，照原本的流程拿資源。</b>之後判斷改變了，例如發現要大幅降價才賣得動，或市場比原本以為的小，再做一次這張卡。</div>
+        </sc-if>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px;">
+          <button class="act" onClick="{{ onSaveImage }}">儲存為圖片</button>
+          <button class="act" onClick="{{ onCopy }}">複製文字</button>
+          <button class="act" onClick="{{ onShare }}">分享這張</button>
+        </div>
+
+        <div style="border:1px solid #cec6b4;border-radius:4px;background:#fff;padding:20px;margin-top:24px;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#938a78;margin-bottom:8px;">還在判斷要不要理一個對手</div>
+          <p style="color:#554d40;font-size:13.5px;line-height:1.8;font-family:'EB Garamond','Noto Serif TC',serif;">新業務是為了回應一個從低端切入的對手的話，可以先用<a href="tool-disruption-evidence.html">破壞性威脅證據盤點卡</a>，把看到的特徵、改良速度和你們遲疑的理由寫下來。</p>
+        </div>
+
+        <div style="border-top:1px solid #e3ddd0;margin-top:24px;padding-top:22px;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:16px;font-weight:600;margin-bottom:10px;">這個工具對你有用嗎？</div>
+          <div style="display:flex;gap:8px;">
+            <button onClick="{{ onRateYes }}" style="flex:1;border:1px solid #cec6b4;background:#fff;color:#9c5b3f;border-radius:2px;padding:11px 0;font-size:14px;cursor:pointer;">有用</button>
+            <button onClick="{{ onRateMid }}" style="flex:1;border:1px solid #cec6b4;background:#fff;color:#9c5b3f;border-radius:2px;padding:11px 0;font-size:14px;cursor:pointer;">還好</button>
+            <button onClick="{{ onRateNo }}" style="flex:1;border:1px solid #cec6b4;background:#fff;color:#9c5b3f;border-radius:2px;padding:11px 0;font-size:14px;cursor:pointer;">沒用</button>
+          </div>
+          <div style="min-height:16px;text-align:center;color:#9c5b3f;font-size:11px;margin:8px 0 16px;">{{ subStatus }}</div>
+          <p style="font-size:12px;color:#b9b09a;margin-bottom:8px;line-height:1.7;">想多說一句，或留 Email 收新工具上線通知？以下都可留空。</p>
+          <form onSubmit="{{ onSubmitFeedback }}">
+            <textarea value="{{ feedbackText }}" onInput="{{ onFeedbackText }}" maxlength="500" placeholder="你希望下一個工具處理什麼？" style="width:100%;min-height:64px;border:1px solid #cec6b4;background:#fff;border-radius:2px;padding:12px 14px;font-size:14px;color:#241f18;line-height:1.7;resize:vertical;outline:none;margin-bottom:8px;"></textarea>
+            <div style="display:flex;gap:8px;">
+              <input value="{{ email }}" onInput="{{ onEmail }}" type="email" placeholder="你的 Email（可留空）" style="flex:1;min-width:0;border:1px solid #cec6b4;background:#fff;border-radius:2px;padding:12px 14px;font-size:14px;color:#241f18;outline:none;" />
+              <button type="submit" style="border:none;background:#9c5b3f;color:#fbf9f4;border-radius:2px;padding:0 20px;font-size:13px;letter-spacing:1px;cursor:pointer;white-space:nowrap;">{{ subLabel }}</button>
+            </div>
+          </form>
+          <p style="font-size:11px;color:#b9b09a;line-height:1.7;margin-top:10px;">這張卡啟發自《The Innovator's Dilemma 創新的兩難》第 8 章：什麼時候要另外成立組織、預算要脫離公司平常的流程、執行長要親自參與。卡上的判斷順序和三個問題是我的整理，加入了 O'Reilly 與 Tushman（2004）的研究，以及 Bergek 等（2013）和本書作者與人合寫的文章（Christensen 等，2015）的查證，書裡沒有寫成這樣的步驟。方法是否適合你，請自行判斷。<a href="article-spin-off-conditions.html">條件和證據的來歷，見〈把破壞性業務分出去：書裡的條件和後來的證據〉→</a></p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ s8 }}">
+        <div class="eyebrow">這張卡不適用</div>
+        <h2 class="h2">公司還沒分部門的話，<br />這張卡的前提不存在</h2>
+        <p style="color:#554d40;font-size:14px;line-height:1.9;margin-top:8px;">這張卡處理的是大公司裡的一個難題：新業務利潤低、市場小，在公司批錢的流程裡永遠排在後面。公司還小、新舊業務由同一批人做、用同一本帳時，就算有現有客戶要顧，也沒有原部門和另一套批錢流程可以分開，這張卡的問題大多答不出來。</p>
+        <div style="border:1px solid #cec6b4;border-radius:4px;background:#fff;padding:16px 18px;margin-top:18px;">
+          <p style="color:#554d40;font-size:13.5px;line-height:1.8;">你的團隊如果已經有一條賣得好的產品，想判斷要不要盯住一個從低端切入的對手，可以用<a href="tool-disruption-evidence.html">破壞性威脅證據盤點卡 →</a></p>
+          <p style="color:#554d40;font-size:13.5px;line-height:1.8;margin-top:10px;">想知道大公司為什麼常常不跟進新進的一方，可以讀<a href="article-early-signs.html">〈判斷破壞性威脅，事前能看到哪一半〉→</a></p>
+        </div>
+      </sc-if>
+
+    </div>
+
+    <div style="flex:none;padding:12px 26px 22px;background:linear-gradient(transparent,#fbf9f4 30%);">
+      <sc-if value="{{ showGate }}">
+        <div style="text-align:center;font-size:11px;color:#938a78;margin-bottom:8px;height:15px;letter-spacing:.5px;">{{ gateMsg }}</div>
+      </sc-if>
+      <button onClick="{{ onNext }}" disabled="{{ nextDisabled }}" style="display:block;width:100%;border:none;background:{{ nextBg }};color:#fbf9f4;border-radius:2px;padding:15px;font-size:15px;font-weight:600;letter-spacing:1px;cursor:pointer;opacity:{{ nextOp }};">{{ nextLabel }}</button>
+      <sc-if value="{{ showHomeBtn }}">
+        <button onClick="{{ onHome }}" style="display:block;width:100%;border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:12px;font-size:13px;letter-spacing:1px;cursor:pointer;margin-top:8px;">返回主頁</button>
+      </sc-if>
+      <sc-if value="{{ showRecordsBtn }}">
+        <button onClick="{{ onOpenRecords }}" style="display:block;width:100%;border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:12px;font-size:13px;letter-spacing:1px;cursor:pointer;margin-top:8px;">查看檢查紀錄（{{ recordsCount }}）</button>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{ toastOn }}">
+      <div style="position:absolute;bottom:96px;left:50%;transform:translateX(-50%);background:#241f18;color:#fbf9f4;padding:10px 18px;border-radius:3px;font-size:12px;letter-spacing:.5px;white-space:nowrap;">{{ toastMsg }}</div>
+    </sc-if>
+
+  </div>
+
+  <sc-if value="{{ exampleOpen }}">
+    <div onClick="{{ onCloseExample }}" style="position:fixed;inset:0;z-index:30;background:rgba(36,31,24,.4);display:flex;justify-content:center;">
+      <div onClick="{{ stop }}" style="width:min(440px,100%);height:100%;background:#f3efe7;padding:22px 24px 34px;overflow-y:auto;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;white-space:nowrap;">一個做完的例子</div>
+          <span onClick="{{ onCloseExample }}" style="color:#938a78;font-size:22px;cursor:pointer;">✕</span>
+        </div>
+        <p style="font-size:12.5px;color:#938a78;margin-bottom:18px;line-height:1.75;">假設一家賣醫院用大型檢驗儀器的公司，想做一台給小型診所用的簡易檢驗機。小機器售價只有大機器的十分之一，毛利率估計只有一半。以下是虛構的例子。</p>
+        <div style="border:1px solid #cec6b4;border-radius:3px;padding:20px 18px;background:#f3efe7;box-shadow:inset 0 0 0 5px #f3efe7,inset 0 0 0 6px #cec6b4;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:18px;color:#9c5b3f;">先補齊條件再分</div>
+          <div class="k">還缺的</div><div class="v" style="color:#a6552f;">審核標準和現有產品一樣：先換掉標準，再分出去。</div>
+          <div class="k">買家與利潤</div><div class="v">賣給另一群客戶（小型診所），不替換現有產品；利潤率低很多；市場小到公司幾年內不會重視。</div>
+          <div class="k">預算</div><div class="v">由醫院事業部總經理批，看毛利率是否達到 40%。</div>
+          <div class="k">親自負責的高層</div><div class="v">集團營運長；每月出席新業務檢討，可以讓它不用公司的定價規則。</div>
+          <div class="k">學不到就停</div><div class="v">最想先學到：診所願不願意為一台簡易檢驗機付三萬元；最遲 2027/06/30；技術或成本：檢驗時間每年縮短 5 分鐘。</div>
+        </div>
+        <div style="margin-top:20px;">
+          <div style="border-left:2px solid #cec6b4;padding:2px 0 2px 14px;margin-bottom:12px;color:#554d40;font-size:13.5px;line-height:1.85;"><b>買家和利潤都指向分出去。</b>小機器賣給大公司本來沒服務的診所，按 40% 的毛利標準永遠不合格。</div>
+          <div style="border-left:2px solid #cec6b4;padding:2px 0 2px 14px;margin-bottom:12px;color:#554d40;font-size:13.5px;line-height:1.85;"><b>卡在預算那一題。</b>批錢的還是醫院事業部、還看 40% 毛利。就算另外成立小組，每年編預算時它都會輸給大機器。</div>
+          <div style="border-left:2px solid #cec6b4;padding:2px 0 2px 14px;color:#554d40;font-size:13.5px;line-height:1.85;"><b>要補的是：</b>改由營運長批錢，頭兩年看有沒有找到願意付錢的診所，不看毛利率。補好之後再做一次這張卡。</div>
+        </div>
+        <button onClick="{{ onCloseExample }}" style="display:block;width:100%;border:none;background:#9c5b3f;color:#fbf9f4;border-radius:2px;padding:14px;font-size:14px;letter-spacing:1px;cursor:pointer;margin-top:24px;">懂了，關閉</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ recordsOpen }}">
+    <div onClick="{{ onCloseRecords }}" style="position:fixed;inset:0;z-index:30;background:rgba(36,31,24,.4);display:flex;justify-content:center;">
+      <div onClick="{{ stop }}" style="width:min(440px,100%);height:100%;background:#f3efe7;padding:22px 24px 34px;overflow-y:auto;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;white-space:nowrap;">檢查紀錄</div>
+          <span onClick="{{ onCloseRecords }}" style="color:#938a78;font-size:22px;cursor:pointer;">✕</span>
+        </div>
+        <p style="font-size:12px;color:#938a78;margin-bottom:18px;">紀錄只保存在這部裝置的目前瀏覽器。</p>
+        <sc-if value="{{ hasCards }}">
+          <sc-for list="{{ cards }}" as="c" hint-placeholder-count="0">
+            <div style="background:#fbf9f4;border:1px solid #e3ddd0;border-radius:4px;padding:18px;margin-bottom:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;color:#938a78;font-size:11px;margin-bottom:10px;"><span style="white-space:nowrap;">第 {{ c.idx }} 張 · {{ c.date }}</span><span onClick="{{ c.onDel }}" style="cursor:pointer;">刪除</span></div>
+              <div style="font-family:'Noto Serif TC',serif;font-size:16px;white-space:pre-wrap;">{{ c.biz }}</div>
+              <div style="font-family:'Noto Serif TC',serif;font-size:14.5px;color:#9c5b3f;margin-top:6px;">{{ c.rec }}</div>
+              <div style="font-size:13px;color:#a6552f;margin-top:6px;white-space:pre-wrap;">{{ c.missing }}</div>
+              <button onClick="{{ c.onCopy }}" style="display:block;width:100%;border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:10px 0;font-size:13px;cursor:pointer;margin-top:12px;">複製這張卡的文字</button>
+            </div>
+          </sc-for>
+        </sc-if>
+        <sc-if value="{{ noCards }}">
+          <div style="text-align:center;color:#938a78;font-size:13px;padding:60px 10px;">還沒有卡片。<br />完成第一張後，會保存在這裡。</div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:480,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = {
+    step: 0, ctx: "", biz: "", buyer: "", replace: "", margin: "", market: "",
+    approver: "", criteria: "", budget: "", exec: "", execMeet: "", execPower: "", noExec: false,
+    learn: "", deadline: "", techExp: "",
+    toastOn: false, toastMsg: "", feedbackText: "", email: "", subLabel: "傳給創作者", subStatus: "",
+    cards: [], savedId: "", recordsOpen: false, started: false, exampleOpen: false,
+  };
+  HKEY = "toolbook_spinoff_check_history_v1";
+  TOOL = "分出去之前的檢查卡";
+
+  BUYER = { existing: "現有客戶", other: "另一群客戶", both: "兩群都有" };
+  REPLACE = { yes: "會直接替換現有產品", part: "會搶走一部分舊產品的生意", no: "不會替換現有產品" };
+  MARGIN = { same: "利潤率和現有產品差不多", lower: "利潤率低一些，但還過得了公司的門檻", much: "利潤率低很多，按公司現在的門檻過不了關" };
+  MARKET = { big: "市場夠大，公司會重視", small: "市場小到公司幾年內不會重視", unk: "市場大小說不準" };
+  REC = {
+    stay: ["留在原部門做", "#9c5b3f"],
+    fix: ["先補齊條件再分", "#a6552f"],
+    go: ["條件齊了，可以分", "#9c5b3f"],
+  };
+
+  componentDidMount() {
+    try { const raw = localStorage.getItem(this.HKEY); if (raw) { const a = JSON.parse(raw); if (Array.isArray(a)) this.setState({ cards: a.slice(0, 50) }); } } catch (_) {}
+  }
+  pad(n) { return (n < 10 ? "0" : "") + n; }
+  today() { const d = new Date(); return d.getFullYear() + "-" + this.pad(d.getMonth() + 1) + "-" + this.pad(d.getDate()); }
+  set(k, v) { this.setState({ [k]: v }); }
+  norm(t) { return String(t || "").replace(/\s+/g, " ").trim(); }
+
+  stayOf(s) {
+    s = s || this.state;
+    if (s.buyer === "existing" && s.replace === "yes" && s.margin === "same") return "replace";
+    if (s.margin && s.market && s.margin !== "much" && s.market !== "small") return "big";
+    return "";
+  }
+  missingOf(r) {
+    const m = [];
+    if (!this.norm(r.approver) || !this.norm(r.criteria)) m.push("預算由誰批、用什麼標準，還沒寫齊。");
+    if (r.budget === "same") m.push("審核標準和現有產品一樣：先換掉標準，再分出去。");
+    if (r.budget === "tbd") m.push("審核標準還沒定：定好再分。");
+    if (r.noExec || !this.norm(r.exec)) m.push("沒有親自負責的高層：寫不出名字，先不要分。");
+    else if (!this.norm(r.execMeet) || !this.norm(r.execPower)) m.push("這位高層出席哪些檢討、有權改哪些規矩，還沒寫。");
+    if (!this.norm(r.learn) || !r.deadline || !this.norm(r.techExp)) m.push("學不到就停的條件沒寫齊：最想先學到的事、最遲哪天、技術或成本進步的預期。");
+    return m;
+  }
+  recOf(r) { if (r.stay) return "stay"; return this.missingOf(r).length ? "fix" : "go"; }
+  recBody(r) {
+    const k = this.recOf(r);
+    if (k === "stay" && r.stay === "replace") return "它賣給現有客戶、直接替換現有產品，利潤率也差不多。研究發現這種新產品交給原部門做，結果和分出去一樣好。";
+    if (k === "stay") return (r.market === "unk" ? "利潤率沒有低很多，也還看不出市場小到公司不重視。先在原部門做，看清楚市場大小再判斷。" : "利潤率沒有低很多，市場也大到公司會重視。") + "書裡只在利潤率低得多、或市場太小時主張另外成立組織；兩項都不成立，就留在原部門。";
+    if (k === "fix") return "買家和利潤指向分出去，但下面列的還沒補齊。照現在的安排分出去，結果和研究裡失敗的那幾類相近。";
+    return "買家和利潤指向分出去，三件事也都寫齊了：預算不用跟現有產品搶，有高層親自負責，也寫了學不到就停的條件。";
+  }
+  buyerText(r) {
+    return this.BUYER[r.buyer] + "；" + this.REPLACE[r.replace] + "；" + this.MARGIN[r.margin] + "；" + this.MARKET[r.market] + "。";
+  }
+  budgetText(r) {
+    const same = { same: "和現有產品相同", diff: "和現有產品不同", tbd: "還沒定" }[r.budget] || "—";
+    return "由 " + (this.norm(r.approver) || "（沒有寫）") + " 批；標準：" + (this.norm(r.criteria) || "（沒有寫）") + "\n審核標準" + same + "。";
+  }
+  execText(r) {
+    if (r.noExec || !this.norm(r.exec)) return "還寫不出名字。";
+    return r.exec.trim() + "\n出席：" + (this.norm(r.execMeet) || "（沒有寫）") + "\n有權改：" + (this.norm(r.execPower) || "（沒有寫）");
+  }
+  stopText(r) {
+    return "最想先學到：" + (this.norm(r.learn) || "（沒有寫）") + "\n最遲：" + (r.deadline ? this.fmtDay(r.deadline) : "（沒有寫）") + "\n技術或成本進步的預期：" + (this.norm(r.techExp) || "（沒有寫）");
+  }
+
+  flow() { return [0, 1, 2, 3, 4, 5, 6, 7]; }
+  gateOk(step) {
+    const s = this.state;
+    if (step === 1) return s.ctx === "solo" || (s.ctx === "parent" && !!this.norm(s.biz));
+    if (step === 2) return !!s.buyer && !!s.replace;
+    if (step === 3) return !!s.margin && !!s.market;
+    if (step === 4) return !!s.budget;
+    if (step === 5) return s.noExec || !!this.norm(s.exec);
+    return true;
+  }
+  scrollTop() { const st = document.querySelector(".stage"); if (st) st.scrollTop = 0; }
+  next() {
+    const s = this.state;
+    if (!this.gateOk(s.step)) return;
+    if (s.step === 0 && !s.started) { this.setState({ started: true }); if (typeof gtag === "function") gtag("event", "tool_start", { tool_name: this.TOOL }); }
+    if (s.step === 1 && s.ctx === "solo") { this.setState({ step: 8 }); this.scrollTop(); return; }
+    let n;
+    if (s.step === 3 && this.stayOf()) n = 7;
+    else { const fl = this.flow(); const i = fl.indexOf(s.step); n = fl[Math.min(fl.length - 1, i + 1)]; }
+    if (n === 7) this.archive();
+    this.setState({ step: n });
+    this.scrollTop();
+  }
+  prev() {
+    const s = this.state;
+    if (s.step === 8) { this.setState({ step: 1 }); this.scrollTop(); return; }
+    if (s.step === 7 && this.stayOf()) { this.setState({ step: 3 }); this.scrollTop(); return; }
+    const fl = this.flow(); const i = fl.indexOf(s.step); this.setState({ step: fl[Math.max(0, i - 1)] }); this.scrollTop();
+  }
+  pick(k, v) { this.setState({ [k]: v }); }
+
+  newCard() {
+    if (!window.confirm("開新的一張？剛才那張已存進檢查紀錄。")) return;
+    this.setState({ step: 1, biz: "", buyer: "", replace: "", margin: "", market: "", approver: "", criteria: "", budget: "", exec: "", execMeet: "", execPower: "", noExec: false, learn: "", deadline: "", techExp: "", savedId: "" });
+    this.scrollTop();
+  }
+  save(cards) { this.setState({ cards }); try { localStorage.setItem(this.HKEY, JSON.stringify(cards.slice(0, 50))); return true; } catch (_) { return false; } }
+  record() {
+    const s = this.state, stay = this.stayOf(s);
+    const r = { biz: this.norm(s.biz), buyer: s.buyer, replace: s.replace, margin: s.margin, market: s.market, stay, day: this.today() };
+    if (!stay) Object.assign(r, { approver: s.approver.trim(), criteria: s.criteria.trim(), budget: s.budget, exec: s.noExec ? "" : s.exec.trim(), execMeet: s.execMeet.trim(), execPower: s.execPower.trim(), noExec: s.noExec, learn: s.learn.trim(), deadline: s.deadline, techExp: s.techExp.trim() });
+    r.rec = this.recOf(r);
+    return r;
+  }
+  archive() {
+    const s = this.state, rec = this.record();
+    if (s.savedId && s.cards.some(c => c.id === s.savedId)) {
+      this.save(s.cards.map(c => c.id !== s.savedId ? c : Object.assign({}, c, rec, { updatedAt: new Date().toISOString() })));
+      return;
+    }
+    const card = Object.assign({ id: "so_" + Date.now().toString(36), createdAt: new Date().toISOString() }, rec);
+    this.setState({ savedId: card.id });
+    if (this.save([card, ...s.cards].slice(0, 50)) && typeof gtag === "function") gtag("event", "tool_complete", { tool_name: this.TOOL });
+  }
+  deleteCard(id) { if (!window.confirm("刪除這張卡？")) return; this.save(this.state.cards.filter(c => c.id !== id)); }
+
+  fmtDay(d) { return d ? String(d).replace(/-/g, "/") : "—"; }
+  textOf(r) {
+    const miss = r.stay ? [] : this.missingOf(r);
+    let t = "分出去之前的檢查卡\n\n新業務：" + r.biz + "\n日期：" + this.fmtDay(r.day) + "\n\n建議：" + this.REC[r.rec][0] + "\n" + this.recBody(r);
+    if (miss.length) t += "\n\n還缺的：\n" + miss.join("\n");
+    t += "\n\n買家與利潤：" + this.buyerText(r);
+    if (!r.stay) t += "\n\n預算：" + this.budgetText(r) + "\n\n親自負責的高層：" + this.execText(r) + "\n\n學不到就停：\n" + this.stopText(r);
+    return r.stay ? t : t + "\n\n條件齊了能提高成功的機會，不保證成功。";
+  }
+  cardText() { return this.textOf(this.record()); }
+  toast(msg) { this.setState({ toastOn: true, toastMsg: msg }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toastOn: false }), 1900); }
+  async copy() { try { await navigator.clipboard.writeText(this.cardText()); this.toast("已複製卡片文字"); } catch (_) { this.toast("瀏覽器未允許複製"); } }
+  async copyCard(id) { const c = this.state.cards.find(x => x.id === id); if (!c) return; try { await navigator.clipboard.writeText(this.textOf(c)); this.toast("已複製這張卡的文字"); } catch (_) { this.toast("瀏覽器未允許複製"); } }
+  async share() { try { if (navigator.share) await navigator.share({ title: "分出去之前的檢查卡", text: this.cardText() }); else { await navigator.clipboard.writeText(this.cardText()); this.toast("已複製卡片文字"); } } catch (_) {} }
+  rate(v) { if (typeof gtag === "function") gtag("event", "tool_feedback", { tool_name: this.TOOL, helped: v }); this.setState({ subStatus: "已收到你的回饋，謝謝 ✓" }); }
+  onSubmitFeedback(e) { e.preventDefault(); var self = this; var fd = new FormData(); fd.append("email", this.state.email || ""); fd.append("message", this.state.feedbackText || ""); fd.append("tool", this.TOOL); fd.append("_subject", "Toolbook 工具回饋 · 分出去之前的檢查卡"); fd.append("submission_type", "工具完成後回饋"); this.setState({ subLabel: "傳送中…", subStatus: "" }); fetch("https://formspree.io/f/mlgkgveq", { method: "POST", body: fd, headers: { Accept: "application/json" } }).then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function () { self.setState({ subLabel: "已送出", subStatus: "已傳給創作者 ✓" }); }).catch(function () { self.setState({ subLabel: "傳給創作者", subStatus: "送出失敗，請稍後再試" }); }); }
+  async saveImage() {
+    const r = this.record(), miss = r.stay ? [] : this.missingOf(r);
+    const blocks = [{ k: "新業務", v: r.biz + "　" + this.fmtDay(r.day), serif: true, big: true }];
+    blocks.push({ k: "建議", v: this.REC[r.rec][0] });
+    if (miss.length) blocks.push({ k: "還缺的", v: miss.join("\n") });
+    blocks.push({ k: "買家與利潤", v: this.buyerText(r) });
+    if (!r.stay) { blocks.push({ k: "預算", v: this.budgetText(r) }); blocks.push({ k: "親自負責的高層", v: this.execText(r) }); blocks.push({ k: "學不到就停", v: this.stopText(r) }); }
+    try { const m = await import("./toolbook-card.js"); const ok = await m.downloadCardPNG({ title: "分出去之前的檢查", sub: "SPIN-OFF CHECK · Nº 24", filename: "分出去之前的檢查卡-Toolbook", mantra: "條件齊了能提高成功的機會，不保證成功。", edition: "Toolbook · MMXXVI", blocks }); this.toast(ok ? "卡片圖片已儲存" : "圖片產生失敗"); } catch (_) { this.toast("圖片產生失敗"); }
+  }
+
+  opts(key, list) {
+    const s = this.state;
+    return list.map(([v, label, desc]) => ({ label, desc: desc || "", bd: s[key] === v ? "#9c5b3f" : "#e3ddd0", bg: s[key] === v ? "rgba(156,91,63,.06)" : "#fbf9f4", fg: s[key] === v ? "#9c5b3f" : "#241f18", onClick: () => this.pick(key, v) }));
+  }
+
+  renderVals() {
+    const s = this.state, step = s.step;
+    const dots = [1, 2, 3, 4, 5, 6].map(n => ({ w: n === step ? "16px" : "5px", bg: n === step ? "#9c5b3f" : "#e3ddd0" }));
+    const isResult = step === 7, isNa = step === 8;
+    const showGate = step >= 1 && step <= 6;
+    const gateBad = showGate && !this.gateOk(step);
+    const r = isResult ? this.record() : null;
+    const miss = r && !r.stay ? this.missingOf(r) : [];
+    const k = r ? r.rec : "";
+
+    const cards = s.cards.map((x, n) => ({
+      idx: s.cards.length - n, date: this.fmtDay(x.day), biz: x.biz || "—", rec: this.REC[x.rec] ? this.REC[x.rec][0] : "—",
+      missing: x.stay ? "" : this.missingOf(x).join("\n"),
+      onDel: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.deleteCard(x.id); },
+      onCopy: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.copyCard(x.id); },
+    }));
+    const gateMsgs = { 1: s.ctx === "parent" ? "寫下新業務的名稱" : "選一個", 2: "兩題都要選", 3: "兩題都要選", 4: "選審核標準和現有產品是否一樣", 5: "寫名字，或勾『還寫不出名字』" };
+
+    return {
+      dots, backColor: step === 0 ? "transparent" : "#938a78", onBack: () => this.prev(),
+      s0: step === 0, s1: step === 1, s2: step === 2, s3: step === 3, s4: step === 4, s5: step === 5, s6: step === 6, s7: isResult, s8: isNa,
+      ctxOpts: this.opts("ctx", [["parent", "有，公司已有賣得好的產品，也有分部門、批預算的流程", "正在討論要不要把一項新業務分出去做。"], ["solo", "沒有，公司還小，新舊業務是同一批人、同一本帳", "就算已經有固定客戶，也還沒有原部門和批錢流程可以分開。"]]),
+      isParent: s.ctx === "parent",
+      biz: s.biz, onBiz: e => this.set("biz", e.target.value),
+      buyerOpts: this.opts("buyer", [["existing", "現有客戶"], ["other", "另一群客戶，現在不太買我們的產品"], ["both", "兩群都有"]]),
+      replaceOpts: this.opts("replace", [["yes", "會，它是現有產品的下一代"], ["part", "部分會，會搶走一部分舊產品的生意（下一步再看利潤率和市場）"], ["no", "不會，它是另一樣東西"]]),
+      marginOpts: this.opts("margin", [["same", this.MARGIN.same], ["lower", this.MARGIN.lower], ["much", this.MARGIN.much]]),
+      marketOpts: this.opts("market", [["big", this.MARKET.big], ["small", this.MARKET.small], ["unk", this.MARKET.unk]]),
+      showStayHint: step === 3 && !!this.stayOf(),
+      approver: s.approver, onApprover: e => this.set("approver", e.target.value),
+      criteria: s.criteria, onCriteria: e => this.set("criteria", e.target.value),
+      budgetOpts: this.opts("budget", [["same", "一樣", "還是用現有產品的標準審；只換了批錢的人、標準沒換，也算一樣。"], ["diff", "不一樣", "審核標準換了，不再拿現有產品的利潤率和成長來比。"], ["tbd", "還沒定", ""]]),
+      exec: s.exec, onExec: e => this.set("exec", e.target.value),
+      execMeet: s.execMeet, onExecMeet: e => this.set("execMeet", e.target.value),
+      execPower: s.execPower, onExecPower: e => this.set("execPower", e.target.value),
+      noExecBd: s.noExec ? "#9c5b3f" : "#cec6b4", noExecBg: s.noExec ? "#9c5b3f" : "#fff", noExecMark: s.noExec ? "✓" : "",
+      onToggleNoExec: () => this.set("noExec", !s.noExec),
+      learn: s.learn, onLearn: e => this.set("learn", e.target.value),
+      deadline: s.deadline, onDeadline: e => this.set("deadline", e.target.value),
+      techExp: s.techExp, onTechExp: e => this.set("techExp", e.target.value),
+      cBiz: r ? r.biz : "", cDay: r ? this.fmtDay(r.day) : "",
+      recTitle: r ? this.REC[k][0] : "", recColor: r ? this.REC[k][1] : "#9c5b3f", recBody: r ? this.recBody(r) : "",
+      hasMissing: miss.length > 0, cMissing: miss.join("\n"),
+      cBuyer: r ? this.buyerText(r) : "", notStay: !!(r && !r.stay),
+      cBudget: r && !r.stay ? this.budgetText(r) : "", cExec: r && !r.stay ? this.execText(r) : "", cStop: r && !r.stay ? this.stopText(r) : "",
+      isGo: k === "go", isFix: k === "fix", isStay: k === "stay",
+      execName: r && r.exec ? " " + r.exec + " " : "這位高層",
+      deadlineText: r && r.deadline ? this.fmtDay(r.deadline) + " " : "最遲那一天",
+      onCopy: () => this.copy(), onShare: () => this.share(), onSaveImage: () => this.saveImage(), onHome: () => { window.location.href = "founders.html"; },
+      feedbackText: s.feedbackText, email: s.email, subLabel: s.subLabel, subStatus: s.subStatus,
+      onFeedbackText: e => this.set("feedbackText", e.target.value), onEmail: e => this.set("email", e.target.value), onSubmitFeedback: e => this.onSubmitFeedback(e),
+      onRateYes: () => this.rate("yes"), onRateMid: () => this.rate("half"), onRateNo: () => this.rate("no"),
+      showGate, gateMsg: gateBad ? gateMsgs[step] : "",
+      onNext: isResult ? () => this.newCard() : isNa ? () => this.prev() : () => this.next(),
+      nextLabel: step === 0 ? "開始" : isResult ? "再檢查一項（開新的一張）" : isNa ? "回上一步改答案" : (step === 6 || (step === 3 && this.stayOf())) ? "看結果" : "下一步",
+      nextDisabled: gateBad ? "disabled" : "", nextOp: gateBad ? ".5" : "1", nextBg: gateBad ? "#cbb9ac" : "#9c5b3f",
+      toastOn: s.toastOn, toastMsg: s.toastMsg,
+      cards, recordsCount: s.cards.length, hasCards: s.cards.length > 0, noCards: s.cards.length === 0,
+      showHomeBtn: isResult || isNa,
+      showRecordsBtn: (step === 0 || isResult) && s.cards.length > 0,
+      onOpenRecords: () => this.set("recordsOpen", true),
+      recordsOpen: s.recordsOpen, onCloseRecords: () => this.set("recordsOpen", false), stop: e => e.stopPropagation(),
+      exampleOpen: s.exampleOpen, onOpenExample: () => this.set("exampleOpen", true), onCloseExample: () => this.set("exampleOpen", false),
+    };
+  }
+}
+</script>
+</body>
+</html>

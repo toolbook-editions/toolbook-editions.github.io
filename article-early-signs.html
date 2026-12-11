@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 測試流量開關：?qa=1 起、?qa=0 還原 */(function(){try{var s=location.search,k="toolbook_qa";if(/[?&]qa=1(&|$)/.test(s))localStorage.setItem(k,"1");if(/[?&]qa=0(&|$)/.test(s))localStorage.removeItem(k);if(localStorage.getItem(k)==="1")window["ga-disable-G-CKM6MRRVBM"]=true;}catch(e){}})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CKM6MRRVBM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CKM6MRRVBM');</script>
+<title>判斷破壞性威脅，事前能看到哪一半 · Toolbook</title>
+<meta name="description" content="《創新的兩難》描述的破壞性技術，有三個特徵在對手剛起步時就看得到。後來的研究發現，符合這些特徵的技術大多沒有取代在位公司；結局取決於它改良得多快，這一項要等數據出來。">
+<link rel="stylesheet" href="fonts.css?v=2">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:#f3efe7;color:#241f18;font-family:"Noto Serif TC",-apple-system,"PingFang TC",serif;line-height:1.95;-webkit-font-smoothing:antialiased;}
+  a{color:#9c5b3f;text-decoration:none;transition:.18s;}
+  a:hover{color:#7a4530;}
+  ::selection{background:rgba(156,91,63,.15);}
+  @media(max-width:600px){
+    nav{flex-direction:column !important;align-items:flex-start !important;gap:11px !important;padding:16px 0 14px !important;}
+    nav > a{letter-spacing:clamp(2px,1.4vw,4px) !important;font-size:clamp(17px,5vw,19px) !important;}
+    nav > a .ed{font-size:10px !important;letter-spacing:2px !important;margin-left:8px !important;display:inline !important;}
+    nav > div{gap:20px !important;}
+    nav > div a{font-size:12px !important;letter-spacing:1px !important;}
+  }
+</style>
+<!-- toolbook-icons -->
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-f.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f3efe7">
+</head>
+<body>
+<div style="position:relative;min-height:100vh;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E&quot;);">
+  <div style="max-width:660px;margin:0 auto;padding:0 26px;">
+
+    <nav style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;position:sticky;top:0;z-index:5;background:#f3efe7;border-bottom:1px solid #e3ddd0;">
+      <a href="index.html" style="font-family:'Noto Serif TC',serif;font-size:clamp(15px,4.2vw,17px);letter-spacing:clamp(1px,1.2vw,4px);font-weight:600;color:#241f18;white-space:nowrap;">TOOLBOOK<span style="color:#9c5b3f;">.</span><span class="ed" style="font-size:10px;letter-spacing:clamp(1px,0.8vw,3px);color:#9c5b3f;text-transform:uppercase;font-weight:400;margin-left:clamp(4px,1.5vw,7px);">Editions</span></a>
+      <div style="display:flex;gap:clamp(14px,4.5vw,22px);flex-shrink:0;">
+        <a href="founders.html" style="color:#938a78;font-size:13px;letter-spacing:1px;">創業卷</a>
+        <a href="index.html#tools" style="color:#938a78;font-size:13px;letter-spacing:1px;">工具</a>
+      </div>
+    </nav>
+
+    <article style="padding:44px 0 20px;">
+      <div style="color:#9c5b3f;font-size:11px;letter-spacing:5px;text-transform:uppercase;margin-bottom:20px;">創業卷 · 考據</div>
+      <h1 style="font-family:'Noto Serif TC',serif;font-size:clamp(27px,4.6vw,34px);font-weight:600;line-height:1.42;letter-spacing:.5px;margin-bottom:18px;text-wrap:balance;">判斷破壞性威脅，事前能看到哪一半</h1>
+      <div style="font-family:'EB Garamond','Noto Serif TC',serif;font-size:19px;color:#554d40;line-height:1.7;margin-bottom:20px;">書裡描述的破壞性技術，有三個特徵在對手剛起步時就看得到。後來的研究發現，符合這些特徵的技術，大多沒有取代原本領先的公司。結局取決於這項技術改良得多快，要等它累積幾年數據才估計得出。</div>
+      <div style="color:#938a78;font-size:13px;letter-spacing:1px;border-bottom:1px solid #e3ddd0;padding-bottom:24px;margin-bottom:34px;">啟發自《The Innovator's Dilemma 創新的兩難》· 附文獻查證 · 約 8 分鐘</div>
+
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">對手推出一樣新產品。按你的客戶最看重的那一項標準，它比你的差；它比較便宜、比較簡單，賣給一群你從來沒做過生意的人。你的大客戶看過，沒有興趣。財務部算過，它的利潤比你現有的產品低。要不要理它？</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">Clayton Christensen 在 1997 年出版的《創新的兩難》，說這就是破壞性技術開頭的樣子。他的論點分兩步。第一步，主流產品的技術一直改良，速度比主流客戶需要的快。到後來客戶用不完那麼多性能，就不肯再為更多性能多付錢，較差但便宜的新技術因此有了機會。</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">第二步，一項在主流標準上比較差的新技術，先在主流客戶不要的小市場賣出去，然後也一路改良；等它追上主流客戶的需要，它又便宜又簡單，主流客戶就轉過去。這條從低價小市場先賣起、再一路往上追的路線，書裡稱為從低端切入。在位的公司（市場上原本領先的公司，下文簡稱在位公司）一直聽大客戶的話、守住利潤，每一步都說得通，最後失去了領先。</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">這套說法流傳很廣，也有人拿來當判定清單：對手的產品符合這幾個特徵，就斷定它會贏。<b style="color:#9c5b3f;">這篇查的是：這幾個特徵拿來事前判斷，準到什麼程度。</b></p>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">事前看得到的三個特徵</h2>
+      <ul style="font-size:17px;color:#332f28;line-height:1.9;margin:0 0 24px;padding-left:22px;">
+        <li style="margin-bottom:10px;padding-left:6px;"><b style="color:#9c5b3f;">主流指標比較差</b>：按你的主流客戶最看重的那一項，它輸給現有產品。</li>
+        <li style="margin-bottom:10px;padding-left:6px;"><b style="color:#9c5b3f;">另一群客戶看重別的</b>：它在別的地方比較好，例如更小、更便宜、更容易用，而有一群你沒服務的客戶正好在意這些。</li>
+        <li style="padding-left:6px;"><b style="color:#9c5b3f;">你的主流客戶不要，利潤和市場也小</b>：你的大客戶不買它，它的利潤和市場也小，所以按一般的生意判斷，你沒有理由跟進。如果你公司裡有人提議跟進，在大公司裡，這個提案會一直排在現有產品的改良後面。</li>
+      </ul>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">這三項在對手剛起步時都列得出來。書也說，還有一項要另外看：新技術改良的速度。它追上主流客戶需要之前，主流客戶不會買它。新技術剛出現時，沒有改良速度的數據；要等它累積幾年，才畫得出一條線來估計，而這條線之後也會變快或變慢。這就是標題說的兩半：三個特徵在對手剛起步時就看得到；改良速度要等幾年後才估計得出，估計也要隨新數據修正。</p>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">三個特徵都符合，最後沒有成事的例子</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">微型燃氣渦輪是小型發電機，可以裝在旅館、餐廳旁邊自己發電。它的發電效率只有大型電廠所用機組的一半左右，看重效率的主流電力買家看不上它；旅館、餐廳這一類客戶在意的是安裝方便、用法有彈性；它的市場小，大型發電設備公司沒有理由跟進。三個特徵都符合。Christensen 在 2001 年點名，它有機會成為一項很具破壞性的技術。</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">十年後的 2011 年，微型燃氣渦輪的發電效率仍然只有大型機組的一半左右，成本也降得很慢，一直是小眾產品。</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">它卡住的地方，正是剛起步時看不到的那一項：改良速度。書說三個特徵只能看出一項技術有破壞的潛力，結局要看改良速度，這個例子和書的說法一致。它反駁的，是把三個特徵當判定清單、符合就斷定會贏的用法。</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">單一例子說明不了比例。兩份研究看的是較多案例：</p>
+      <ul style="font-size:17px;color:#332f28;line-height:1.9;margin:0 0 24px;padding-left:22px;">
+        <li style="margin-bottom:10px;padding-left:6px;"><b style="color:#9c5b3f;">7 個市場、36 項技術</b>（Sood 與 Tellis，2011）：從低端切入的新技術，由在位公司推出的和由新進公司（新加入市場的公司）推出的差不多一樣多，所以低端技術不一定是新對手帶來的；而且它很少令公司失去市場。所有新技術取代舊技術的個案裡，只有 8% 是新進公司從低端切入造成的；所有公司失去市場領先的個案裡，這條路線也只佔 25%。他們研究的是產品用的技術本身，新技術的性能超過舊技術就算取代；書看的是領先的公司有沒有失去領先。研究的東西和判準都不一樣，所以這份研究推翻不了書裡的個案；它說明的是，放到更多市場去看，從低端切入的技術大多沒有取代誰。</li>
+        <li style="padding-left:6px;"><b style="color:#9c5b3f;">77 個常被引用的破壞性創新案例</b>（King 與 Baatartogtokh，2015）：兩位學者逐案訪問熟悉該行業的專家，按他們的整理，這套理論在一個案例裡成立，要四項條件同時出現，其中一項就是上文說的在位公司的產品性能多到客戶用不完。四項全部符合的只有 7 個（9%）；有 60 個（78%），專家認為在位公司的產品性能並沒有超過客戶所需。他們的結論是，這套理論適合當警告，不適合當預測。這 77 個案例只有 2 個出自《創新的兩難》，其餘出自作者後來與人合寫的續作《The Innovator's Solution》。所以它不能拿來否定書裡的案例；它說明的是，這套理論被套到其他行業時，大多數案例並不完全符合。</li>
+      </ul>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">看到了也慢，有一大半是算過帳</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">事前看得到特徵，不等於看到的公司會動。書的核心證據來自硬碟業：每次硬碟縮小一個尺寸，原來的龍頭大多跟不上。經濟學者 Mitsuru Igami 在 2017 年用 1981 到 1998 年全世界硬碟廠的資料重算；書只算專門賣硬碟的公司，他把自己生產硬碟的電腦公司也算進去，樣本更全。結果和書一致：四次換代，每次約一半在位公司從沒推出新一代產品，推出的也比新進公司晚約兩年。</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">他再挑其中一次換代找原因：用數據建一個模擬各家公司如何決策的數學模型，再拿掉其中一個顧慮，看結果怎樣變。到 1998 年，推出新一代產品的公司裡，新進公司的家數比在位公司多約 6.5 家。<b style="color:#9c5b3f;">假設在位公司不用顧慮新產品搶走舊產品的生意，這個差距會縮小到約 2.8 家，縮小 57%；Igami 說這是最少的估計。</b>新產品賣得越好，自己舊產品的訂單掉得越多，這一筆帳新進公司不用算。所以至少在那一次換代裡，在位公司慢，有一大半是算過帳的決定。書裡談的是另一個相近的原因：在位公司嫌往低端走利潤太低。兩者都是算帳的結果，一個怕舊生意變少，一個嫌新生意太薄；Igami 的數字說明這類顧慮影響有多大。</p>
+
+      <div style="border:1px solid #cec6b4;background:#fbf9f4;border-radius:4px;padding:20px 22px;margin:8px 0 30px;font-family:'Noto Serif TC',serif;font-size:17px;line-height:1.85;color:#9c5b3f;">查證的結論有三點。第一，書裡的三個特徵事前看得到，拿來決定該盯哪些對手是可用的，不能拿來斷定誰會贏。第二，<b>符合特徵的技術大多沒有取代在位公司</b>，結局取決於改良速度，這一項剛起步時看不出來，要累積幾年數據才估計得出，書自己也這樣說。第三，至少在硬碟業那一次換代裡，在位公司看到了還慢，有一大半是怕搶走自己舊產品生意的計算。</div>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">這幾個特徵怎麼用</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">回到開頭的問題：要理，但先用小額投入跟著看，大筆投入等數據。把三個特徵當成觀察名單，不要當成判決。下面五步寫給已經有一批主流客戶的公司，規模小也適用，投入照比例縮小：</p>
+      <ol style="font-size:17px;color:#332f28;line-height:1.9;margin:0 0 24px;padding-left:22px;">
+        <li style="margin-bottom:12px;padding-left:6px;"><b style="color:#9c5b3f;">先寫清楚對誰而言。</b>同一項技術，對一家公司符合上面三個特徵，對另一家主流客戶不同的公司，只是一項普通的改良。寫下你的主流客戶是誰、他們最看重哪一項指標。</li>
+        <li style="margin-bottom:12px;padding-left:6px;"><b style="color:#9c5b3f;">三個特徵逐項寫證據。</b>每一項寫一件你看到的事，例如對手的規格、買它的是哪一群人、你的大客戶怎麼回應。寫不出證據就空著。</li>
+        <li style="margin-bottom:12px;padding-left:6px;"><b style="color:#9c5b3f;">改良速度另外記。</b>這一步要等對手起步幾年後才做得到。找得到對手過去幾年的規格或價格數據，就畫成一條線，估計它哪一年追上你主流客戶的需要，並標明是估計。假設你的主流客戶要求電池至少用 10 小時，對手產品現在用 4 小時，過去三年每年多 1.5 小時；照這個速度，大約四年後達到。找不到數據，就寫資料不足，不要憑印象補。同時看你自己這一邊：你的主流客戶還在為更好的性能多付錢嗎？還在付，表示他們的需要還在往上升，對手要追的目標也跟著往上，威脅比那條線顯示的更遠。</li>
+        <li style="margin-bottom:12px;padding-left:6px;"><b style="color:#9c5b3f;">寫下你遲疑的理由，分開寫。</b>你遲遲不想自己也做一個，理由可以分三種：怕搶走舊產品的生意、利潤不夠、大客戶不要。各寫一句。前兩種是帳：對手的市場變大、利潤變好時，重算一次跟進划不划算。第三種會隨對手改良而變，要追蹤你的大客戶有沒有開始試用對手的產品。</li>
+        <li style="padding-left:6px;"><b style="color:#9c5b3f;">定一個重看的日期，期間用小額投入跟著看。</b>小額，指萬一失敗也不影響本業的金額，例如派一個小組試做、把對手的產品買回來拆解、去認識那群新客戶。硬碟業的在位公司晚兩年，是在新一代產品已經在賣之後才動手。先小額跟著，數據出來那天你就有能力加碼。到期時看兩件事：第 3 步那條線，是否估計在你下一代產品推出之前就追上主流客戶的需要；你的大客戶有沒有開始試用對手的產品。任何一件成立，就是考慮大筆投入的時候。</li>
+      </ol>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">說句公道話</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">書本身沒有把這幾個特徵寫成判定清單。作者談到如何事前辨認時，用的是潛力這個詞；書最後一章用一個產業示範這套方法，他也說對自己的推論沒有把握。把三個特徵當成預言，是後來的用法。</p>
+
+      <div style="font-size:13px;color:#938a78;line-height:1.85;border-top:1px solid #e3ddd0;padding-top:22px;margin-top:38px;">
+        <b style="font-family:'Noto Serif TC',serif;color:#5a5344;font-size:13px;display:block;margin-bottom:9px;">本文查證的主要來源</b>
+        <ul style="margin-left:18px;">
+          <li style="margin-bottom:5px;">微型燃氣渦輪的特徵與 2011 年的效率：Bergek, A., Berggren, C., Magnusson, T. &amp; Hobday, M. (2013). Technological discontinuities and the challenge for incumbent firms: Destruction, disruption or creative accumulation? <i>Research Policy</i>, 42(6–7)。Christensen 2001 年的說法轉引自此文。（讀過作者公開的定稿全文）</li>
+          <li style="margin-bottom:5px;">7 個市場、36 項技術，8% 與 25%：Sood, A. &amp; Tellis, G. J. (2011). Demystifying Disruption: A New Model for Understanding and Predicting Disruptive Technologies. <i>Marketing Science</i>, 30(2): 339–354。（讀過全文）</li>
+          <li style="margin-bottom:5px;">77 個案例、9% 與 78%：King, A. A. &amp; Baatartogtokh, B. (2015). How Useful Is the Theory of Disruptive Innovation? <i>MIT Sloan Management Review</i>, 57(1)。（讀的是期刊官方頁面）</li>
+          <li>硬碟業四次換代、約一半在位公司沒跟上、晚約兩年、至少 57%：Igami, M. (2017). Estimating the Innovator's Dilemma: Structural Analysis of Creative Destruction in the Hard Disk Drive Industry, 1981–1998. <i>Journal of Political Economy</i>, 125(3): 798–847。（讀過全文）</li>
+        </ul>
+        <div style="line-height:1.8;padding-top:18px;margin-top:18px;border-top:1px solid #e3ddd0;">本文是我讀完《The Innovator's Dilemma 創新的兩難》全書（中文簡體譯本，對應 2000 年英文增訂版）、回查原書內容並查證上述文獻之後的判斷與取捨，其中一項文獻只讀到期刊官方頁面，已在該條註明。本文不代表原書立場，未引用書中原文，也未轉述書中的具體案例與人物；文中的硬碟業數字與微型燃氣渦輪均出自上列外部研究。方法是否適合你，請自行判斷。</div>
+      </div>
+
+      <div style="border-top:1px solid #e3ddd0;margin-top:38px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <a href="founders.html" style="font-size:13px;letter-spacing:1px;color:#938a78;">← 回創業卷</a>
+        <a href="index.html" style="font-size:13px;letter-spacing:1px;color:#9c5b3f;">回目錄首頁 →</a>
+      </div>
+    </article>
+
+    <footer style="color:#938a78;font-size:12px;text-align:center;padding:44px 0 48px;letter-spacing:.5px;">
+      <span style="font-family:'Noto Serif TC',serif;">TOOLBOOK<span style="color:#9c5b3f;">.</span> EDITIONS</span> · 把好書變成工具
+          <div style="margin-top:8px;font-size:11px;color:#a89f8c;letter-spacing:.5px;">© 2026 Toolbook · 內容著作權所有，轉載請註明出處</div>
+    </footer>
+
+  </div>
+</div>
+</body>
+</html>

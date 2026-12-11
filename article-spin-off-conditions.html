@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 測試流量開關：?qa=1 起、?qa=0 還原 */(function(){try{var s=location.search,k="toolbook_qa";if(/[?&]qa=1(&|$)/.test(s))localStorage.setItem(k,"1");if(/[?&]qa=0(&|$)/.test(s))localStorage.removeItem(k);if(localStorage.getItem(k)==="1")window["ga-disable-G-CKM6MRRVBM"]=true;}catch(e){}})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CKM6MRRVBM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CKM6MRRVBM');</script>
+<title>把破壞性業務分出去：書裡的條件和後來的證據 · Toolbook</title>
+<meta name="description" content="《創新的兩難》建議把破壞性業務交給獨立的小組織。2000 年增訂版寫明了條件：新業務利潤低或市場小才分出去，分出去要有自己的預算，執行長要親自管。後來的研究支持後兩項；一個分出去仍然失敗的例子，說明技術進步速度要另外追蹤。">
+<link rel="stylesheet" href="fonts.css?v=2">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:#f3efe7;color:#241f18;font-family:"Noto Serif TC",-apple-system,"PingFang TC",serif;line-height:1.95;-webkit-font-smoothing:antialiased;}
+  a{color:#9c5b3f;text-decoration:none;transition:.18s;}
+  a:hover{color:#7a4530;}
+  ::selection{background:rgba(156,91,63,.15);}
+  @media(max-width:600px){
+    nav{flex-direction:column !important;align-items:flex-start !important;gap:11px !important;padding:16px 0 14px !important;}
+    nav > a{letter-spacing:clamp(2px,1.4vw,4px) !important;font-size:clamp(17px,5vw,19px) !important;}
+    nav > a .ed{font-size:10px !important;letter-spacing:2px !important;margin-left:8px !important;display:inline !important;}
+    nav > div{gap:20px !important;}
+    nav > div a{font-size:12px !important;letter-spacing:1px !important;}
+  }
+</style>
+<!-- toolbook-icons -->
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-f.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f3efe7">
+</head>
+<body>
+<div style="position:relative;min-height:100vh;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E&quot;);">
+  <div style="max-width:660px;margin:0 auto;padding:0 26px;">
+
+    <nav style="display:flex;justify-content:space-between;align-items:center;padding:18px 0;position:sticky;top:0;z-index:5;background:#f3efe7;border-bottom:1px solid #e3ddd0;">
+      <a href="index.html" style="font-family:'Noto Serif TC',serif;font-size:clamp(15px,4.2vw,17px);letter-spacing:clamp(1px,1.2vw,4px);font-weight:600;color:#241f18;white-space:nowrap;">TOOLBOOK<span style="color:#9c5b3f;">.</span><span class="ed" style="font-size:10px;letter-spacing:clamp(1px,0.8vw,3px);color:#9c5b3f;text-transform:uppercase;font-weight:400;margin-left:clamp(4px,1.5vw,7px);">Editions</span></a>
+      <div style="display:flex;gap:clamp(14px,4.5vw,22px);flex-shrink:0;">
+        <a href="founders.html" style="color:#938a78;font-size:13px;letter-spacing:1px;">創業卷</a>
+        <a href="index.html#tools" style="color:#938a78;font-size:13px;letter-spacing:1px;">工具</a>
+      </div>
+    </nav>
+
+    <article style="padding:44px 0 20px;">
+      <div style="color:#9c5b3f;font-size:11px;letter-spacing:5px;text-transform:uppercase;margin-bottom:20px;">創業卷 · 考據</div>
+      <h1 style="font-family:'Noto Serif TC',serif;font-size:clamp(27px,4.6vw,34px);font-weight:600;line-height:1.42;letter-spacing:.5px;margin-bottom:18px;text-wrap:balance;">把破壞性業務分出去：書裡的條件和後來的證據</h1>
+      <div style="font-family:'EB Garamond','Noto Serif TC',serif;font-size:19px;color:#554d40;line-height:1.7;margin-bottom:20px;">這本書的組織建議，流傳的版本只剩一句：新技術要交給獨立的小組織做。書在 2000 年的增訂版寫明了條件：新業務利潤低或市場小才分出去；分出去的單位要有自己的預算，執行長要親自管。後來的研究支持後兩點。</div>
+      <div style="color:#938a78;font-size:13px;letter-spacing:1px;border-bottom:1px solid #e3ddd0;padding-bottom:24px;margin-bottom:34px;">啟發自《The Innovator's Dilemma 創新的兩難》· 附文獻查證 · 約 7 分鐘</div>
+
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">這一篇寫給在公司裡負責新業務的人。大公司裡有人提出一樣新產品：利潤比現有產品低，買家是公司現在沒有服務的一群人，第一年的生意小到在財報上看不見。照公司平常的規矩，它每一關都排在現有產品的改良後面，預算一年比一年少，最後無疾而終。</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">Clayton Christensen 的《創新的兩難》對這個處境開的藥方，流傳最廣的版本是：另外成立一個獨立的小組織，規模配得上那個小市場，讓它自己做。書的引言把它說成在位公司（市場上原本領先的公司）唯一可行的做法。這是全書說得最重的一句，引用的人也最多。</p>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">書後來加的條件</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">這本書 1997 年初版，2000 年出增訂版時多寫了一章，談一家公司擅長做什麼、不擅長做什麼，由什麼決定。作者在那一章把處方的前提寫明了。他說，只有兩種情況需要另外成立組織：</p>
+      <ul style="font-size:17px;color:#332f28;line-height:1.9;margin:0 0 24px;padding-left:22px;">
+        <li style="margin-bottom:10px;padding-left:6px;"><b style="color:#9c5b3f;">利潤率低得多</b>：新業務賺錢的方式和現有業務不同，例如賣得便宜、靠量賺錢，利潤率低得多，按母公司的標準永遠不合格。</li>
+        <li style="padding-left:6px;"><b style="color:#9c5b3f;">市場太小</b>：新市場填不滿母公司對成長的要求，母公司的人不會花力氣在上面。</li>
+      </ul>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">如果新東西的利潤率和現有產品差不多、賣給的也是現有客戶，書的意思是留在原部門做。同一章還有兩點，比要不要分出去更關鍵：</p>
+      <ul style="font-size:17px;color:#332f28;line-height:1.9;margin:0 0 24px;padding-left:22px;">
+        <li style="margin-bottom:10px;padding-left:6px;"><b style="color:#9c5b3f;">形式上獨立不重要</b>，重要的是新單位不必經過母公司平常分配資源的流程，不必再跟現有產品放在同一張表上搶預算。所以這裡說的分出去，重點是預算和決策分出去，不一定要另開一家公司。</li>
+        <li style="padding-left:6px;"><b style="color:#9c5b3f;">執行長要親自參與。</b>每家公司都有一套判斷什麼生意值得做的標準。作者說，遇上要推翻這套標準的變革，他還沒見過有公司在執行長不參與的情況下應付成功；執行長如果只是把新業務丟給別人、自己不再過問，幾乎一定失敗。</li>
+      </ul>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">外部研究怎麼說</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">2004 年，兩位組織學者 Charles O'Reilly 和 Michael Tushman 追蹤了 9 個行業裡、15 個大公司業務部門推出的 35 個突破性新產品。他們研究的範圍比書寬，泛指和公司現有業務差很遠的新產品，書裡說的破壞性技術也包括在內。他們按組織方式分成四類，看每一類有多少達到目標：</p>
+      <ul style="font-size:17px;color:#332f28;line-height:1.9;margin:0 0 24px;padding-left:22px;">
+        <li style="margin-bottom:10px;padding-left:6px;"><b style="color:#9c5b3f;">交給原本按研發、生產、銷售分工的各部門做</b>：7 個，論文寫達標的佔 25%，沒有列出個數。</li>
+        <li style="margin-bottom:10px;padding-left:6px;"><b style="color:#9c5b3f;">組一個跨部門小組，仍留在原組織裡</b>：9 個，沒有一個達標。</li>
+        <li style="margin-bottom:10px;padding-left:6px;"><b style="color:#9c5b3f;">完全獨立、沒有高層支撐的小組</b>：4 個，沒有一個達標。</li>
+        <li style="padding-left:6px;"><b style="color:#9c5b3f;">結構上分開、由所屬業務部門的最高管理層統一管理</b>（他們稱為雙元型組織：新舊業務各自分開運作，上面由同一個管理層統籌）：15 個，九成以上達標。</li>
+      </ul>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">成功率高的只有最後一類：分開做，同時由高層親自管。這對得上書在增訂版寫的後兩點：新單位有自己的人手和流程，不必和原部門搶資源；高層親自管。研究裡的高層是業務部門的最高管理層，書說的是整家公司的執行長，層級不同，但都是有權批錢和改規矩的人。他們也發現一個例外：新產品賣給同一群客戶、直接替換現有產品時，交給原本的各部門做，結果和雙元型一樣好。書裡的破壞性技術一開始賣給另一群客戶，不屬於這個例外。</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">這份研究只有 35 個案例，成功與否由作者自己判斷，標準也寬：除了新產品的實際商業成果，學到市場或技術知識也算成功。所以九成這個數字，看的是方向，不是精確的成功率。</p>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">分出去了還是失敗的例子</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">瑞典的 ABB 曾經把微型燃氣渦輪（可以裝在旅館、餐廳旁邊自己發電的小型發電機）的業務，照這套建議設成一家獨立公司，地點和組織都與母公司分開。到 2004 年，市場沒有起來，ABB 把這家公司賣掉。分析這個個案的學者指出，問題出在這項技術的效率和成本改良得太慢，到 2011 年發電效率仍然只有大型機組的一半左右。他們沒有交代 ABB 高層參與到什麼程度，所以它檢驗不了後兩點。它說明的是另一件事：組織安排管的是錢和決策怎樣流動，技術改良得夠不夠快，要另外追蹤。</p>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">作者自己在 2015 年和兩位合著者在《哈佛商業評論》寫道：他們目前的看法是，公司應該成立一個在高層保護下運作的獨立部門，去探索新的破壞性模式；這樣做有時有效，有時無效。所以這組條件能提高成功的機會，不保證成功。</p>
+
+      <div style="border:1px solid #cec6b4;background:#fbf9f4;border-radius:4px;padding:20px 22px;margin:8px 0 30px;font-family:'Noto Serif TC',serif;font-size:17px;line-height:1.85;color:#9c5b3f;">這個處方回頭對過原書、再查外部研究，得出三點。一，引言說分出去是唯一可行的做法，沒有寫前提，單獨引用時會被讀成任何新業務都要分出去；增訂版那一章寫明了前提和做法，談這本書的組織建議要看那一章。二，<b>分出去之後，預算要脫離母公司平常的流程，並由最高層親自負責批錢和改規矩</b>；在那份 35 個案例的研究裡，只有這樣安排的成功率高。三，組織分得再好，技術改良太慢的業務仍然會失敗。</div>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">分出去之前要回答的四個問題</h2>
+      <ol style="font-size:17px;color:#332f28;line-height:1.9;margin:0 0 24px;padding-left:22px;">
+        <li style="margin-bottom:12px;padding-left:6px;"><b style="color:#9c5b3f;">買家、利潤率和市場大小。</b>先看買家：賣給現有客戶、直接替換現有產品，利潤率也和現有產品差不多的新一代，留在原部門做，不用往下答。其他情況再問兩題：新業務的利潤率，是否比現有業務低很多（例如低一半）？它的市場，是否小到母公司幾年內都不會重視？兩題都答否，就留在原部門做；任何一題答是，再回答下面三題。</li>
+        <li style="margin-bottom:12px;padding-left:6px;"><b style="color:#9c5b3f;">預算由誰批、用什麼標準批。</b>只要它還要和現有產品比利潤率和成長，分不分出去，預算都會一年比一年少。寫下批它預算的人，和這個人用來批的標準；兩者如果和現有產品一樣，新單位就算分出去，預算仍要跟原部門搶；先把批錢的人和標準換掉，再分出去。這要找有權批錢的高層，也就是第 3 題要寫的那一位。</li>
+        <li style="margin-bottom:12px;padding-left:6px;"><b style="color:#9c5b3f;">哪一位高層親自負責。</b>寫下名字，寫下這位主管會出席哪些檢討會、有權改哪些規矩。寫不出名字，就先不要分。</li>
+        <li style="padding-left:6px;"><b style="color:#9c5b3f;">到什麼情況就停。</b>寫下最想先學到的一件事，例如某一群客戶願不願意付錢，以及最遲哪一天要知道答案。技術改良的速度也記在這裡，每次檢討都更新。到期還沒學到答案，或技術改良的速度明顯慢於你開始時的預期，就停下來，重新決定要不要繼續投錢。</li>
+      </ol>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">第 2 題答不出，新單位仍要跟原部門搶預算，情況和研究裡留在原組織的跨部門小組相近，那 9 個沒有一個達標；第 3 題答不出，就是沒有高層支撐。O'Reilly 與 Tushman 的研究裡，沒有高層支撐的獨立小組，4 個全部沒有達標。</p>
+
+      <h2 style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;line-height:1.5;margin:40px 0 14px;">說句公道話</h2>
+      <p style="font-size:17px;color:#332f28;line-height:1.95;margin-bottom:24px;">書裡談這個處方有三處：引言說是唯一可行；中段幾章說分出去看來是成功的必要條件；增訂章寫明什麼時候分、怎樣分。書裡的破壞性技術，本來就是利潤低、市場小的新業務，所以引言說面對它只能分出去。增訂章保留了這個主張，把引言沒寫出來的兩個前提寫明，再補上預算流程和執行長兩項。引言的主張沒有錯，只是沒寫前提；批評這本書的組織建議太絕對，針對的是單獨引用引言那一句的用法。增訂章那一版，和後來的研究大致吻合。</p>
+
+      <div style="font-size:13px;color:#938a78;line-height:1.85;border-top:1px solid #e3ddd0;padding-top:22px;margin-top:38px;">
+        <b style="font-family:'Noto Serif TC',serif;color:#5a5344;font-size:13px;display:block;margin-bottom:9px;">本文查證的主要來源</b>
+        <ul style="margin-left:18px;">
+          <li style="margin-bottom:5px;">35 次突破性創新嘗試、四類組織方式的達標比例，以及直接取代舊產品時的例外：O'Reilly, C. A. &amp; Tushman, M. L. (2004). The Ambidextrous Organization. <i>Harvard Business Review</i>, 82(4): 74–81。（讀過全文）</li>
+          <li style="margin-bottom:5px;">ABB 設立獨立公司後出售，以及微型燃氣渦輪 2011 年的效率：Bergek, A., Berggren, C., Magnusson, T. &amp; Hobday, M. (2013). Technological discontinuities and the challenge for incumbent firms: Destruction, disruption or creative accumulation? <i>Research Policy</i>, 42(6–7)。（讀過作者公開的定稿全文）</li>
+          <li>作者 2015 年的看法：Christensen, C. M., Raynor, M. E. &amp; McDonald, R. (2015). What Is Disruptive Innovation? <i>Harvard Business Review</i>, 93(12)。（讀過全文）</li>
+        </ul>
+        <div style="line-height:1.8;padding-top:18px;margin-top:18px;border-top:1px solid #e3ddd0;">本文是我讀完《The Innovator's Dilemma 創新的兩難》全書（中文簡體譯本，對應 2000 年英文增訂版）、回查原書內容並查證上述文獻之後的判斷與取捨。本文不代表原書立場，未引用書中原文，也未轉述書中的具體案例與人物；文中的 ABB 個案出自上列外部研究。方法是否適合你，請自行判斷。</div>
+      </div>
+
+      <div style="border-top:1px solid #e3ddd0;margin-top:38px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <a href="founders.html" style="font-size:13px;letter-spacing:1px;color:#938a78;">← 回創業卷</a>
+        <a href="index.html" style="font-size:13px;letter-spacing:1px;color:#9c5b3f;">回目錄首頁 →</a>
+      </div>
+    </article>
+
+    <footer style="color:#938a78;font-size:12px;text-align:center;padding:44px 0 48px;letter-spacing:.5px;">
+      <span style="font-family:'Noto Serif TC',serif;">TOOLBOOK<span style="color:#9c5b3f;">.</span> EDITIONS</span> · 把好書變成工具
+          <div style="margin-top:8px;font-size:11px;color:#a89f8c;letter-spacing:.5px;">© 2026 Toolbook · 內容著作權所有，轉載請註明出處</div>
+    </footer>
+
+  </div>
+</div>
+</body>
+</html>
