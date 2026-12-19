@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 測試流量開關：?qa=1 起、?qa=0 還原 */(function(){try{var s=location.search,k="toolbook_qa";if(/[?&]qa=1(&|$)/.test(s))localStorage.setItem(k,"1");if(/[?&]qa=0(&|$)/.test(s))localStorage.removeItem(k);if(localStorage.getItem(k)==="1")window["ga-disable-G-CKM6MRRVBM"]=true;}catch(e){}})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CKM6MRRVBM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CKM6MRRVBM');</script>
+<script src="./support.js"></script>
+<!-- toolbook-icons -->
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-f.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f3efe7">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="fonts.css?v=2">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#e9e3d6;color:#241f18;font-family:-apple-system,"PingFang TC","PingFang SC",sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;}
+  a{color:#9c5b3f;text-decoration:none;transition:.18s;}
+  a:hover{color:#7a4530;}
+  input,textarea,button{font-family:inherit;}
+  input::placeholder,textarea::placeholder{color:#b9b09a;}
+  textarea:focus,input:focus{outline:none;border-color:#9c5b3f!important;box-shadow:0 0 0 2px rgba(156,91,63,.08);}
+  .stage::-webkit-scrollbar{width:0;}
+  ::selection{background:rgba(156,91,63,.15);}
+</style>
+</helmet>
+<div style="position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:26px 18px;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E&quot;);background-color:#e9e3d6;">
+
+  <div style="width:min(440px,100%);height:min(860px,94vh);display:flex;flex-direction:column;background:#fbf9f4;border:1px solid #cec6b4;border-radius:8px;box-shadow:0 20px 60px rgba(36,31,24,.16);overflow:hidden;position:relative;">
+
+    <div style="flex:none;height:52px;display:flex;align-items:center;padding:0 20px;position:relative;border-bottom:1px solid #efe9dd;">
+      <span onClick="{{ onBack }}" style="font-size:24px;line-height:1;width:24px;cursor:pointer;color:{{ backColor }};">‹</span>
+      <div style="position:absolute;left:0;right:0;display:flex;gap:6px;justify-content:center;pointer-events:none;">
+        <sc-for list="{{ dots }}" as="d" hint-placeholder-count="6">
+          <span style="height:5px;border-radius:3px;transition:.3s;width:{{ d.w }};background:{{ d.bg }};"></span>
+        </sc-for>
+      </div>
+      <a href="founders.html" style="margin-left:auto;color:#938a78;font-size:16px;line-height:1;" title="回創業卷">✕</a>
+    </div>
+
+    <div class="stage" style="flex:1;overflow-y:auto;padding:22px 26px 8px;">
+
+      <sc-if value="{{ s0 }}">
+        <div style="display:flex;flex-direction:column;justify-content:center;min-height:100%;text-align:center;padding:20px 0;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:30px;color:#9c5b3f;margin-bottom:20px;">❦</div>
+          <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">工具 Nº 27 · 動工前估算卡</div>
+          <h1 style="font-family:'Noto Serif TC',serif;font-size:27px;font-weight:600;line-height:1.7;letter-spacing:.5px;">估工期和預算之前，<br />先看做過的同類項目</h1>
+          <p style="color:#938a78;font-size:13.5px;line-height:1.9;margin-top:18px;">寫下初步估計，再列出幾個做過的同類項目當初估多少、實際用了多少，卡片會算出修正後的起點。拍板前再假設項目已經失敗，寫下原因和對應的改動。<br /><b style="color:#9c5b3f;">研究支持的是：估計整體不再偏樂觀、拍板前多想到一些風險。這一個項目一定估中，不在承諾之內。</b><br />適用還沒拍板的項目。答案只存在這部裝置。</p>
+          <div onClick="{{ onOpenExample }}" style="margin-top:22px;color:#9c5b3f;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;">看一個做完的例子 →</div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ s1 }}">
+        <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">Step 01 · 初步估計</div>
+        <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;">你要估什麼？</h2>
+        <sc-for list="{{ kindOpts }}" as="t" hint-placeholder-count="2">
+          <div onClick="{{ t.onClick }}" style="border:1px solid {{ t.bd }};background:{{ t.bg }};border-radius:4px;padding:12px 15px;margin-bottom:8px;cursor:pointer;">
+            <div style="font-size:14.5px;color:{{ t.fg }};margin-bottom:1px;">{{ t.label }}</div>
+            <div style="font-size:12px;color:#938a78;line-height:1.55;">{{ t.desc }}</div>
+          </div>
+        </sc-for>
+        <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:14px 0 7px;">這個項目（一句話）</label>
+        <input value="{{ name }}" onInput="{{ onName }}" maxlength="60" placeholder="例如：替客戶改版官網，共八個頁面" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
+        <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:14px 0 7px;">你現在的初步估計</label>
+        <div style="display:flex;gap:8px;">
+          <input value="{{ est }}" onInput="{{ onEst }}" type="number" min="0" inputmode="decimal" placeholder="數字" style="flex:2;min-width:0;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
+          <input value="{{ unit }}" onInput="{{ onUnit }}" maxlength="8" placeholder="{{ unitPh }}" style="flex:1;min-width:0;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
+        </div>
+        <div style="border-left:2px solid #cec6b4;padding:12px 0 12px 16px;margin-top:14px;color:#554d40;font-family:'EB Garamond','Noto Serif TC',serif;font-size:14px;line-height:1.9;">照你現在的計畫估就好。下一步才拿做過的項目來修正。</div>
+      </sc-if>
+
+      <sc-if value="{{ s2 }}">
+        <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">Step 02 · 做過的同類項目</div>
+        <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;">做過的同類項目，<br />當初估多少、實際多少？</h2>
+        <p style="color:#938a78;font-size:13px;margin-bottom:12px;">單位和上一步相同（{{ unitShow }}）。自己的紀錄不夠，就問做過類似項目的同事。只填兩欄都有數字的列。</p>
+        <sc-for list="{{ rowViews }}" as="r" hint-placeholder-count="3">
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+            <span style="font-size:12px;color:#938a78;width:18px;flex:none;">{{ r.idx }}</span>
+            <input value="{{ r.e }}" onInput="{{ r.onE }}" type="number" min="0" inputmode="decimal" placeholder="當初估" style="flex:1;min-width:0;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:10px 12px;font-size:14px;color:#241f18;" />
+            <input value="{{ r.a }}" onInput="{{ r.onA }}" type="number" min="0" inputmode="decimal" placeholder="實際" style="flex:1;min-width:0;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:10px 12px;font-size:14px;color:#241f18;" />
+          </div>
+        </sc-for>
+        <sc-if value="{{ canAddRow }}">
+          <div onClick="{{ onAddRow }}" style="color:#9c5b3f;font-size:13px;cursor:pointer;margin:4px 0 14px;">＋ 再加一個項目</div>
+        </sc-if>
+        <div onClick="{{ onToggleNoPast }}" style="border:1px solid {{ npBd }};background:{{ npBg }};border-radius:4px;padding:12px 15px;margin-top:10px;cursor:pointer;">
+          <div style="font-size:14.5px;color:{{ npFg }};margin-bottom:1px;">我沒有同類項目的紀錄</div>
+          <div style="font-size:12px;color:#938a78;line-height:1.55;">也問不到同事。選這一項會跳過基準，只做事前驗屍；卡片會寫明估計沒有經過修正。</div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ s3 }}">
+        <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">Step 03 · 這些項目能不能比</div>
+        <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;">它們和這一次相似嗎？</h2>
+        <p style="color:#938a78;font-size:13px;margin-bottom:12px;">看規模、團隊、技術、客戶類型。差太遠的項目，算出來的數字和這一次無關。</p>
+        <sc-for list="{{ similarOpts }}" as="t" hint-placeholder-count="3">
+          <div onClick="{{ t.onClick }}" style="border:1px solid {{ t.bd }};background:{{ t.bg }};border-radius:4px;padding:12px 15px;margin-bottom:8px;cursor:pointer;">
+            <div style="font-size:14.5px;color:{{ t.fg }};margin-bottom:1px;">{{ t.label }}</div>
+            <div style="font-size:12px;color:#938a78;line-height:1.55;">{{ t.desc }}</div>
+          </div>
+        </sc-for>
+        <h2 style="font-family:'Noto Serif TC',serif;font-size:19px;font-weight:600;line-height:1.6;margin:20px 0 8px;">你列的是全部同類項目，還是挑過的？</h2>
+        <sc-for list="{{ pickedOpts }}" as="t" hint-placeholder-count="3">
+          <div onClick="{{ t.onClick }}" style="border:1px solid {{ t.bd }};background:{{ t.bg }};border-radius:4px;padding:12px 15px;margin-bottom:8px;cursor:pointer;">
+            <div style="font-size:14.5px;color:{{ t.fg }};margin-bottom:1px;">{{ t.label }}</div>
+            <div style="font-size:12px;color:#938a78;line-height:1.55;">{{ t.desc }}</div>
+          </div>
+        </sc-for>
+      </sc-if>
+
+      <sc-if value="{{ s4 }}">
+        <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">Step 04 · 修正後的起點</div>
+        <div style="border:1px solid #cec6b4;background:#f3efe7;border-radius:4px;padding:16px 18px;margin-bottom:14px;">
+          <div style="font-size:12px;color:#938a78;margin-bottom:4px;">{{ ratioLine }}</div>
+          <div style="font-family:'Noto Serif TC',serif;font-size:20px;color:#9c5b3f;line-height:1.5;">基準：{{ baselineShow }}</div>
+          <div style="font-size:12.5px;color:#554d40;line-height:1.7;margin-top:4px;">{{ baselineCalc }}</div>
+          <sc-if value="{{ showRough }}">
+            <div style="font-size:12.5px;color:#a6552f;line-height:1.7;margin-top:6px;">{{ roughMsg }}</div>
+          </sc-if>
+        </div>
+        <h2 style="font-family:'Noto Serif TC',serif;font-size:21px;font-weight:600;line-height:1.6;margin-bottom:8px;">你要用這個基準，還是調整？</h2>
+        <sc-for list="{{ choiceOpts }}" as="t" hint-placeholder-count="3">
+          <div onClick="{{ t.onClick }}" style="border:1px solid {{ t.bd }};background:{{ t.bg }};border-radius:4px;padding:12px 15px;margin-bottom:8px;cursor:pointer;">
+            <div style="font-size:14.5px;color:{{ t.fg }};margin-bottom:1px;">{{ t.label }}</div>
+            <div style="font-size:12px;color:#938a78;line-height:1.55;">{{ t.desc }}</div>
+          </div>
+        </sc-for>
+        <sc-if value="{{ showAdjust }}">
+          <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:14px 0 7px;">調整後的估計（{{ unitShow }}）</label>
+          <input value="{{ adj }}" onInput="{{ onAdj }}" type="number" min="0" inputmode="decimal" placeholder="數字" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
+          <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:14px 0 7px;">這一次憑什麼不同</label>
+          <textarea value="{{ reason }}" onInput="{{ onReason }}" maxlength="200" placeholder="例如：這次需求已經凍結；過去延誤主要是需求一改再改" style="width:100%;min-height:72px;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:12px 14px;font-size:14px;color:#241f18;line-height:1.7;resize:vertical;"></textarea>
+          <p style="color:#938a78;font-size:13px;margin:14px 0 8px;">這個理由說得出這一次具體哪裡和過去不同嗎？『那次剛好有別的事』『這次會比較小心』這類理由，每一次都說得出，不算。</p>
+          <sc-for list="{{ concreteOpts }}" as="t" hint-placeholder-count="2">
+            <div onClick="{{ t.onClick }}" style="border:1px solid {{ t.bd }};background:{{ t.bg }};border-radius:4px;padding:10px 15px;margin-bottom:8px;cursor:pointer;">
+              <div style="font-size:14px;color:{{ t.fg }};">{{ t.label }}</div>
+            </div>
+          </sc-for>
+        </sc-if>
+      </sc-if>
+
+      <sc-if value="{{ s5 }}">
+        <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">Step 05 · 事前驗屍</div>
+        <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;">假設到了預定完工的時候，<br />這個項目已經失敗了。<br />為什麼？</h2>
+        <p style="color:#938a78;font-size:13px;margin-bottom:12px;">每條寫一個原因，越具體越好。和團隊一起做時，先各自寫五到十分鐘，寫完才一起看。</p>
+        <sc-for list="{{ riskViews }}" as="r" hint-placeholder-count="3">
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+            <span style="font-size:12px;color:#938a78;width:18px;flex:none;">{{ r.idx }}</span>
+            <input value="{{ r.text }}" onInput="{{ r.onText }}" maxlength="80" placeholder="{{ r.ph }}" style="flex:1;min-width:0;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:10px 12px;font-size:14px;color:#241f18;" />
+          </div>
+        </sc-for>
+        <sc-if value="{{ canAddRisk }}">
+          <div onClick="{{ onAddRisk }}" style="color:#9c5b3f;font-size:13px;cursor:pointer;margin:4px 0 14px;">＋ 再加一個原因</div>
+        </sc-if>
+      </sc-if>
+
+      <sc-if value="{{ s6 }}">
+        <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">Step 06 · 每個原因的下一步</div>
+        <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;">每個原因，寫一個改動<br />或一個提早發現的訊號</h2>
+        <p style="color:#938a78;font-size:13px;margin-bottom:12px;">研究測到事前驗屍能找出更多風險；計畫會不會因此變好，要看這一步。真的改不了的，寫『接受這個風險』和理由。</p>
+        <sc-for list="{{ actViews }}" as="r" hint-placeholder-count="3">
+          <div style="border:1px solid #e3ddd0;background:#fbf9f4;border-radius:4px;padding:12px 15px;margin-bottom:8px;">
+            <div style="font-size:14px;color:#241f18;margin-bottom:8px;">{{ r.risk }}</div>
+            <input value="{{ r.act }}" onInput="{{ r.onAct }}" maxlength="100" placeholder="例如：第三週確認樣品，未到就啟動後備" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:10px 12px;font-size:14px;color:#241f18;" />
+          </div>
+        </sc-for>
+      </sc-if>
+
+      <sc-if value="{{ s7 }}">
+        <div style="text-align:center;font-family:'Noto Serif TC',serif;font-size:10px;letter-spacing:5px;text-transform:uppercase;color:#938a78;margin:4px 0 14px;">你的動工前估算卡</div>
+
+        <div style="position:relative;border:1px solid #cec6b4;border-radius:3px;padding:28px 24px 22px;background:#f3efe7;box-shadow:inset 0 0 0 5px #fbf9f4,inset 0 0 0 6px #cec6b4;">
+          <div style="text-align:center;font-family:'Noto Serif TC',serif;font-size:22px;color:#9c5b3f;">❦</div>
+          <div style="text-align:center;font-family:'Noto Serif TC',serif;font-size:15px;letter-spacing:5px;padding-left:5px;margin-top:4px;">動 工 前 估 算</div>
+          <div style="text-align:center;font-size:8.5px;letter-spacing:3px;color:#938a78;text-transform:uppercase;margin-top:5px;">Before the Estimate · 創業卷</div>
+          <div style="width:30px;height:1px;background:#9c5b3f;opacity:.6;margin:16px auto 20px;"></div>
+          <div style="font-size:9px;letter-spacing:2.3px;text-transform:uppercase;color:#938a78;margin-bottom:5px;">項目</div>
+          <div style="font-family:'Noto Serif TC',serif;font-size:16px;line-height:1.6;margin-bottom:14px;white-space:pre-wrap;">{{ cardName }}</div>
+          <div style="font-size:9px;letter-spacing:2.3px;text-transform:uppercase;color:#938a78;margin-bottom:5px;">{{ kindLabel }}</div>
+          <div style="display:flex;gap:10px;padding:5px 0;border-bottom:1px dotted #e3ddd0;font-size:13px;"><span style="flex:1;color:#554d40;">初步估計</span><span>{{ estShow }}</span></div>
+          <div style="display:flex;gap:10px;padding:5px 0;border-bottom:1px dotted #e3ddd0;font-size:13px;"><span style="flex:1;color:#554d40;">同類項目基準</span><span>{{ baseCardShow }}</span></div>
+          <div style="display:flex;gap:10px;padding:7px 0;font-size:15px;"><span style="flex:1;font-family:'Noto Serif TC',serif;color:#9c5b3f;">採用的估計</span><span style="font-family:'Noto Serif TC',serif;color:#9c5b3f;">{{ finalShow }}</span></div>
+          <sc-if value="{{ showReasonCard }}">
+            <div style="font-size:12.5px;color:#554d40;line-height:1.7;margin-bottom:4px;">調整理由：{{ reasonShow }}</div>
+          </sc-if>
+          <sc-for list="{{ warnings }}" as="w" hint-placeholder-count="0">
+            <div style="font-size:12.5px;color:#a6552f;line-height:1.7;margin-top:4px;">{{ w.text }}</div>
+          </sc-for>
+          <div style="font-size:9px;letter-spacing:2.3px;text-transform:uppercase;color:#938a78;margin:18px 0 5px;">事前驗屍</div>
+          <sc-for list="{{ cardRisks }}" as="r" hint-placeholder-count="3">
+            <div style="padding:6px 0;border-bottom:1px dotted #e3ddd0;">
+              <div style="font-size:13px;color:#241f18;">✗ {{ r.risk }}</div>
+              <div style="font-size:13px;color:#5a7a4f;">→ {{ r.act }}</div>
+            </div>
+          </sc-for>
+          <div style="text-align:center;font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:13.5px;letter-spacing:1px;margin-top:18px;">{{ cardMantra }}</div>
+          <div style="text-align:center;font-size:8px;letter-spacing:2px;color:#938a78;text-transform:uppercase;margin-top:10px;">Toolbook · MMXXVI</div>
+        </div>
+
+        <div style="border-left:2px solid #9c6b52;background:#f6efe9;padding:14px 16px;margin-top:16px;border-radius:0 3px 3px 0;">
+          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#938a78;margin-bottom:6px;">這張卡承諾什麼、不承諾什麼</div>
+          <p style="color:#554d40;font-size:12.5px;line-height:1.8;margin:0 0 8px;"><b>不承諾這一個項目估中。</b>研究裡，把過去的紀錄套到這一次，一群人的估計整體不再偏樂觀；每個人估得準不準，沒有改善。這一個項目會比採用的估計早還是遲，卡片說不準。</p>
+          <p style="color:#554d40;font-size:12.5px;line-height:1.8;margin:0;"><b>能做到的是兩件事。</b>估計不再一面倒偏樂觀；拍板前多想到一些風險。事前驗屍的研究測的是信心和寫出的風險，沒有追蹤改動有沒有做；上面每一條下一步，要有人負責、有日期。</p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px;">
+          <button onClick="{{ onSaveImage }}" style="border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:12px;font-size:13px;cursor:pointer;">儲存為圖片</button>
+          <button onClick="{{ onCopy }}" style="border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:12px;font-size:13px;cursor:pointer;">複製文字</button>
+          <button onClick="{{ onShare }}" style="border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:12px;font-size:13px;cursor:pointer;">分享這張</button>
+        </div>
+
+        <div style="border:1px solid #cec6b4;border-radius:4px;background:#fff;padding:20px;margin-top:24px;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#938a78;margin-bottom:8px;">這些步驟從哪裡來</div>
+          <p style="color:#554d40;font-size:13.5px;line-height:1.8;font-family:'EB Garamond','Noto Serif TC',serif;">每一步的研究出處和讀到哪一層（全文或摘要），寫在<a href="article-before-the-estimate.html">〈先看同類項目、再做事前驗屍：研究證實到哪一步〉</a>文末。</p>
+        </div>
+
+        <div style="border-top:1px solid #e3ddd0;margin-top:24px;padding-top:22px;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:16px;font-weight:600;margin-bottom:10px;">這個工具對你有用嗎？</div>
+          <div style="display:flex;gap:8px;">
+            <button onClick="{{ onRateYes }}" style="flex:1;border:1px solid #cec6b4;background:#fff;color:#9c5b3f;border-radius:2px;padding:11px 0;font-size:14px;cursor:pointer;">有用</button>
+            <button onClick="{{ onRateMid }}" style="flex:1;border:1px solid #cec6b4;background:#fff;color:#9c5b3f;border-radius:2px;padding:11px 0;font-size:14px;cursor:pointer;">還好</button>
+            <button onClick="{{ onRateNo }}" style="flex:1;border:1px solid #cec6b4;background:#fff;color:#9c5b3f;border-radius:2px;padding:11px 0;font-size:14px;cursor:pointer;">沒用</button>
+          </div>
+          <div style="min-height:16px;text-align:center;color:#9c5b3f;font-size:11px;margin:8px 0 16px;">{{ subStatus }}</div>
+          <p style="font-size:12px;color:#b9b09a;margin-bottom:8px;line-height:1.7;">想多說一句，或留 Email 收新工具上線通知？以下都可留空。</p>
+          <form onSubmit="{{ onSubmitFeedback }}">
+            <textarea value="{{ feedbackText }}" onInput="{{ onFeedbackText }}" maxlength="500" placeholder="你希望下一個工具處理什麼？" style="width:100%;min-height:64px;border:1px solid #cec6b4;background:#fff;border-radius:2px;padding:12px 14px;font-size:14px;color:#241f18;line-height:1.7;resize:vertical;outline:none;margin-bottom:8px;"></textarea>
+            <div style="display:flex;gap:8px;">
+              <input value="{{ email }}" onInput="{{ onEmail }}" type="email" placeholder="你的 Email（可留空）" style="flex:1;border:1px solid #cec6b4;background:#fff;border-radius:2px;padding:12px 14px;font-size:14px;color:#241f18;outline:none;" />
+              <button type="submit" style="border:none;background:#9c5b3f;color:#fbf9f4;border-radius:2px;padding:0 20px;font-size:13px;letter-spacing:1px;cursor:pointer;white-space:nowrap;">{{ subLabel }}</button>
+            </div>
+          </form>
+          <p style="font-size:11px;color:#b9b09a;line-height:1.7;margin-top:10px;">這張卡啟發自《Thinking, Fast and Slow 思考，快與慢》第 23、24 章：估計前先看同類項目的結果，拍板前做一次事前驗屍。相似度與挑選的核對、調整要寫具體理由、每個原因要接一個下一步，是本站依後來的研究補的，書沒有寫成固定步驟。方法是否適合你，請自行判斷。</p>
+        </div>
+      </sc-if>
+
+    </div>
+
+    <div style="flex:none;padding:12px 26px 22px;background:linear-gradient(transparent,#fbf9f4 30%);">
+      <sc-if value="{{ showGate }}">
+        <div style="text-align:center;font-size:11px;color:#938a78;margin-bottom:8px;height:15px;letter-spacing:.5px;">{{ gateMsg }}</div>
+      </sc-if>
+      <button onClick="{{ onNext }}" disabled="{{ nextDisabled }}" style="display:block;width:100%;border:none;background:{{ nextBg }};color:#fbf9f4;border-radius:2px;padding:15px;font-size:15px;font-weight:600;letter-spacing:1px;cursor:pointer;opacity:{{ nextOp }};">{{ nextLabel }}</button>
+      <sc-if value="{{ showHomeBtn }}">
+        <button onClick="{{ onHome }}" style="display:block;width:100%;border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:12px;font-size:13px;letter-spacing:1px;cursor:pointer;margin-top:8px;">返回主頁</button>
+      </sc-if>
+      <sc-if value="{{ showRecordsBtn }}">
+        <button onClick="{{ onOpenRecords }}" style="display:block;width:100%;border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:12px;font-size:13px;letter-spacing:1px;cursor:pointer;margin-top:8px;">查看估算紀錄（{{ recordsCount }}）</button>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{ toastOn }}">
+      <div style="position:absolute;bottom:96px;left:50%;transform:translateX(-50%);background:#241f18;color:#fbf9f4;padding:10px 18px;border-radius:3px;font-size:12px;letter-spacing:.5px;white-space:nowrap;">{{ toastMsg }}</div>
+    </sc-if>
+
+  </div>
+
+  <sc-if value="{{ exampleOpen }}">
+    <div onClick="{{ onCloseExample }}" style="position:fixed;inset:0;z-index:30;background:rgba(36,31,24,.4);display:flex;justify-content:center;">
+      <div onClick="{{ stop }}" style="width:min(440px,100%);height:100%;background:#f3efe7;padding:22px 24px 34px;overflow-y:auto;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;white-space:nowrap;">一個做完的例子</div>
+          <span onClick="{{ onCloseExample }}" style="color:#938a78;font-size:22px;cursor:pointer;">✕</span>
+        </div>
+        <p style="font-size:12.5px;color:#938a78;margin-bottom:18px;line-height:1.75;">假設一個三人設計團隊接了一個官網改版，八個頁面，初步估八週。過去做過四個規模相近的官網，原估和實際是：6 週做了 9 週、8 週做了 10 週、10 週做了 15 週、5 週做了 7 週。</p>
+
+        <div style="position:relative;border:1px solid #cec6b4;border-radius:3px;padding:26px 22px 20px;background:#f3efe7;box-shadow:inset 0 0 0 5px #f3efe7,inset 0 0 0 6px #cec6b4;">
+          <div style="text-align:center;font-family:'Noto Serif TC',serif;font-size:22px;color:#9c5b3f;">❦</div>
+          <div style="text-align:center;font-family:'Noto Serif TC',serif;font-size:15px;letter-spacing:5px;padding-left:5px;margin-top:4px;">動 工 前 估 算</div>
+          <div style="width:30px;height:1px;background:#9c5b3f;opacity:.6;margin:14px auto 18px;"></div>
+          <div style="font-family:'Noto Serif TC',serif;font-size:16px;line-height:1.6;margin-bottom:12px;">官網改版，八個頁面</div>
+          <div style="display:flex;padding:5px 0;border-bottom:1px dotted #e3ddd0;font-size:13px;"><span style="flex:1;color:#554d40;">初步估計</span><span>8 週</span></div>
+          <div style="display:flex;padding:5px 0;border-bottom:1px dotted #e3ddd0;font-size:13px;"><span style="flex:1;color:#554d40;">同類項目基準（4 個，平均多用 41%）</span><span>11.3 週</span></div>
+          <div style="display:flex;padding:7px 0;font-size:15px;"><span style="flex:1;font-family:'Noto Serif TC',serif;color:#9c5b3f;">採用的估計</span><span style="font-family:'Noto Serif TC',serif;color:#9c5b3f;">11.3 週</span></div>
+          <div style="padding:6px 0;border-top:1px dotted #e3ddd0;margin-top:8px;"><div style="font-size:13px;">✗ 客戶遲遲交不出文案和圖片</div><div style="font-size:13px;color:#5a7a4f;">→ 第二週前收齊；未齊就先用佔位稿做版面</div></div>
+          <div style="padding:6px 0;border-top:1px dotted #e3ddd0;"><div style="font-size:13px;">✗ 設計稿一改再改</div><div style="font-size:13px;color:#5a7a4f;">→ 合約寫明兩輪修改，第三輪另計</div></div>
+        </div>
+
+        <div style="margin-top:20px;">
+          <div style="border-left:2px solid #cec6b4;padding:2px 0 2px 14px;margin-bottom:12px;color:#554d40;font-size:13.5px;line-height:1.85;"><b>為什麼沒有調短。</b>團隊原本想說『這次比較熟手』。這個理由說不出這一次具體哪裡和過去不同，過去四次也都熟手，所以照用基準。</div>
+          <div style="border-left:2px solid #cec6b4;padding:2px 0 2px 14px;color:#554d40;font-size:13.5px;line-height:1.85;"><b>兩條原因都接了下一步。</b>過去四次的延誤裡，等客戶的內容最常見，這一條排第一。</div>
+        </div>
+
+        <button onClick="{{ onCloseExample }}" style="display:block;width:100%;border:none;background:#9c5b3f;color:#fbf9f4;border-radius:2px;padding:14px;font-size:14px;letter-spacing:1px;cursor:pointer;margin-top:24px;">懂了，估我自己的</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ recordsOpen }}">
+    <div onClick="{{ onCloseRecords }}" style="position:fixed;inset:0;z-index:30;background:rgba(36,31,24,.4);display:flex;justify-content:center;">
+      <div onClick="{{ stop }}" style="width:min(440px,100%);height:100%;background:#f3efe7;padding:22px 24px 34px;overflow-y:auto;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;white-space:nowrap;">估算紀錄</div>
+          <span onClick="{{ onCloseRecords }}" style="color:#938a78;font-size:22px;cursor:pointer;">✕</span>
+        </div>
+        <p style="font-size:12px;color:#938a78;margin-bottom:18px;">紀錄只保存在這部裝置的目前瀏覽器。項目做完後，回來對照實際用了多少，下一次就多一筆同類項目。</p>
+        <sc-if value="{{ hasCards }}">
+          <sc-for list="{{ cards }}" as="c" hint-placeholder-count="0">
+            <div style="background:#fbf9f4;border:1px solid #e3ddd0;border-radius:4px;padding:18px;margin-bottom:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;color:#938a78;font-size:11px;margin-bottom:12px;"><span style="white-space:nowrap;">第 {{ c.idx }} 張 · {{ c.date }}</span><span onClick="{{ c.onDel }}" style="cursor:pointer;">刪除</span></div>
+              <div style="font-size:9px;letter-spacing:2px;color:#938a78;">項目</div><div style="font-family:'Noto Serif TC',serif;font-size:15px;margin-top:3px;white-space:pre-wrap;">{{ c.name }}</div>
+              <div style="font-size:12.5px;color:#554d40;margin-top:2px;">初步 {{ c.est }}　採用 {{ c.final }}</div>
+              <div style="font-size:9px;letter-spacing:2px;color:#938a78;margin-top:10px;">事前驗屍</div><div style="font-size:13px;margin-top:3px;color:#554d40;white-space:pre-wrap;">{{ c.risks }}</div>
+            </div>
+          </sc-for>
+        </sc-if>
+        <sc-if value="{{ noCards }}">
+          <div style="text-align:center;color:#938a78;font-size:13px;padding:60px 10px;">還沒有卡片。<br />完成第一張後，會保存在這裡。</div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:480,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = {
+    step: 0, kind: "", name: "", est: "", unit: "",
+    rows: [{ e: "", a: "" }, { e: "", a: "" }, { e: "", a: "" }], noPast: false,
+    similar: "", picked: "", choice: "", adj: "", reason: "", concrete: "",
+    risks: ["", "", ""], acts: {},
+    toastOn: false, toastMsg: "", feedbackText: "", email: "", subLabel: "傳給創作者", subStatus: "",
+    cards: [], recordsOpen: false, started: false, exampleOpen: false,
+  };
+  HKEY = "toolbook_beforeestimate_history_v1";
+  TOOL = "動工前估算卡";
+
+  KIND = {
+    time: ["工期", "要多久完成。單位例如：週、天。"],
+    money: ["預算", "要花多少錢。單位例如：萬元。"],
+  };
+  SIMILAR = {
+    yes: ["相似", "規模、團隊、技術都差不多。"],
+    part: ["部分相似", "有一兩方面差得遠。基準只當方向參考。"],
+    no: ["差太遠", "不拿來算基準，直接做事前驗屍。"],
+  };
+  PICKED = {
+    all: ["全部", "記得的同類項目都列了，包括做得最差的那幾個。"],
+    some: ["挑過", "只列了一部分，例如記得清楚或比較順利的。"],
+    unsure: ["不確定", "記不清還有哪些。"],
+  };
+  CHOICE = {
+    base: ["用基準", "照同類項目的結果估。"],
+    up: ["調長", "這一次有具體理由會比同類更慢或更貴。"],
+    down: ["調短", "這一次有具體理由會比同類更快或更省。"],
+  };
+  CONCRETE = { y: ["說得出，理由寫在上面"], n: ["說不出，其實是感覺"] };
+
+  componentDidMount() {
+    try { const raw = localStorage.getItem(this.HKEY); if (raw) { const a = JSON.parse(raw); if (Array.isArray(a)) this.setState({ cards: a.slice(0, 50) }); } } catch (_) {}
+  }
+  set(k, v) { this.setState({ [k]: v }); }
+  num(v) { const n = parseFloat(v); return isFinite(n) && n > 0 ? n : 0; }
+  fmt(n) { return (Math.round(n * 10) / 10).toString(); }
+  u() { return this.state.unit.trim() || (this.state.kind === "money" ? "萬元" : "週"); }
+  validRows() { return this.state.rows.filter(r => this.num(r.e) && this.num(r.a)); }
+  hasBase() { const s = this.state; return !s.noPast && s.similar !== "no" && this.validRows().length > 0; }
+  ratio() { const v = this.validRows(); if (!v.length) return 1; return v.reduce((t, r) => t + this.num(r.a) / this.num(r.e), 0) / v.length; }
+  baseline() { return this.num(this.state.est) * this.ratio(); }
+  riskList() { return this.state.risks.map(r => r.trim()).filter(Boolean); }
+  adjusted() { const s = this.state; return (s.choice === "up" || s.choice === "down") && s.concrete === "y"; }
+  finalVal() { if (!this.hasBase()) return this.num(this.state.est); return this.adjusted() ? this.num(this.state.adj) : this.baseline(); }
+
+  flow() {
+    const s = this.state;
+    if (s.noPast) return [0, 1, 2, 5, 6, 7];
+    if (s.similar === "no") return [0, 1, 2, 3, 5, 6, 7];
+    return [0, 1, 2, 3, 4, 5, 6, 7];
+  }
+  gateOk(step) {
+    const s = this.state;
+    if (step === 1) return !!s.kind && !!s.name.trim() && this.num(s.est) > 0;
+    if (step === 2) return s.noPast || this.validRows().length > 0;
+    if (step === 3) return !!s.similar && !!s.picked;
+    if (step === 4) {
+      if (!s.choice) return false;
+      if (s.choice === "base") return true;
+      const a = this.num(s.adj), b = this.baseline();
+      if (!a || !s.reason.trim() || !s.concrete) return false;
+      if (s.choice === "up" && a <= b) return false;
+      if (s.choice === "down" && a >= b) return false;
+      return true;
+    }
+    if (step === 5) return this.riskList().length > 0;
+    if (step === 6) return this.riskList().every((r, i) => !!(s.acts[i] || "").trim());
+    return true;
+  }
+  gateMsg(step) {
+    const s = this.state;
+    if (step === 1) return !s.kind ? "選一個：工期或預算" : !s.name.trim() ? "寫下這個項目" : "填初步估計的數字";
+    if (step === 2) return "至少填一列原估和實際，或選『沒有紀錄』";
+    if (step === 3) return "兩題都要選";
+    if (step === 4) {
+      if (!s.choice) return "選一個";
+      const a = this.num(s.adj), b = this.baseline();
+      if (!a) return "填調整後的數字";
+      if (s.choice === "up" && a <= b) return "調長的數字要大於基準";
+      if (s.choice === "down" && a >= b) return "調短的數字要小於基準";
+      if (!s.reason.trim()) return "寫下這一次憑什麼不同";
+      return "回答：說得出具體不同嗎";
+    }
+    if (step === 5) return "至少寫一個原因";
+    if (step === 6) return "每個原因都要寫下一步";
+    return "";
+  }
+  scrollTop() { const st = document.querySelector(".stage"); if (st) st.scrollTop = 0; }
+  next() {
+    if (!this.gateOk(this.state.step)) return;
+    if (this.state.step === 0 && !this.state.started) { this.setState({ started: true }); if (typeof gtag === "function") gtag("event", "tool_start", { tool_name: this.TOOL }); }
+    const fl = this.flow(); const i = fl.indexOf(this.state.step); const n = fl[Math.min(fl.length - 1, i + 1)];
+    if (n === 7) this.archive();
+    this.setState({ step: n });
+    this.scrollTop();
+  }
+  prev() { const fl = this.flow(); const i = fl.indexOf(this.state.step); const p = fl[Math.max(0, i - 1)]; this.setState({ step: p }); this.scrollTop(); }
+
+  setRow(i, k, v) { const rows = this.state.rows.map((r, j) => j === i ? Object.assign({}, r, { [k]: v }) : r); this.setState({ rows }); }
+  addRow() { if (this.state.rows.length < 6) this.setState({ rows: this.state.rows.concat([{ e: "", a: "" }]) }); }
+  setRisk(i, v) { const risks = this.state.risks.slice(); risks[i] = v; this.setState({ risks }); }
+  addRisk() { if (this.state.risks.length < 6) this.setState({ risks: this.state.risks.concat([""]) }); }
+  setAct(i, v) { this.setState({ acts: Object.assign({}, this.state.acts, { [i]: v }) }); }
+
+  ratioText() { const r = this.ratio(), n = this.validRows().length, p = Math.round((r - 1) * 100); return n + " 個同類項目，" + (p >= 0 ? "實際平均比原估多 " + p + "%" : "實際平均比原估少 " + (-p) + "%"); }
+  warnings() {
+    const s = this.state, w = [];
+    if (s.noPast) { w.push("沒有同類項目的紀錄，估計沒有經過修正。這個項目做完後，把原估和實際記下來，下一次就有一筆。"); return w; }
+    if (s.similar === "no") { w.push("做過的項目和這一次差太遠，沒有拿來算基準，估計沒有經過修正。"); return w; }
+    const n = this.validRows().length;
+    if (n < 3) w.push("只有 " + n + " 個同類項目，基準是粗估。");
+    if (s.similar === "part") w.push("同類項目只是部分相似，基準只當方向參考。");
+    if (s.picked !== "all") w.push("列的項目可能挑過，基準可能偏低。");
+    if ((s.choice === "up" || s.choice === "down") && s.concrete === "n") w.push("調整理由說不出這一次具體哪裡不同，卡片採用基準。");
+    return w;
+  }
+  mantra() {
+    const s = this.state;
+    if (!this.hasBase()) return "這一次做完，記下實際用了多少。";
+    if (s.choice !== "base" && s.concrete === "n") return "說不出哪裡不同，就照同類項目估。";
+    return "先看同類項目，再看這一次。";
+  }
+
+  newCard() {
+    if (!window.confirm("估下一個項目？這張已存進紀錄，畫面會清空。")) return;
+    this.setState({ step: 1, kind: "", name: "", est: "", unit: "", rows: [{ e: "", a: "" }, { e: "", a: "" }, { e: "", a: "" }], noPast: false,
+      similar: "", picked: "", choice: "", adj: "", reason: "", concrete: "", risks: ["", "", ""], acts: {} });
+  }
+  save(cards) { this.setState({ cards }); try { localStorage.setItem(this.HKEY, JSON.stringify(cards.slice(0, 50))); return true; } catch (_) { return false; } }
+  archive() {
+    const s = this.state; if (!s.name.trim()) return;
+    const u = this.u();
+    const card = { id: "be_" + Date.now().toString(36), createdAt: new Date().toISOString(),
+      name: s.name.trim(), kind: s.kind, unit: u, est: this.num(s.est),
+      baseline: this.hasBase() ? Math.round(this.baseline() * 10) / 10 : null, n: this.hasBase() ? this.validRows().length : 0,
+      final: Math.round(this.finalVal() * 10) / 10, reason: this.adjusted() ? s.reason.trim() : "",
+      risks: this.riskList().map((r, i) => ({ risk: r, act: (s.acts[i] || "").trim() })) };
+    if (this.save([card, ...this.state.cards].slice(0, 50)) && typeof gtag === "function") gtag("event", "tool_complete", { tool_name: this.TOOL });
+  }
+  deleteCard(id) { if (!window.confirm("刪除這張卡？")) return; this.save(this.state.cards.filter(c => c.id !== id)); }
+  fmtDate(iso) { return new Date(iso).toLocaleDateString("zh-HK", { year: "numeric", month: "2-digit", day: "2-digit" }); }
+
+  baseCardText() { return this.hasBase() ? this.fmt(this.baseline()) + " " + this.u() + "（" + this.ratioText() + "）" : "沒有算"; }
+  cardText() {
+    const s = this.state, u = this.u();
+    const rs = this.riskList().map((r, i) => "✗ " + r + "\n→ " + (s.acts[i] || "").trim()).join("\n");
+    const w = this.warnings();
+    return "動工前估算卡\n\n項目：" + s.name.trim() + "\n" + this.KIND[s.kind][0] + "\n初步估計：" + this.fmt(this.num(s.est)) + " " + u +
+      "\n同類項目基準：" + this.baseCardText() + "\n採用的估計：" + this.fmt(this.finalVal()) + " " + u +
+      (this.adjusted() ? "\n調整理由：" + s.reason.trim() : "") + (w.length ? "\n\n" + w.join("\n") : "") +
+      "\n\n事前驗屍：\n" + rs + "\n\n" + this.mantra();
+  }
+  toast(msg) { this.setState({ toastOn: true, toastMsg: msg }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toastOn: false }), 1900); }
+  async copy() { try { await navigator.clipboard.writeText(this.cardText()); this.toast("已複製卡片文字"); } catch (_) { this.toast("瀏覽器未允許複製"); } }
+  async share() { try { if (navigator.share) await navigator.share({ title: "動工前估算卡", text: this.cardText() }); else { await navigator.clipboard.writeText(this.cardText()); this.toast("已複製卡片文字"); } } catch (_) {} }
+  rate(v) { if (typeof gtag === "function") gtag("event", "tool_feedback", { tool_name: this.TOOL, helped: v }); this.setState({ subStatus: "已收到你的回饋，謝謝 ✓" }); }
+  onSubmitFeedback(e) { e.preventDefault(); var self = this; var fd = new FormData(); fd.append("email", this.state.email || ""); fd.append("message", this.state.feedbackText || ""); fd.append("tool", this.TOOL); fd.append("_subject", "Toolbook 工具回饋 · 動工前估算卡"); fd.append("submission_type", "工具完成後回饋"); this.setState({ subLabel: "傳送中…", subStatus: "" }); fetch("https://formspree.io/f/mlgkgveq", { method: "POST", body: fd, headers: { Accept: "application/json" } }).then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function () { self.setState({ subLabel: "已送出", subStatus: "已傳給創作者 ✓" }); }).catch(function () { self.setState({ subLabel: "傳給創作者", subStatus: "送出失敗，請稍後再試" }); }); }
+  async saveImage() {
+    const s = this.state, u = this.u();
+    const blocks = [{ k: "項目", v: s.name.trim() || "—", serif: true, big: true }];
+    blocks.push({ k: this.KIND[s.kind][0], v: "初步 " + this.fmt(this.num(s.est)) + " " + u + "　基準 " + (this.hasBase() ? this.fmt(this.baseline()) + " " + u : "沒有算") });
+    blocks.push({ k: "採用的估計", v: this.fmt(this.finalVal()) + " " + u, serif: true });
+    blocks.push({ k: "事前驗屍", v: this.riskList().map((r, i) => r + " → " + (s.acts[i] || "").trim()).join("　") });
+    try { const m = await import("./toolbook-card.js"); const ok = await m.downloadCardPNG({ accent: "#9c5b3f", title: "動工前估算", sub: "BEFORE THE ESTIMATE · Nº 27", filename: "動工前估算卡-Toolbook", mantra: this.mantra(), edition: "Toolbook · MMXXVI", blocks }); this.toast(ok ? "卡片圖片已儲存" : "圖片產生失敗"); } catch (_) { this.toast("圖片產生失敗"); }
+  }
+
+  renderVals() {
+    const s = this.state, step = s.step;
+    const fl = this.flow(); const inner = fl.filter(n => n > 0 && n < 7);
+    const dots = inner.map(n => ({ w: n === step ? "16px" : "5px", bg: n === step ? "#9c5b3f" : "#e3ddd0" }));
+    const isResult = step === 7;
+    const showGate = step >= 1 && step <= 6;
+    const gateBad = showGate && !this.gateOk(step);
+    const u = this.u();
+
+    const mkCards = (key, cur, dict, order) => order.map(k => ({
+      label: dict[k][0], desc: dict[k][1] || "",
+      bd: cur === k ? "#9c5b3f" : "#e3ddd0", bg: cur === k ? "rgba(156,91,63,.06)" : "#fbf9f4",
+      fg: cur === k ? "#9c5b3f" : "#241f18", onClick: () => this.set(key, k),
+    }));
+    const rowViews = s.rows.map((r, i) => ({ idx: i + 1, e: r.e, a: r.a, onE: e => this.setRow(i, "e", e.target.value), onA: e => this.setRow(i, "a", e.target.value) }));
+    const ph = ["例如：客戶遲遲交不出內容", "例如：關鍵的人中途被調走", "例如：供應商遲交貨"];
+    const riskViews = s.risks.map((r, i) => ({ idx: i + 1, text: r, ph: ph[i] || "再一個原因", onText: e => this.setRisk(i, e.target.value) }));
+    const actViews = this.riskList().map((r, i) => ({ risk: "✗ " + r, act: s.acts[i] || "", onAct: e => this.setAct(i, e.target.value) }));
+    const hb = this.hasBase();
+    const nRows = this.validRows().length;
+
+    const cards = s.cards.map((c, n) => ({
+      idx: s.cards.length - n, date: this.fmtDate(c.createdAt), name: c.name || "—",
+      est: c.est + " " + c.unit, final: c.final + " " + c.unit,
+      risks: (c.risks || []).map(x => "✗ " + x.risk + "　→ " + x.act).join("\n") || "—",
+      onDel: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.deleteCard(c.id); },
+    }));
+
+    return {
+      dots, backColor: step === 0 ? "transparent" : "#938a78", onBack: () => this.prev(),
+      s0: step === 0, s1: step === 1, s2: step === 2, s3: step === 3, s4: step === 4, s5: step === 5, s6: step === 6, s7: isResult,
+      kindOpts: mkCards("kind", s.kind, this.KIND, ["time", "money"]),
+      name: s.name, onName: e => this.set("name", e.target.value),
+      est: s.est, onEst: e => this.set("est", e.target.value),
+      unit: s.unit, onUnit: e => this.set("unit", e.target.value), unitPh: s.kind === "money" ? "萬元" : "週", unitShow: u,
+      rowViews, canAddRow: s.rows.length < 6, onAddRow: () => this.addRow(),
+      npBd: s.noPast ? "#9c5b3f" : "#e3ddd0", npBg: s.noPast ? "rgba(156,91,63,.06)" : "#fbf9f4", npFg: s.noPast ? "#9c5b3f" : "#241f18",
+      onToggleNoPast: () => this.set("noPast", !s.noPast),
+      similarOpts: mkCards("similar", s.similar, this.SIMILAR, ["yes", "part", "no"]),
+      pickedOpts: mkCards("picked", s.picked, this.PICKED, ["all", "some", "unsure"]),
+      ratioLine: nRows ? this.ratioText() : "",
+      baselineShow: nRows ? this.fmt(this.baseline()) + " " + u : "—",
+      baselineCalc: nRows ? "你的初步估計 " + this.fmt(this.num(s.est)) + " " + u + " × " + (Math.round(this.ratio() * 100) / 100) : "",
+      showRough: nRows > 0 && nRows < 3, roughMsg: "只有 " + nRows + " 個同類項目，平均數很粗，當作方向參考。",
+      choiceOpts: mkCards("choice", s.choice, this.CHOICE, ["base", "up", "down"]),
+      showAdjust: s.choice === "up" || s.choice === "down",
+      adj: s.adj, onAdj: e => this.set("adj", e.target.value),
+      reason: s.reason, onReason: e => this.set("reason", e.target.value),
+      concreteOpts: mkCards("concrete", s.concrete, this.CONCRETE, ["y", "n"]),
+      riskViews, canAddRisk: s.risks.length < 6, onAddRisk: () => this.addRisk(), actViews,
+      cardName: s.name.trim() || "—", kindLabel: s.kind ? this.KIND[s.kind][0] : "",
+      estShow: this.fmt(this.num(s.est)) + " " + u,
+      baseCardShow: hb ? this.fmt(this.baseline()) + " " + u : "沒有算",
+      finalShow: this.fmt(this.finalVal()) + " " + u,
+      showReasonCard: isResult && this.adjusted(), reasonShow: s.reason.trim(),
+      warnings: isResult ? this.warnings().map(t => ({ text: t })) : [],
+      cardRisks: isResult ? this.riskList().map((r, i) => ({ risk: r, act: (s.acts[i] || "").trim() })) : [],
+      cardMantra: isResult ? this.mantra() : "",
+      onCopy: () => this.copy(), onShare: () => this.share(), onSaveImage: () => this.saveImage(), onHome: () => { window.location.href = "founders.html"; },
+      feedbackText: s.feedbackText, email: s.email, subLabel: s.subLabel, subStatus: s.subStatus,
+      onFeedbackText: e => this.set("feedbackText", e.target.value), onEmail: e => this.set("email", e.target.value), onSubmitFeedback: e => this.onSubmitFeedback(e),
+      onRateYes: () => this.rate("yes"), onRateMid: () => this.rate("half"), onRateNo: () => this.rate("no"),
+      showGate, gateMsg: gateBad ? this.gateMsg(step) : "",
+      onNext: isResult ? () => this.newCard() : () => this.next(),
+      nextLabel: step === 0 ? "開始" : isResult ? "估下一個項目" : step === 6 ? "產生卡片" : "下一步",
+      nextDisabled: gateBad ? "disabled" : "", nextOp: gateBad ? ".5" : "1", nextBg: gateBad ? "#cbb9ac" : "#9c5b3f",
+      toastOn: s.toastOn, toastMsg: s.toastMsg,
+      cards, recordsCount: s.cards.length, hasCards: s.cards.length > 0, noCards: s.cards.length === 0,
+      showHomeBtn: isResult,
+      showRecordsBtn: (step === 0 || isResult) && s.cards.length > 0,
+      onOpenRecords: () => this.set("recordsOpen", true),
+      recordsOpen: s.recordsOpen, onCloseRecords: () => this.set("recordsOpen", false), stop: e => e.stopPropagation(),
+      exampleOpen: s.exampleOpen, onOpenExample: () => this.set("exampleOpen", true), onCloseExample: () => this.set("exampleOpen", false),
+    };
+  }
+}
+</script>
+</body>
+</html>
