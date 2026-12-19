@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 測試流量開關：?qa=1 起、?qa=0 還原 */(function(){try{var s=location.search,k="toolbook_qa";if(/[?&]qa=1(&|$)/.test(s))localStorage.setItem(k,"1");if(/[?&]qa=0(&|$)/.test(s))localStorage.removeItem(k);if(localStorage.getItem(k)==="1")window["ga-disable-G-CKM6MRRVBM"]=true;}catch(e){}})();</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CKM6MRRVBM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-CKM6MRRVBM');</script>
+<script src="./support.js"></script>
+<!-- toolbook-icons -->
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-f.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-a.png" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f3efe7">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="fonts.css?v=2">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#e9e3d6;color:#241f18;font-family:-apple-system,"PingFang TC","PingFang SC",sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased;}
+  a{color:#9c5b3f;text-decoration:none;transition:.18s;}
+  a:hover{color:#7a4530;}
+  input,textarea,button{font-family:inherit;}
+  input::placeholder,textarea::placeholder{color:#b9b09a;}
+  textarea:focus,input:focus{outline:none;border-color:#9c5b3f!important;box-shadow:0 0 0 2px rgba(156,91,63,.08);}
+  .stage::-webkit-scrollbar{width:0;}
+  ::selection{background:rgba(156,91,63,.15);}
+</style>
+</helmet>
+<div style="position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:26px 18px;background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E&quot;);background-color:#e9e3d6;">
+
+  <div style="width:min(440px,100%);height:min(860px,94vh);display:flex;flex-direction:column;background:#fbf9f4;border:1px solid #cec6b4;border-radius:8px;box-shadow:0 20px 60px rgba(36,31,24,.16);overflow:hidden;position:relative;">
+
+    <div style="flex:none;height:52px;display:flex;align-items:center;padding:0 20px;position:relative;border-bottom:1px solid #efe9dd;">
+      <span onClick="{{ onBack }}" style="font-size:24px;line-height:1;width:24px;cursor:pointer;color:{{ backColor }};">‹</span>
+      <div style="position:absolute;left:0;right:0;display:flex;gap:6px;justify-content:center;pointer-events:none;">
+        <sc-for list="{{ dots }}" as="d" hint-placeholder-count="6">
+          <span style="height:5px;border-radius:3px;transition:.3s;width:{{ d.w }};background:{{ d.bg }};"></span>
+        </sc-for>
+      </div>
+      <a href="founders.html" style="margin-left:auto;color:#938a78;font-size:16px;line-height:1;" title="回創業卷">✕</a>
+    </div>
+
+    <div class="stage" style="flex:1;overflow-y:auto;padding:22px 26px 8px;">
+
+      <sc-if value="{{ s0 }}">
+        <div style="display:flex;flex-direction:column;justify-content:center;min-height:100%;text-align:center;padding:20px 0;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:30px;color:#9c5b3f;margin-bottom:20px;">❦</div>
+          <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">工具 Nº 28 · 引用前三問卡</div>
+          <h1 style="font-family:'Noto Serif TC',serif;font-size:27px;font-weight:600;line-height:1.7;letter-spacing:.5px;">引用一個研究之前，<br />先問三件事</h1>
+          <p style="color:#938a78;font-size:13.5px;line-height:1.9;margin-top:18px;">簡報、文章或開會時，你準備說『有研究顯示⋯⋯』。先查三件事：實驗有多少人、有沒有人照原來的做法重做、原作者或後來的研究怎麼回應。卡片會給三種結果：可以引、引用時加上限定（例如寫明只有幾十人、還沒有人重做）、先別引，再請你寫下實際要用的那一句。還沒查有沒有人重做，卡片會先停在『還沒查完』。<br /><b style="color:#9c5b3f;">卡片只整理你查到的東西，不替你判斷研究的對錯。</b><br />答案只存在這部裝置。</p>
+          <div onClick="{{ onOpenExample }}" style="margin-top:22px;color:#9c5b3f;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;">看一個做完的例子 →</div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ s1 }}">
+        <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">Step 01 · 你要引用什麼</div>
+        <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;">你準備說的那句話</h2>
+        <textarea value="{{ claim }}" onInput="{{ onClaim }}" maxlength="160" placeholder="例如：有研究顯示，擺出有力的姿勢兩分鐘，人會更敢冒險" style="width:100%;min-height:78px;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:12px 14px;font-size:14.5px;color:#241f18;line-height:1.7;resize:vertical;"></textarea>
+        <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:14px 0 7px;">它出自哪個研究</label>
+        <input value="{{ study }}" onInput="{{ onStudy }}" maxlength="80" placeholder="例如：Carney 等 2010 年的權力姿勢研究" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
+        <div style="border-left:2px solid #cec6b4;padding:12px 0 12px 16px;margin-top:14px;color:#554d40;font-family:'EB Garamond','Noto Serif TC',serif;font-size:14px;line-height:1.9;">只知道是『某本書提過的一個實驗』也可以，寫下你知道的。下一步會問你讀到的是哪一種資料。</div>
+      </sc-if>
+
+      <sc-if value="{{ s2 }}">
+        <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">Step 02 · 你讀到哪一層</div>
+        <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;">你知道這個研究，<br />是從哪裡讀來的？</h2>
+        <p style="color:#938a78;font-size:13px;margin-bottom:12px;">轉述常常省掉研究的限定。你讀到的是全文、摘要還是別人的轉述，決定你能寫多細：只讀到轉述，就不要寫轉述裡沒有的細節，也要寫明是轉述。</p>
+        <sc-for list="{{ layerOpts }}" as="t" hint-placeholder-count="3">
+          <div onClick="{{ t.onClick }}" style="border:1px solid {{ t.bd }};background:{{ t.bg }};border-radius:4px;padding:12px 15px;margin-bottom:8px;cursor:pointer;">
+            <div style="font-size:14.5px;color:{{ t.fg }};margin-bottom:1px;">{{ t.label }}</div>
+            <div style="font-size:12px;color:#938a78;line-height:1.55;">{{ t.desc }}</div>
+          </div>
+        </sc-for>
+      </sc-if>
+
+      <sc-if value="{{ s3 }}">
+        <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">Step 03 · 第一問：人數</div>
+        <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;">原來的實驗，<br />一共有多少人參加？</h2>
+        <p style="color:#938a78;font-size:13px;margin-bottom:12px;">摘要或方法一節通常會寫。一篇論文有幾個實驗，填你要引用的那一個。</p>
+        <input value="{{ n }}" onInput="{{ onN }}" type="number" min="1" inputmode="numeric" placeholder="總人數" disabled="{{ nDisabled }}" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;opacity:{{ nOp }};" />
+        <div onClick="{{ onToggleNUnknown }}" style="border:1px solid {{ nuBd }};background:{{ nuBg }};border-radius:4px;padding:12px 15px;margin-top:10px;cursor:pointer;">
+          <div style="font-size:14.5px;color:{{ nuFg }};margin-bottom:1px;">查不到人數</div>
+          <div style="font-size:12px;color:#938a78;line-height:1.55;">例如只讀到轉述，轉述沒寫。卡片會把『人數不明』寫進限定。</div>
+        </div>
+        <div style="border-left:2px solid #cec6b4;padding:12px 0 12px 16px;margin-top:14px;color:#554d40;font-family:'EB Garamond','Noto Serif TC',serif;font-size:14px;line-height:1.9;">人少的實驗，碰巧得到漂亮結果的機會比較大。本站用一條粗線：總人數不到 100，就當作樣本小。這條線是方便判斷用的，不是研究定出來的標準。</div>
+      </sc-if>
+
+      <sc-if value="{{ s4 }}">
+        <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">Step 04 · 第二問：重做</div>
+        <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;">有沒有別人照原來的做法<br />重做過？結果呢？</h2>
+        <p style="color:#938a78;font-size:13px;margin-bottom:12px;">用英文搜尋『研究名稱、作者或這個現象的英文說法＋replication』，例如『power posing replication』，通常第一頁就有答案。只知道中文說法，先搜尋『中文說法＋研究』，找出原研究的作者或英文名稱。</p>
+        <sc-for list="{{ repOpts }}" as="t" hint-placeholder-count="5">
+          <div onClick="{{ t.onClick }}" style="border:1px solid {{ t.bd }};background:{{ t.bg }};border-radius:4px;padding:12px 15px;margin-bottom:8px;cursor:pointer;">
+            <div style="font-size:14.5px;color:{{ t.fg }};margin-bottom:1px;">{{ t.label }}</div>
+            <div style="font-size:12px;color:#938a78;line-height:1.55;">{{ t.desc }}</div>
+          </div>
+        </sc-for>
+        <sc-if value="{{ showRepNote }}">
+          <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:14px 0 7px;">{{ repNoteLabel }}</label>
+          <input value="{{ repNote }}" onInput="{{ onRepNote }}" maxlength="100" placeholder="{{ repNotePh }}" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
+        </sc-if>
+      </sc-if>
+
+      <sc-if value="{{ s5 }}">
+        <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">Step 05 · 第三問：後來的回應</div>
+        <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;">原作者、引用它的人或後來的研究，<br />怎麼回應？</h2>
+        <p style="color:#938a78;font-size:13px;margin-bottom:12px;">原作者很少公開表態，所以也看引用它的人怎麼說，以及後來把很多個研究合起來算的文章（統合分析）或整理一個領域的回顧文章。找到原作者或引用者的說法，讀完整段：承認有錯的人，常常同時保留一部分看法。</p>
+        <sc-for list="{{ respOpts }}" as="t" hint-placeholder-count="5">
+          <div onClick="{{ t.onClick }}" style="border:1px solid {{ t.bd }};background:{{ t.bg }};border-radius:4px;padding:12px 15px;margin-bottom:8px;cursor:pointer;">
+            <div style="font-size:14.5px;color:{{ t.fg }};margin-bottom:1px;">{{ t.label }}</div>
+            <div style="font-size:12px;color:#938a78;line-height:1.55;">{{ t.desc }}</div>
+          </div>
+        </sc-for>
+        <sc-if value="{{ showRespNote }}">
+          <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:14px 0 7px;">誰、怎麼說</label>
+          <input value="{{ respNote }}" onInput="{{ onRespNote }}" maxlength="100" placeholder="例如：原第一作者 2016 年公開說不再相信這個效應" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
+        </sc-if>
+      </sc-if>
+
+      <sc-if value="{{ s6 }}">
+        <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">{{ s6Title }}</div>
+        <div style="border:1px solid #cec6b4;background:#f3efe7;border-radius:4px;padding:16px 18px;margin-bottom:14px;">
+          <div style="font-size:12px;color:#938a78;margin-bottom:4px;">照你查到的</div>
+          <div style="font-family:'Noto Serif TC',serif;font-size:20px;color:{{ verdictColor }};line-height:1.5;">{{ verdictLabel }}</div>
+          <sc-for list="{{ reasonViews }}" as="r" hint-placeholder-count="2">
+            <div style="font-size:12.5px;color:#554d40;line-height:1.7;margin-top:4px;">· {{ r.text }}</div>
+          </sc-for>
+        </div>
+        <h2 style="font-family:'Noto Serif TC',serif;font-size:19px;font-weight:600;line-height:1.6;margin-bottom:8px;">{{ finalAsk }}</h2>
+        <textarea value="{{ final }}" onInput="{{ onFinal }}" maxlength="240" placeholder="{{ finalPh }}" style="width:100%;min-height:96px;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:12px 14px;font-size:14.5px;color:#241f18;line-height:1.7;resize:vertical;"></textarea>
+        <p style="color:#938a78;font-size:13px;margin-top:10px;">你原本想說的是：『{{ claimShow }}』</p>
+      </sc-if>
+
+      <sc-if value="{{ s7 }}">
+        <div style="text-align:center;font-family:'Noto Serif TC',serif;font-size:10px;letter-spacing:5px;text-transform:uppercase;color:#938a78;margin:4px 0 14px;">你的引用前三問卡</div>
+
+        <div style="position:relative;border:1px solid #cec6b4;border-radius:3px;padding:28px 24px 22px;background:#f3efe7;box-shadow:inset 0 0 0 5px #fbf9f4,inset 0 0 0 6px #cec6b4;">
+          <div style="text-align:center;font-family:'Noto Serif TC',serif;font-size:22px;color:#9c5b3f;">❦</div>
+          <div style="text-align:center;font-family:'Noto Serif TC',serif;font-size:15px;letter-spacing:5px;padding-left:5px;margin-top:4px;">引 用 前 三 問</div>
+          <div style="text-align:center;font-size:8.5px;letter-spacing:3px;color:#938a78;text-transform:uppercase;margin-top:5px;">Before You Cite · 創業卷</div>
+          <div style="width:30px;height:1px;background:#9c5b3f;opacity:.6;margin:16px auto 20px;"></div>
+          <div style="font-size:9px;letter-spacing:2.3px;text-transform:uppercase;color:#938a78;margin-bottom:5px;">原本想說</div>
+          <div style="font-size:13.5px;color:#554d40;line-height:1.7;margin-bottom:12px;white-space:pre-wrap;">{{ claimShow }}</div>
+          <div style="display:flex;gap:10px;padding:5px 0;border-bottom:1px dotted #e3ddd0;font-size:13px;"><span style="flex:none;color:#554d40;width:64px;">研究</span><span style="flex:1;text-align:right;">{{ studyShow }}</span></div>
+          <div style="display:flex;gap:10px;padding:5px 0;border-bottom:1px dotted #e3ddd0;font-size:13px;"><span style="flex:none;color:#554d40;width:64px;">讀到</span><span style="flex:1;text-align:right;">{{ layerShow }}</span></div>
+          <div style="display:flex;gap:10px;padding:5px 0;border-bottom:1px dotted #e3ddd0;font-size:13px;"><span style="flex:none;color:#554d40;width:64px;">人數</span><span style="flex:1;text-align:right;">{{ nShow }}</span></div>
+          <div style="display:flex;gap:10px;padding:5px 0;border-bottom:1px dotted #e3ddd0;font-size:13px;"><span style="flex:none;color:#554d40;width:64px;">重做</span><span style="flex:1;text-align:right;">{{ repShow }}</span></div>
+          <div style="display:flex;gap:10px;padding:5px 0;border-bottom:1px dotted #e3ddd0;font-size:13px;"><span style="flex:none;color:#554d40;width:64px;">後來的回應</span><span style="flex:1;text-align:right;">{{ respShow }}</span></div>
+          <div style="display:flex;gap:10px;padding:9px 0 4px;font-size:15px;"><span style="flex:1;font-family:'Noto Serif TC',serif;color:#554d40;">結果</span><span style="font-family:'Noto Serif TC',serif;color:{{ verdictColor }};">{{ verdictLabel }}</span></div>
+          <sc-for list="{{ reasonViews }}" as="r" hint-placeholder-count="0">
+            <div style="font-size:12.5px;color:#a6552f;line-height:1.7;margin-top:2px;">· {{ r.text }}</div>
+          </sc-for>
+          <div style="font-size:9px;letter-spacing:2.3px;text-transform:uppercase;color:#938a78;margin:18px 0 5px;">{{ finalLabel }}</div>
+          <div style="font-family:'Noto Serif TC',serif;font-size:15.5px;line-height:1.7;white-space:pre-wrap;">{{ finalShow }}</div>
+          <div style="text-align:center;font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:13.5px;letter-spacing:1px;margin-top:18px;">{{ cardMantra }}</div>
+          <div style="text-align:center;font-size:8px;letter-spacing:2px;color:#938a78;text-transform:uppercase;margin-top:10px;">Toolbook · MMXXVI</div>
+        </div>
+
+        <div style="border-left:2px solid #9c6b52;background:#f6efe9;padding:14px 16px;margin-top:16px;border-radius:0 3px 3px 0;">
+          <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#938a78;margin-bottom:6px;">這張卡做得到、做不到的</div>
+          <p style="color:#554d40;font-size:12.5px;line-height:1.8;margin:0 0 8px;"><b>它只整理你查到的。</b>結果由你選的答案決定，卡片沒有讀過那個研究。重做做出來了，也不等於每個細節都成立；重做沒做出來，也不等於效應一定不存在。</p>
+          <p style="color:#554d40;font-size:12.5px;line-height:1.8;margin:0;"><b>『查不到』不會自動變成『先別引』。</b>沒找到重做，卡片只請你在句子裡寫明這是單一研究的結果；沒找到後來的回應，不影響結果。</p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px;">
+          <button onClick="{{ onSaveImage }}" style="border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:12px;font-size:13px;cursor:pointer;">儲存為圖片</button>
+          <button onClick="{{ onCopy }}" style="border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:12px;font-size:13px;cursor:pointer;">複製文字</button>
+          <button onClick="{{ onShare }}" style="border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:12px;font-size:13px;cursor:pointer;">分享這張</button>
+        </div>
+
+        <div style="border:1px solid #cec6b4;border-radius:4px;background:#fff;padding:20px;margin-top:24px;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#938a78;margin-bottom:8px;">下一步可以用的工具</div>
+          <p style="color:#554d40;font-size:13.5px;line-height:1.8;font-family:'EB Garamond','Noto Serif TC',serif;">這張卡查的是別人發表的研究。要宣布的是你自己的數據，用<a href="tool-data-check.html">數據自檢卡</a>。</p>
+        </div>
+
+        <div style="border-top:1px solid #e3ddd0;margin-top:24px;padding-top:22px;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:16px;font-weight:600;margin-bottom:10px;">這個工具對你有用嗎？</div>
+          <div style="display:flex;gap:8px;">
+            <button onClick="{{ onRateYes }}" style="flex:1;border:1px solid #cec6b4;background:#fff;color:#9c5b3f;border-radius:2px;padding:11px 0;font-size:14px;cursor:pointer;">有用</button>
+            <button onClick="{{ onRateMid }}" style="flex:1;border:1px solid #cec6b4;background:#fff;color:#9c5b3f;border-radius:2px;padding:11px 0;font-size:14px;cursor:pointer;">還好</button>
+            <button onClick="{{ onRateNo }}" style="flex:1;border:1px solid #cec6b4;background:#fff;color:#9c5b3f;border-radius:2px;padding:11px 0;font-size:14px;cursor:pointer;">沒用</button>
+          </div>
+          <div style="min-height:16px;text-align:center;color:#9c5b3f;font-size:11px;margin:8px 0 16px;">{{ subStatus }}</div>
+          <p style="font-size:12px;color:#b9b09a;margin-bottom:8px;line-height:1.7;">想多說一句，或留 Email 收新工具上線通知？以下都可留空。</p>
+          <form onSubmit="{{ onSubmitFeedback }}">
+            <textarea value="{{ feedbackText }}" onInput="{{ onFeedbackText }}" maxlength="500" placeholder="你希望下一個工具處理什麼？" style="width:100%;min-height:64px;border:1px solid #cec6b4;background:#fff;border-radius:2px;padding:12px 14px;font-size:14px;color:#241f18;line-height:1.7;resize:vertical;outline:none;margin-bottom:8px;"></textarea>
+            <div style="display:flex;gap:8px;">
+              <input value="{{ email }}" onInput="{{ onEmail }}" type="email" placeholder="你的 Email（可留空）" style="flex:1;border:1px solid #cec6b4;background:#fff;border-radius:2px;padding:12px 14px;font-size:14px;color:#241f18;outline:none;" />
+              <button type="submit" style="border:none;background:#9c5b3f;color:#fbf9f4;border-radius:2px;padding:0 20px;font-size:13px;letter-spacing:1px;cursor:pointer;white-space:nowrap;">{{ subLabel }}</button>
+            </div>
+          </form>
+          <p style="font-size:11px;color:#b9b09a;line-height:1.7;margin-top:10px;">這張卡啟發自《Thinking, Fast and Slow 思考，快與慢》第 10 章對小樣本的提醒，以及第 4 章所引研究後來重做不出來的經過；本書作者 2017 年也公開承認，寫書時太相信樣本小的研究。三個問題、100 人的粗線和三種結果，是本站整理的，書沒有寫成固定步驟。方法是否適合你，請自行判斷。</p>
+        </div>
+      </sc-if>
+
+    </div>
+
+    <div style="flex:none;padding:12px 26px 22px;background:linear-gradient(transparent,#fbf9f4 30%);">
+      <sc-if value="{{ showGate }}">
+        <div style="text-align:center;font-size:11px;color:#938a78;margin-bottom:8px;height:15px;letter-spacing:.5px;">{{ gateMsg }}</div>
+      </sc-if>
+      <button onClick="{{ onNext }}" disabled="{{ nextDisabled }}" style="display:block;width:100%;border:none;background:{{ nextBg }};color:#fbf9f4;border-radius:2px;padding:15px;font-size:15px;font-weight:600;letter-spacing:1px;cursor:pointer;opacity:{{ nextOp }};">{{ nextLabel }}</button>
+      <sc-if value="{{ showHomeBtn }}">
+        <button onClick="{{ onHome }}" style="display:block;width:100%;border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:12px;font-size:13px;letter-spacing:1px;cursor:pointer;margin-top:8px;">返回主頁</button>
+      </sc-if>
+      <sc-if value="{{ showRecordsBtn }}">
+        <button onClick="{{ onOpenRecords }}" style="display:block;width:100%;border:1px solid #cec6b4;background:transparent;color:#9c5b3f;border-radius:2px;padding:12px;font-size:13px;letter-spacing:1px;cursor:pointer;margin-top:8px;">查看引用紀錄（{{ recordsCount }}）</button>
+      </sc-if>
+    </div>
+
+    <sc-if value="{{ toastOn }}">
+      <div style="position:absolute;bottom:96px;left:50%;transform:translateX(-50%);background:#241f18;color:#fbf9f4;padding:10px 18px;border-radius:3px;font-size:12px;letter-spacing:.5px;white-space:nowrap;">{{ toastMsg }}</div>
+    </sc-if>
+
+  </div>
+
+  <sc-if value="{{ exampleOpen }}">
+    <div onClick="{{ onCloseExample }}" style="position:fixed;inset:0;z-index:30;background:rgba(36,31,24,.4);display:flex;justify-content:center;">
+      <div onClick="{{ stop }}" style="width:min(440px,100%);height:100%;background:#f3efe7;padding:22px 24px 34px;overflow-y:auto;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;white-space:nowrap;">一個做完的例子</div>
+          <span onClick="{{ onCloseExample }}" style="color:#938a78;font-size:22px;cursor:pointer;">✕</span>
+        </div>
+        <p style="font-size:12.5px;color:#938a78;margin-bottom:18px;line-height:1.75;">一個人在暢銷書裡讀到：實驗裡先讓人想到錢，之後他們比較不願意幫別人。他想在團隊分享會上用這個例子，講獎金制度的副作用。</p>
+
+        <div style="position:relative;border:1px solid #cec6b4;border-radius:3px;padding:26px 22px 20px;background:#f3efe7;box-shadow:inset 0 0 0 5px #f3efe7,inset 0 0 0 6px #cec6b4;">
+          <div style="text-align:center;font-family:'Noto Serif TC',serif;font-size:22px;color:#9c5b3f;">❦</div>
+          <div style="text-align:center;font-family:'Noto Serif TC',serif;font-size:15px;letter-spacing:5px;padding-left:5px;margin-top:4px;">引 用 前 三 問</div>
+          <div style="width:30px;height:1px;background:#9c5b3f;opacity:.6;margin:14px auto 18px;"></div>
+          <div style="font-size:13.5px;color:#554d40;line-height:1.7;margin-bottom:10px;">有研究顯示，人一想到錢，就比較不願意幫別人。</div>
+          <div style="display:flex;padding:5px 0;border-bottom:1px dotted #e3ddd0;font-size:13px;"><span style="flex:1;color:#554d40;">讀到</span><span>別人的轉述（一本書）</span></div>
+          <div style="display:flex;padding:5px 0;border-bottom:1px dotted #e3ddd0;font-size:13px;"><span style="flex:1;color:#554d40;">原實驗人數</span><span>查不到</span></div>
+          <div style="display:flex;padding:5px 0;border-bottom:1px dotted #e3ddd0;font-size:13px;"><span style="flex:1;color:#554d40;">重做</span><span>重做了，沒做出來</span></div>
+          <div style="display:flex;padding:5px 0;border-bottom:1px dotted #e3ddd0;font-size:13px;"><span style="flex:1;color:#554d40;">後來的回應</span><span>說效果比原來小</span></div>
+          <div style="display:flex;padding:9px 0 4px;font-size:15px;"><span style="flex:1;font-family:'Noto Serif TC',serif;color:#554d40;">結果</span><span style="font-family:'Noto Serif TC',serif;color:#a6552f;">先別引</span></div>
+          <div style="font-size:9px;letter-spacing:2px;color:#938a78;margin:14px 0 4px;">實際要用的那一句</div>
+          <div style="font-family:'Noto Serif TC',serif;font-size:15px;line-height:1.7;">我在一本書裡讀到一個實驗：人想到錢，會比較不願意幫忙（書裡沒寫有多少人參加）；但後來多個實驗室一起重做，沒有做出來。所以我不拿它當證據，只當一個還沒證實的說法。</div>
+        </div>
+
+        <div style="margin-top:20px;">
+          <div style="border-left:2px solid #cec6b4;padding:2px 0 2px 14px;margin-bottom:12px;color:#554d40;font-size:13.5px;line-height:1.85;"><b>重做是這張卡最重要的一問。</b>準備分享的人搜尋『money priming replication』，第一頁就看到 2014 年 36 個研究團隊、六千多人一起重做的計畫，這一項沒有做出來。</div>
+          <div style="border-left:2px solid #cec6b4;padding:2px 0 2px 14px;margin-bottom:12px;color:#554d40;font-size:13.5px;line-height:1.85;"><b>後來的回應要讀完整段。</b>做實驗的原作者有沒有表態，準備分享的人沒有查到。查到的是引用這個實驗的那本書：書的作者 2017 年在網誌留言，承認寫書時太相信樣本小的研究，也說這類效果不可能像書裡寫的那麼大。所以第三問選『說效果比原來小』。同一則留言也寫明，書的作者沒有放棄書裡引用的每一篇研究；只引『承認太相信樣本小的研究』這一半，不提他沒有放棄那些研究，等於替書的作者說了他沒說的話。</div>
+          <div style="border-left:2px solid #cec6b4;padding:2px 0 2px 14px;color:#554d40;font-size:13.5px;line-height:1.85;"><b>『先別引』不是不能提。</b>準備分享的人照樣在分享會上提，只是說明重做沒有成功，不再用它證明獎金制度有害。</div>
+        </div>
+
+        <button onClick="{{ onCloseExample }}" style="display:block;width:100%;border:none;background:#9c5b3f;color:#fbf9f4;border-radius:2px;padding:14px;font-size:14px;letter-spacing:1px;cursor:pointer;margin-top:24px;">懂了，查我自己要引的</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ recordsOpen }}">
+    <div onClick="{{ onCloseRecords }}" style="position:fixed;inset:0;z-index:30;background:rgba(36,31,24,.4);display:flex;justify-content:center;">
+      <div onClick="{{ stop }}" style="width:min(440px,100%);height:100%;background:#f3efe7;padding:22px 24px 34px;overflow-y:auto;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+          <div style="font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;white-space:nowrap;">引用紀錄</div>
+          <span onClick="{{ onCloseRecords }}" style="color:#938a78;font-size:22px;cursor:pointer;">✕</span>
+        </div>
+        <p style="font-size:12px;color:#938a78;margin-bottom:18px;">紀錄只保存在這部裝置的目前瀏覽器。下次要引用同一個研究，先回來看這一張。</p>
+        <sc-if value="{{ hasCards }}">
+          <sc-for list="{{ cards }}" as="c" hint-placeholder-count="0">
+            <div style="background:#fbf9f4;border:1px solid #e3ddd0;border-radius:4px;padding:18px;margin-bottom:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;color:#938a78;font-size:11px;margin-bottom:12px;"><span style="white-space:nowrap;">第 {{ c.idx }} 張 · {{ c.date }}</span><span onClick="{{ c.onDel }}" style="cursor:pointer;">刪除</span></div>
+              <div style="font-size:9px;letter-spacing:2px;color:#938a78;">原本想說</div><div style="font-size:13.5px;margin-top:3px;color:#554d40;white-space:pre-wrap;">{{ c.claim }}</div>
+              <div style="font-size:12.5px;color:#9c5b3f;margin-top:6px;">{{ c.verdict }}</div>
+              <div style="font-size:9px;letter-spacing:2px;color:#938a78;margin-top:10px;">實際要用的那一句</div><div style="font-family:'Noto Serif TC',serif;font-size:14.5px;margin-top:3px;white-space:pre-wrap;">{{ c.final }}</div>
+            </div>
+          </sc-for>
+        </sc-if>
+        <sc-if value="{{ noCards }}">
+          <div style="text-align:center;color:#938a78;font-size:13px;padding:60px 10px;">還沒有卡片。<br />完成第一張後，會保存在這裡。</div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:480,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = {
+    step: 0, claim: "", study: "", layer: "", n: "", nUnknown: false,
+    rep: "", repNote: "", resp: "", respNote: "", final: "",
+    toastOn: false, toastMsg: "", feedbackText: "", email: "", subLabel: "傳給創作者", subStatus: "",
+    cards: [], recordsOpen: false, started: false, exampleOpen: false,
+  };
+  HKEY = "toolbook_citecheck_history_v1";
+  TOOL = "引用前三問卡";
+
+  LAYER = {
+    full: ["論文全文", "讀過方法和結果。"],
+    abs: ["論文摘要", "只讀過摘要，沒讀全文。"],
+    retold: ["別人的轉述", "書、新聞、簡報、社群貼文裡提到的。"],
+  };
+  REP = {
+    ok: ["重做了，做出來了", "結果和原研究方向一致。"],
+    fail: ["重做了，沒做出來", "人數不比原研究少的重做，沒有看到原研究說的效果。"],
+    mixed: ["重做了，結果不一", "有的做出來、有的沒有，或只做出一部分；只有一次重做、人數又比原研究少而沒做出來，也選這一項。"],
+    none: ["找過，沒找到重做", "查過了，只有原研究。"],
+    todo: ["還沒查", "卡片會先停在『還沒查完』。"],
+  };
+  RESP = {
+    retract: ["原作者撤回或改口", "原作者撤回論文，或公開說不再相信這個結果。只說效果變小、仍相信效果存在，選下一項。"],
+    narrow: ["說效果比原來小", "原作者、引用它的人或後來的研究說，效果比原來小，或只對某些人、某些情況成立。"],
+    dispute: ["還有爭議", "雙方各有研究，還沒定論。"],
+    back: ["後來的研究支持", "統合分析或回顧文章支持原結論。"],
+    none: ["找過，沒找到回應", "這一題常查不到，不影響結果。"],
+    todo: ["還沒查", "卡片不會停住，但結果至少是『引用時加上限定』，句子要寫明還沒查後來的回應。"],
+  };
+
+  componentDidMount() {
+    try { const raw = localStorage.getItem(this.HKEY); if (raw) { const a = JSON.parse(raw); if (Array.isArray(a)) this.setState({ cards: a.slice(0, 50) }); } } catch (_) {}
+  }
+  set(k, v) { this.setState({ [k]: v }); }
+  num(v) { const x = parseInt(v, 10); return isFinite(x) && x > 0 ? x : 0; }
+  repNeedsNote() { const r = this.state.rep; return r === "ok" || r === "fail" || r === "mixed"; }
+  respNeedsNote() { const r = this.state.resp; return !!r && r !== "none" && r !== "todo"; }
+
+  verdict() {
+    const s = this.state, stop = [], lim = [];
+    if (s.rep === "todo") return { key: "todo", label: "還沒查完", stop, lim: ["第二問還沒查。用英文搜尋『研究名稱、作者或這個現象的英文說法＋replication』；只知道中文說法，先搜尋『中文說法＋研究』找出原研究的作者或英文名稱。查完再回來。"] };
+    if (s.rep === "fail") stop.push("後來的重做沒有做出來。");
+    if (s.resp === "retract") stop.push("原作者已經撤回或改口。");
+    if (s.layer === "retold") lim.push("你只讀到轉述，句子要寫明是轉述，或先去讀原文。");
+    if (s.layer === "abs") lim.push("你只讀到摘要，句子不要寫摘要沒有的細節。");
+    const n = this.num(s.n);
+    if (s.nUnknown) lim.push("人數不明，句子裡不要寫成大型研究，寫明沒查到人數。");
+    else if (n < 100 && s.rep !== "ok") lim.push("原實驗只有 " + n + " 人，樣本小，句子裡寫明人數。");
+    if (s.rep === "mixed") lim.push("重做的結果不一，寫明只有一部分做得出來。");
+    if (s.rep === "none") lim.push("沒找到重做，寫明這是單一研究的結果。");
+    if (s.resp === "narrow") lim.push("後來說效果比原來小，句子照小的寫，或寫明只在哪些情況成立。");
+    if (s.resp === "dispute") lim.push("這個結論還有爭議，寫明還沒定論。");
+    if (s.resp === "todo") lim.push("還沒查後來的回應，句子不要寫成已經定論。");
+    if (stop.length) return { key: "stop", label: "先別引", stop, lim };
+    if (lim.length) return { key: "limit", label: "引用時加上限定", stop, lim };
+    return { key: "ok", label: "可以引", stop, lim };
+  }
+  reasons() { const v = this.verdict(); return v.stop.concat(v.lim); }
+  verdictColor(k) { return k === "ok" ? "#5a7a4f" : k === "stop" ? "#a6552f" : "#9c5b3f"; }
+
+  gateOk(step) {
+    const s = this.state;
+    if (step === 1) return !!s.claim.trim() && !!s.study.trim();
+    if (step === 2) return !!s.layer;
+    if (step === 3) return s.nUnknown || this.num(s.n) > 0;
+    if (step === 4) return !!s.rep && (!this.repNeedsNote() || !!s.repNote.trim());
+    if (step === 5) return !!s.resp && (!this.respNeedsNote() || !!s.respNote.trim());
+    if (step === 6) return !!s.final.trim();
+    return true;
+  }
+  gateMsg(step) {
+    const s = this.state;
+    if (step === 1) return !s.claim.trim() ? "寫下你準備說的那句話" : "寫下它出自哪個研究";
+    if (step === 2) return "選一個";
+    if (step === 3) return "填人數，或選『查不到人數』";
+    if (step === 4) return !s.rep ? "選一個" : s.rep === "mixed" ? "寫下是哪幾次重做，各自結果如何" : "寫下是哪一次重做";
+    if (step === 5) return !s.resp ? "選一個" : "寫下誰、怎麼說";
+    if (step === 6) return this.verdict().key === "todo" ? "寫下你打算怎麼查" : "寫下你實際要用的那一句";
+    return "";
+  }
+  scrollTop() { const st = document.querySelector(".stage"); if (st) st.scrollTop = 0; }
+  next() {
+    const s = this.state;
+    if (!this.gateOk(s.step)) return;
+    if (s.step === 0 && !s.started) { this.setState({ started: true }); if (typeof gtag === "function") gtag("event", "tool_start", { tool_name: this.TOOL }); }
+    const n = Math.min(7, s.step + 1);
+    if (n === 7) this.archive();
+    this.setState({ step: n });
+    this.scrollTop();
+  }
+  prev() { this.setState({ step: Math.max(0, this.state.step - 1) }); this.scrollTop(); }
+
+  layerText() { return this.state.layer ? this.LAYER[this.state.layer][0] : "—"; }
+  nText() { const s = this.state; return s.nUnknown ? "查不到" : this.num(s.n) + " 人"; }
+  repText() { const s = this.state; if (!s.rep) return "—"; const t = this.REP[s.rep][0]; return this.repNeedsNote() ? t + "：" + s.repNote.trim() : t; }
+  respText() { const s = this.state; if (!s.resp) return "—"; const t = this.RESP[s.resp][0]; return this.respNeedsNote() ? t + "：" + s.respNote.trim() : t; }
+  mantra() {
+    const k = this.verdict().key;
+    if (k === "todo") return "先查有沒有人重做，再決定怎麼說。";
+    if (k === "stop") return "沒有站穩的研究，不拿來當證據。";
+    if (k === "limit") return "讀到哪一層，就寫到哪一層。";
+    return "附上出處，讓別人也查得到。";
+  }
+
+  newCard() {
+    if (!window.confirm("查下一個研究？這張已存進紀錄，畫面會清空。")) return;
+    this.setState({ step: 1, claim: "", study: "", layer: "", n: "", nUnknown: false, rep: "", repNote: "", resp: "", respNote: "", final: "" });
+  }
+  save(cards) { this.setState({ cards }); try { localStorage.setItem(this.HKEY, JSON.stringify(cards.slice(0, 50))); return true; } catch (_) { return false; } }
+  archive() {
+    const s = this.state; if (!s.claim.trim()) return;
+    const v = this.verdict();
+    const card = { id: "cc_" + Date.now().toString(36), createdAt: new Date().toISOString(),
+      claim: s.claim.trim(), study: s.study.trim(), layer: s.layer, n: s.nUnknown ? null : this.num(s.n),
+      rep: s.rep, repNote: s.repNote.trim(), resp: s.resp, respNote: s.respNote.trim(),
+      verdict: v.key, verdictLabel: v.label, reasons: this.reasons(), final: s.final.trim() };
+    if (this.save([card, ...this.state.cards].slice(0, 50)) && typeof gtag === "function") gtag("event", "tool_complete", { tool_name: this.TOOL });
+  }
+  deleteCard(id) { if (!window.confirm("刪除這張卡？")) return; this.save(this.state.cards.filter(c => c.id !== id)); }
+  fmtDate(iso) { return new Date(iso).toLocaleDateString("zh-HK", { year: "numeric", month: "2-digit", day: "2-digit" }); }
+
+  cardText() {
+    const s = this.state, v = this.verdict(), rs = this.reasons();
+    return "引用前三問卡\n\n原本想說：" + s.claim.trim() + "\n研究：" + s.study.trim() + "\n讀到：" + this.layerText() +
+      "\n人數：" + this.nText() + "\n重做：" + this.repText() + "\n後來的回應：" + this.respText() +
+      "\n\n結果：" + v.label + (rs.length ? "\n" + rs.map(r => "· " + r).join("\n") : "") +
+      "\n\n" + (v.key === "todo" ? "打算怎麼查" : "實際要用的那一句") + "：\n" + s.final.trim() + "\n\n" + this.mantra();
+  }
+  toast(msg) { this.setState({ toastOn: true, toastMsg: msg }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toastOn: false }), 1900); }
+  async copy() { try { await navigator.clipboard.writeText(this.cardText()); this.toast("已複製卡片文字"); } catch (_) { this.toast("瀏覽器未允許複製"); } }
+  async share() { try { if (navigator.share) await navigator.share({ title: "引用前三問卡", text: this.cardText() }); else { await navigator.clipboard.writeText(this.cardText()); this.toast("已複製卡片文字"); } } catch (_) {} }
+  rate(v) { if (typeof gtag === "function") gtag("event", "tool_feedback", { tool_name: this.TOOL, helped: v }); this.setState({ subStatus: "已收到你的回饋，謝謝 ✓" }); }
+  onSubmitFeedback(e) { e.preventDefault(); var self = this; var fd = new FormData(); fd.append("email", this.state.email || ""); fd.append("message", this.state.feedbackText || ""); fd.append("tool", this.TOOL); fd.append("_subject", "Toolbook 工具回饋 · 引用前三問卡"); fd.append("submission_type", "工具完成後回饋"); this.setState({ subLabel: "傳送中…", subStatus: "" }); fetch("https://formspree.io/f/mlgkgveq", { method: "POST", body: fd, headers: { Accept: "application/json" } }).then(function (r) { if (!r.ok) throw r; return r.json(); }).then(function () { self.setState({ subLabel: "已送出", subStatus: "已傳給創作者 ✓" }); }).catch(function () { self.setState({ subLabel: "傳給創作者", subStatus: "送出失敗，請稍後再試" }); }); }
+  async saveImage() {
+    const s = this.state, v = this.verdict();
+    const blocks = [{ k: "原本想說", v: s.claim.trim() || "—" }];
+    blocks.push({ k: "三問", v: "人數 " + this.nText() + "　重做 " + (s.rep ? this.REP[s.rep][0] : "—") + "　回應 " + (s.resp ? this.RESP[s.resp][0] : "—") });
+    blocks.push({ k: "結果", v: v.label, serif: true });
+    blocks.push({ k: v.key === "todo" ? "打算怎麼查" : "實際要用的那一句", v: s.final.trim() || "—", serif: true, big: true });
+    try { const m = await import("./toolbook-card.js"); const ok = await m.downloadCardPNG({ accent: "#9c5b3f", title: "引用前三問", sub: "BEFORE YOU CITE · Nº 28", filename: "引用前三問卡-Toolbook", mantra: this.mantra(), edition: "Toolbook · MMXXVI", blocks }); this.toast(ok ? "卡片圖片已儲存" : "圖片產生失敗"); } catch (_) { this.toast("圖片產生失敗"); }
+  }
+
+  renderVals() {
+    const s = this.state, step = s.step;
+    const dots = [1, 2, 3, 4, 5, 6].map(n => ({ w: n === step ? "16px" : "5px", bg: n === step ? "#9c5b3f" : "#e3ddd0" }));
+    const isResult = step === 7;
+    const showGate = step >= 1 && step <= 6;
+    const gateBad = showGate && !this.gateOk(step);
+    const mkCards = (key, cur, dict, order) => order.map(k => ({
+      label: dict[k][0], desc: dict[k][1] || "",
+      bd: cur === k ? "#9c5b3f" : "#e3ddd0", bg: cur === k ? "rgba(156,91,63,.06)" : "#fbf9f4",
+      fg: cur === k ? "#9c5b3f" : "#241f18", onClick: () => this.set(key, k),
+    }));
+    const v = (step >= 6) ? this.verdict() : { key: "", label: "", stop: [], lim: [] };
+    const ask = { ok: "寫下你要用的那一句，附上出處", limit: "把上面列的限定寫進你要用的那一句", stop: "改寫成不拿它當證據的說法；決定不提，就寫『不提』", todo: "寫下你打算怎麼查。這張卡會先存下查證計畫，查完再做一張新的" };
+    const ph = { ok: "例如：一個實驗發現⋯⋯，後來多個實驗室重做也得到同樣結果（出處：作者，年份）", limit: "例如：一個只有 40 人的實驗發現⋯⋯，目前沒找到重做的結果", stop: "例如：有實驗說⋯⋯，但後來的大型重做沒有做出來", todo: "例如：明天搜尋『power posing replication』，看有沒有大型重做" };
+    const cards = s.cards.map((c, i) => ({
+      idx: s.cards.length - i, date: this.fmtDate(c.createdAt), claim: c.claim || "—",
+      verdict: "結果：" + (c.verdictLabel || "—"), final: c.final || "—",
+      onDel: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.deleteCard(c.id); },
+    }));
+
+    return {
+      dots, backColor: step === 0 ? "transparent" : "#938a78", onBack: () => this.prev(),
+      s0: step === 0, s1: step === 1, s2: step === 2, s3: step === 3, s4: step === 4, s5: step === 5, s6: step === 6, s7: isResult,
+      claim: s.claim, onClaim: e => this.set("claim", e.target.value),
+      study: s.study, onStudy: e => this.set("study", e.target.value),
+      layerOpts: mkCards("layer", s.layer, this.LAYER, ["full", "abs", "retold"]),
+      n: s.n, onN: e => this.set("n", e.target.value), nDisabled: s.nUnknown ? "disabled" : "", nOp: s.nUnknown ? ".4" : "1",
+      nuBd: s.nUnknown ? "#9c5b3f" : "#e3ddd0", nuBg: s.nUnknown ? "rgba(156,91,63,.06)" : "#fbf9f4", nuFg: s.nUnknown ? "#9c5b3f" : "#241f18",
+      onToggleNUnknown: () => this.setState({ nUnknown: !s.nUnknown, n: "" }),
+      repOpts: mkCards("rep", s.rep, this.REP, ["ok", "fail", "mixed", "none", "todo"]),
+      showRepNote: this.repNeedsNote(), repNote: s.repNote, onRepNote: e => this.set("repNote", e.target.value),
+      respOpts: mkCards("resp", s.resp, this.RESP, ["retract", "narrow", "dispute", "back", "none", "todo"]),
+      showRespNote: this.respNeedsNote(), respNote: s.respNote, onRespNote: e => this.set("respNote", e.target.value),
+      verdictLabel: v.label, verdictColor: this.verdictColor(v.key),
+      reasonViews: v.stop.concat(v.lim).map(t => ({ text: t })),
+      finalAsk: ask[v.key] || "", s6Title: v.key === "todo" ? "Step 06 · 你打算怎麼查" : "Step 06 · 你實際要用的那一句", finalLabel: v.key === "todo" ? "打算怎麼查" : "實際要用的那一句", repNotePh: s.rep === "mixed" ? "例如：2015 年 200 人重做沒做出來；2017 年另一組做出一部分" : "例如：2015 年另一組人找了 200 人重做", repNoteLabel: s.rep === "mixed" ? "是哪幾次重做，各自結果如何" : "是哪一次重做", finalPh: ph[v.key] || "", final: s.final, onFinal: e => this.set("final", e.target.value),
+      claimShow: s.claim.trim() || "—", studyShow: s.study.trim() || "—", layerShow: this.layerText(), nShow: this.nText(),
+      repShow: this.repText(), respShow: this.respText(), finalShow: s.final.trim() || "—",
+      cardMantra: isResult ? this.mantra() : "",
+      onCopy: () => this.copy(), onShare: () => this.share(), onSaveImage: () => this.saveImage(), onHome: () => { window.location.href = "founders.html"; },
+      feedbackText: s.feedbackText, email: s.email, subLabel: s.subLabel, subStatus: s.subStatus,
+      onFeedbackText: e => this.set("feedbackText", e.target.value), onEmail: e => this.set("email", e.target.value), onSubmitFeedback: e => this.onSubmitFeedback(e),
+      onRateYes: () => this.rate("yes"), onRateMid: () => this.rate("half"), onRateNo: () => this.rate("no"),
+      showGate, gateMsg: gateBad ? this.gateMsg(step) : "",
+      onNext: isResult ? () => this.newCard() : () => this.next(),
+      nextLabel: step === 0 ? "開始" : isResult ? "查下一個研究" : step === 6 ? "產生卡片" : "下一步",
+      nextDisabled: gateBad ? "disabled" : "", nextOp: gateBad ? ".5" : "1", nextBg: gateBad ? "#cbb9ac" : "#9c5b3f",
+      toastOn: s.toastOn, toastMsg: s.toastMsg,
+      cards, recordsCount: s.cards.length, hasCards: s.cards.length > 0, noCards: s.cards.length === 0,
+      showHomeBtn: isResult,
+      showRecordsBtn: (step === 0 || isResult) && s.cards.length > 0,
+      onOpenRecords: () => this.set("recordsOpen", true),
+      recordsOpen: s.recordsOpen, onCloseRecords: () => this.set("recordsOpen", false), stop: e => e.stopPropagation(),
+      exampleOpen: s.exampleOpen, onOpenExample: () => this.set("exampleOpen", true), onCloseExample: () => this.set("exampleOpen", false),
+    };
+  }
+}
+</script>
+</body>
+</html>
