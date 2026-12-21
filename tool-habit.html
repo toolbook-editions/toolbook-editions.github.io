@@ -48,7 +48,7 @@
           <div style="font-family:'Noto Serif TC',serif;font-size:30px;color:#35456a;margin-bottom:20px;">❦</div>
           <div style="font-family:'Noto Serif TC',serif;color:#35456a;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">工具 Nº 14 · 長程</div>
           <h1 style="font-family:'Noto Serif TC',serif;font-size:27px;font-weight:600;line-height:1.7;letter-spacing:.5px;">想養成的事，<br />每天一個點擊就好</h1>
-          <p style="color:#938a78;font-size:13.5px;line-height:1.9;margin-top:18px;">只記錄，不評分。<b style="color:#554d40;">不顯示連續天數</b>——漏做一兩天不影響能不能養成，斷了接回去就是了。<br />答案只存在這部裝置。</p>
+          <p style="color:#938a78;font-size:13.5px;line-height:1.9;margin-top:18px;">只記錄，不評分。<b style="color:#554d40;">不顯示連續天數</b>——有研究發現，偶爾漏做一次，不會明顯影響習慣養成；斷了，接回去就是了。<br />答案只存在這部裝置。</p>
           <div onClick="{{ onOpenExample }}" style="margin-top:24px;color:#35456a;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;">看一個填好的例子 →</div>
         </div>
       </sc-if>
@@ -103,10 +103,10 @@
         </div>
 
         <sc-if value="{{ gapJustTwo }}">
-          <div style="border-left:2px solid #cec6b4;background:#f3efe7;border-radius:0 3px 3px 0;padding:11px 15px;margin:8px 0 4px;color:#554d40;font-size:13px;line-height:1.8;">已經兩天沒記錄了——這通常是最容易乾脆放棄的時間點。<b>現在點一下，比之後再說容易得多。</b></div>
+          <div style="border-left:2px solid #cec6b4;background:#f3efe7;border-radius:0 3px 3px 0;padding:11px 15px;margin:8px 0 4px;color:#554d40;font-size:13px;line-height:1.8;">昨天沒記錄，今天也還沒記——再漏掉今天就是連續兩次，這通常是最容易乾脆放棄的時間點。<b>現在點一下，比之後再說容易得多。</b></div>
         </sc-if>
         <sc-if value="{{ gapMoreThanTwo }}">
-          <div style="border-left:2px solid #cec6b4;background:#f3efe7;border-radius:0 3px 3px 0;padding:11px 15px;margin:8px 0 4px;color:#554d40;font-size:13px;line-height:1.8;">上次是 {{ gapDays }} 天前。<b>接回去就好</b>，不用從頭來過。</div>
+          <div style="border-left:2px solid #cec6b4;background:#f3efe7;border-radius:0 3px 3px 0;padding:11px 15px;margin:8px 0 4px;color:#554d40;font-size:13px;line-height:1.8;">上次是 {{ gapDays }} 天前。研究只檢驗過漏做一次的影響，漏了好幾天能不能照樣接上，這份研究沒有測過；<b>能做的還是今天接回去</b>。</div>
         </sc-if>
 
         <div style="display:flex;gap:10px;margin-top:18px;">
@@ -161,7 +161,7 @@
               <button type="submit" style="border:none;background:#35456a;color:#fbf9f4;border-radius:2px;padding:0 20px;font-size:13px;letter-spacing:1px;cursor:pointer;white-space:nowrap;">{{ subLabel }}</button>
             </div>
           </form>
-          <p style="font-size:11px;color:#b9b09a;line-height:1.7;margin-top:10px;">這個工具啟發自《人生效率手冊》第 30 章早起打卡與第 20 章戒習慣的方法；「不顯示連續天數、漏做一兩次不影響養成」依 Lally 等人的習慣形成研究。第二天沒記錄時的提醒文字，依《Atomic Habits 原子習慣》談連續紀錄的一章與 Polivy &amp; Herman 對破戒後容易整盤放棄這個現象的研究。</p>
+          <p style="font-size:11px;color:#b9b09a;line-height:1.7;margin-top:10px;">這個工具啟發自《人生效率手冊》第 30 章早起打卡與第 20 章戒習慣的方法；『不顯示連續天數、偶爾漏做一次不影響養成』依 Lally 等人的習慣形成研究（European Journal of Social Psychology, 2010；研究只檢驗了漏做一次的影響）。昨天漏記、今天還沒記時的提醒文字，依《Atomic Habits 原子習慣》談連續紀錄的一章與 Polivy &amp; Herman 對破戒後容易整盤放棄這個現象的研究。</p>
         </div>
       </sc-if>
 
@@ -218,7 +218,7 @@
         <div style="margin-top:20px;">
           <div style="font-size:9px;letter-spacing:2.3px;text-transform:uppercase;color:#938a78;margin-bottom:10px;">這個例子想讓你看到三件事</div>
           <div style="border-left:2px solid #cec6b4;padding:2px 0 2px 14px;margin-bottom:12px;color:#554d40;font-size:13.5px;line-height:1.85;">第 4 天和第 9 天空著——那只是「還沒」，<b>不是失敗</b>。這裡不會出現紅叉，也不會跟你說「連續中斷」。</div>
-          <div style="border-left:2px solid #cec6b4;padding:2px 0 2px 14px;margin-bottom:12px;color:#554d40;font-size:13.5px;line-height:1.85;">中間漏了兩天，次數照樣累積到 12、趨勢照樣往上。<b>斷了，接回去就好</b>，不用從頭來。</div>
+          <div style="border-left:2px solid #cec6b4;padding:2px 0 2px 14px;margin-bottom:12px;color:#554d40;font-size:13.5px;line-height:1.85;">中間漏了兩天、每次只漏一天，次數照樣累積到 12、趨勢照樣往上。<b>斷了，接回去就好</b>，不用從頭來。</div>
           <div style="border-left:2px solid #cec6b4;padding:2px 0 2px 14px;color:#554d40;font-size:13.5px;line-height:1.85;">66 天走完，才會跳出一張結算卡，那時候才問你要不要調整。<b>平時它不催你。</b></div>
         </div>
 

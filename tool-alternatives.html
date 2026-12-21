@@ -69,7 +69,7 @@
       <sc-if value="{{ s2 }}">
         <div style="font-family:'Noto Serif TC',serif;color:#9c5b3f;font-size:10px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:14px;">Step 02 · 不然他會用什麼</div>
         <h2 style="font-family:'Noto Serif TC',serif;font-size:23px;font-weight:600;line-height:1.6;margin-bottom:8px;">如果你不存在，<br />他明天會改用什麼？</h2>
-        <p style="color:#938a78;font-size:13px;margin-bottom:8px;">問他實際會怎麼做（行為），不要問他「覺得你算哪一類」（判斷）——後者他會亂猜，還會把你帶去最顯而易見、對你最不利的框架。</p>
+        <p style="color:#938a78;font-size:13px;margin-bottom:8px;">先問他做過的事：『在用你之前，這件事他是怎麼處理的』；再問『如果你不存在，他明天會改用什麼』。後一題是假設：如果答案跟他以前實際用過的辦法對得上，比較可信；如果他以前什麼辦法都沒用過，就照記，但當成比較弱的線索。不要問他『覺得你算哪一類』——他會亂猜，還會把你帶去最顯而易見、對你最不利的框架。</p>
         <div style="border-left:2px solid #9c5b3f;background:rgba(156,91,63,.05);padding:12px 15px;margin:6px 0 12px;border-radius:0 3px 3px 0;">
           <div style="font-size:9px;letter-spacing:2.2px;text-transform:uppercase;color:#938a78;margin-bottom:4px;">這位客戶</div>
           <div style="font-family:'Noto Serif TC',serif;font-size:15px;line-height:1.6;white-space:pre-wrap;">{{ mirrorClient }}</div>
@@ -85,6 +85,7 @@
         <input value="{{ mainAlt }}" onInput="{{ onMainAlt }}" maxlength="80" placeholder="例如：繼續用 Excel 手動對帳／請工讀生做／某某競品" style="width:100%;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:13px 15px;font-size:14.5px;color:#241f18;" />
         <label style="display:block;font-family:'Noto Serif TC',serif;font-size:14px;color:#554d40;margin:16px 0 7px;">其他他也會考慮的（可留空）</label>
         <textarea value="{{ otherAlt }}" onInput="{{ onOtherAlt }}" maxlength="200" placeholder="一行一個，想到幾個寫幾個" style="width:100%;min-height:56px;border:1px solid #e3ddd0;background:#fff;border-radius:3px;padding:12px 15px;font-size:14px;color:#241f18;line-height:1.7;resize:vertical;"></textarea>
+        <div style="border-left:2px solid #cec6b4;padding:12px 0 12px 16px;margin-top:16px;color:#554d40;font-family:'EB Garamond','Noto Serif TC',serif;font-size:14px;line-height:1.9;">已經買了的客戶，答案裡很少出現『什麼都不做』。要盤到這個對手，另外找一位最近沒成交、最後決定先不買的潛在客戶，問他後來這件事怎麼處理，把答案也寫進「其他他也會考慮的」這一格。</div>
       </sc-if>
 
       <sc-if value="{{ s3 }}">
@@ -218,7 +219,7 @@
           <div style="font-size:9px;letter-spacing:2.3px;text-transform:uppercase;color:#938a78;margin-bottom:10px;">這個例子想讓你看到三件事</div>
           <div style="border-left:2px solid #cec6b4;padding:2px 0 2px 14px;margin-bottom:12px;color:#554d40;font-size:13.5px;line-height:1.85;"><b>真正的對手沒有 logo。</b>他的主要替代方案是 Excel，不是任何一個競品——你那張競品表上一個都沒中。</div>
           <div style="border-left:2px solid #cec6b4;padding:2px 0 2px 14px;margin-bottom:12px;color:#554d40;font-size:13.5px;line-height:1.85;"><b>差異化從替代方案長出來。</b>對手是手動對帳，你的賣點就是「不用自己熬夜核」。</div>
-          <div style="border-left:2px solid #cec6b4;padding:2px 0 2px 14px;color:#554d40;font-size:13.5px;line-height:1.85;"><b>問行為，不問判斷。</b>問「你會改用什麼」他答得準；問「你覺得我們算哪類」他只會亂猜。</div>
+          <div style="border-left:2px solid #cec6b4;padding:2px 0 2px 14px;color:#554d40;font-size:13.5px;line-height:1.85;"><b>先問做過的事，再問假設。</b>先問『在用我們之前，你怎麼處理這件事』，再問『如果我們不存在，你明天會改用什麼』，後一題的答案跟他實際用過的辦法對得上，才比較可信；問『你覺得我們算哪類』他只會亂猜。</div>
         </div>
 
         <button onClick="{{ onCloseExample }}" style="display:block;width:100%;border:none;background:#9c5b3f;color:#fbf9f4;border-radius:2px;padding:14px;font-size:14px;letter-spacing:1px;cursor:pointer;margin-top:24px;">懂了，開始做我自己的</button>
